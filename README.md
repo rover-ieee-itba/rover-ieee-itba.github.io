@@ -61,8 +61,9 @@ Para subir una foto: en la carpeta `src/assets/fotos/` tocá **Add file → Uplo
 ### Caras de personas: el campo `publicar`
 
 Todo elemento que puede mostrar personas (galería, equipos, sponsors, foto grupal) tiene
-`publicar: true | false`. **Si aparecen caras y todavía no hay permiso, va `false`**: el sitio lo saca
-por completo, no queda en ninguna página ni se sube el video.
+`publicar: true | false`. Las caras de los integrantes del equipo tienen permiso: van con `true`.
+Con `false` (por ejemplo, si aparece gente ajena al equipo) el sitio lo saca por completo: no queda en
+ninguna página ni se sube el video.
 
 ### Datos pendientes: `[FALTA]`, `[REVISAR]` y otros corchetes
 
@@ -91,7 +92,7 @@ Muestra cada corchete con archivo y línea, y la lista de elementos ocultos con 
    `npm run videos -- <id> --forzar`.
 5. **Sumalo a `src/content/galeria.yaml`** con `tipo: video`, `video: <id>.mp4`,
    `foto: videos/<id>.jpg`, `duracion` y un texto que diga **solo lo que el video muestra**.
-6. Si aparecen caras sin permiso: `publicar: false`.
+6. Si aparece gente ajena al equipo o algo privado (el interior de una casa), cortalo o usá `publicar: false`.
 
 `npm run videos` usa el ffmpeg que viene con el proyecto. Si tenés otro, podés indicarlo con la
 variable `FFMPEG_PATH`.

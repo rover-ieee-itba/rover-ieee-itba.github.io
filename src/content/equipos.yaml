@@ -3,7 +3,7 @@
 #   corto    nombre para los filtros de Avances
 #   ahora    en qué está trabajando hoy el área
 #   foto     opcional, archivo en src/assets/fotos/. Si no hay, se muestra el texto de "falta".
-#   publicar si la foto tiene caras, false hasta tener permiso
+#   publicar true para mostrarla (las caras del equipo tienen permiso); false la oculta
 
 - id: chasis
   nombre: Locomoción y Chasis

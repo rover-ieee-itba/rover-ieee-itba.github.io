@@ -7,7 +7,7 @@
 #   foto: placa-soldada.jpg
 #   alt: Placa electrónica soldada, vista de los componentes
 #   texto: Fabricada y soldada por el equipo.
-#   publicar: true                 # false si aparecen caras y todavía no hay permiso
+#   publicar: true                 # false = oculto (caras de gente ajena al equipo, material sin revisar)
 #
 # VIDEO: igual, más   tipo: video,  video: archivo.mp4 (de public/videos/),  duracion: "0:32"
 #        y en foto la portada que genera `npm run videos`: videos/archivo.jpg
@@ -60,7 +60,7 @@
   foto: videos/primer-andar.jpg
   alt: Integrantes del equipo armando las piezas del modelo a escala en una mesa de taller
   texto: Una tarde de armado en el taller, con las piezas impresas del modelo sobre la mesa.
-  publicar: false   # aparecen caras: falta el permiso
+  publicar: true
 
 - tipo: video
   titulo: Prueba de dirección en banco
@@ -189,7 +189,7 @@
   foto: videos/prueba-dron.jpg
   alt: El dron apoyado sobre una cancha de césped sintético, con integrantes del equipo y el control remoto
   texto: Primera salida del dron a la cancha, con el control remoto en mano.
-  publicar: false   # aparecen caras: falta el permiso. Pesa 22 MB: conviene YouTube sin listar
+  publicar: false   # sin problema de caras (es el equipo). Pesa 22 MB: conviene YouTube sin listar
 
 - tipo: video
   titulo: Brazo robótico

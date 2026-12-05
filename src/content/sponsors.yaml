@@ -1,0 +1,19 @@
+# Sponsors actuales (Inicio: franja deslizante y barra destacada).
+#
+#   logo       opcional: archivo en src/assets/sponsors/ (PNG o SVG con fondo transparente)
+#   link       opcional: web de la empresa
+#   destacado  true = aparece en la barra grande debajo de la franja (uno solo)
+#   publicar   false hasta que la empresa confirme y autorice mostrar su logo
+#
+# Ejemplo para copiar:
+# - nombre: Empresa SA
+#   logo: empresa.png
+#   link: https://empresa.com
+#   aporte: Motores de tracción para el rover final
+#   destacado: true
+#   publicar: true
+
+- nombre: "[SPONSOR]"
+  aporte: "[Qué aporta: componentes, servicios o fondos]"
+  destacado: true
+  publicar: false

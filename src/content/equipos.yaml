@@ -1,0 +1,66 @@
+# Las 7 áreas del equipo (página Ficha) y los filtros de la página Avances.
+#   id       identificador corto (minúsculas, sin tildes). Lo usa galeria.yaml en "area".
+#   corto    nombre para los filtros de Avances
+#   ahora    en qué está trabajando hoy el área
+#   foto     opcional, archivo en src/assets/fotos/. Si no hay, se muestra el texto de "falta".
+#   publicar si la foto tiene caras, false hasta tener permiso
+
+- id: chasis
+  nombre: Locomoción y Chasis
+  corto: Chasis
+  texto: "La estructura y cómo se mueve: suspensión, ruedas y dirección para trepar y superar obstáculos."
+  ahora: modelo 1:2 impreso y montado
+  foto: equipo-ensamblando-modelo.jpg
+  alt: Ensamblado del modelo a escala
+  publicar: true
+
+- id: electronica
+  nombre: Electrónica y Potencia
+  corto: Electrónica
+  texto: "Todo lo que lleva corriente: batería, distribución, control de motores, protecciones y sensores."
+  ahora: placa propia andando, ensayos de tracción
+  foto: placa-soldada.jpg
+  alt: Placa electrónica diseñada y soldada por el equipo
+  publicar: true
+
+- id: software
+  nombre: Software y Autonomía
+  corto: Software
+  texto: "[TEXTO DEL ÁREA] Simulación del rover, estación de control y navegación."
+  ahora: rover en el terreno de la ERC, simulado
+  foto: estacion-control.png
+  alt: Estación de control con telemetría
+  publicar: true
+
+- id: brazo
+  nombre: Brazo y Drilling
+  corto: Brazo
+  texto: "[TEXTO DEL ÁREA] Brazo robótico y perforación para tomar muestras."
+  ahora: "[ESTADO]"
+  falta: "[FOTO O CAD DEL BRAZO]"
+  publicar: true
+
+- id: telecomunicaciones
+  nombre: Telecomunicaciones
+  corto: Telecomunicaciones
+  texto: El enlace de radio con la estación de control y la red interna del rover.
+  ahora: radios preseleccionados, prototipo en prueba
+  falta: "[FOTO DE LOS RADIOS]"
+  publicar: true
+
+- id: ciencia
+  nombre: Ciencia
+  corto: Ciencia
+  texto: Estudio geológico de un sitio en el cráter Jezero, Marte, con una trayectoria planificada de 5 km.
+  ahora: "[ESTADO]"
+  falta: "[RECORTE DEL MAPA DE JEZERO]"
+  publicar: true
+
+- id: dron
+  nombre: Dron
+  corto: Dron
+  texto: "[TEXTO DEL ÁREA] Dron propio para la prueba de navegación."
+  ahora: armado, en pruebas
+  foto: dron.jpg
+  alt: Dron armado por el equipo, vista cenital
+  publicar: true

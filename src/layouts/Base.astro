@@ -1,0 +1,85 @@
+---
+import '@fontsource/anton/400.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Menu from '../components/Menu.astro';
+import Pie from '../components/Pie.astro';
+import { sitio } from '../lib/contenido';
+import { foto } from '../lib/medios';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  /** Imagen para la vista previa al compartir el link (archivo de src/assets/fotos/). */
+  imagenCompartir?: string;
+  menuSuperpuesto?: boolean;
+  credito?: string;
+  bordePie?: boolean;
+}
+
+const { titulo, descripcion, imagenCompartir, menuSuperpuesto = false, credito, bordePie = true } = Astro.props;
+const s = await sitio();
+const desc = descripcion ?? s.descripcion;
+const tituloCompleto = titulo === s.nombre ? titulo : `${titulo} · Rover IEEE ITBA`;
+const actual = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '').replace(/\/$/, '') || '/';
+
+const og = await getImage({
+  src: foto(imagenCompartir ?? s.portada.foto),
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+  quality: 80,
+});
+const ogUrl = new URL(og.src, Astro.site).href;
+const icono32 = await getImage({ src: foto('ieee-claro.png', 'marca'), width: 32, height: 32, format: 'png' });
+const icono180 = await getImage({ src: foto('ieee-claro.png', 'marca'), width: 180, height: 180, format: 'png' });
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonica} />
+    <meta name="theme-color" content="#1A0C07" />
+    <link rel="icon" type="image/png" sizes="32x32" href={icono32.src} />
+    <link rel="apple-touch-icon" href={icono180.src} />
+    <link rel="sitemap" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/sitemap-index.xml`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Rover IEEE ITBA" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {
+      s.analitica.activa && s.analitica.dominio && (
+        <script is:inline defer data-domain={s.analitica.dominio} src="https://plausible.io/js/script.js" />
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Menu actual={actual} superpuesto={menuSuperpuesto} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie credito={credito} borde={bordePie} />
+  </body>
+</html>
+
+<style>
+  main:focus { outline: none; }
+</style>

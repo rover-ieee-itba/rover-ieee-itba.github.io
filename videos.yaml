@@ -1,0 +1,51 @@
+# Videos que procesa `npm run videos`.
+#
+# 1. Copiá el video original a la carpeta videos-originales/ (no se sube a GitHub).
+# 2. Sumá un elemento acá abajo.
+# 3. Corré `npm run videos`. Genera public/videos/<id>.mp4 y la portada fotos/videos/<id>.jpg
+# 4. Sumalo a src/content/galeria.yaml con  video: <id>.mp4  y  foto: videos/<id>.jpg
+#
+# Campos:
+#   id        nombre del archivo final, sin espacios ni tildes
+#   original  nombre del archivo en videos-originales/
+#   desde     segundo donde empieza (opcional)
+#   hasta     segundo donde termina (opcional)
+#   audio     true para conservar el sonido (por defecto se saca)
+#   portada   segundo (del video ya recortado) que se usa como imagen de portada
+#   recorte   proporción para recortar al centro, por ejemplo "4:3" o "16:9" (opcional)
+#   recorteY  dónde cortar en vertical: 0 arriba, 0.5 centro, 1 abajo (opcional)
+#   lado      lado corto del video final en píxeles (por defecto 720)
+
+# El modelo andando (material nuevo, dic 2026). Se corta en el segundo 32: después aparece
+# una persona y el interior de la casa.
+- id: modelo-andando
+  original: modelo-andando.mp4
+  hasta: 32
+  portada: 12
+
+# Bucle corto para la tarjeta "Dónde estamos hoy" de Inicio.
+- id: modelo-andando-bucle
+  original: modelo-andando.mp4
+  desde: 8
+  hasta: 16
+  recorte: "4:3"
+  recorteY: 0.42
+  lado: 480
+  calidad: 28
+  portada: 3
+
+- id: prueba-direccion
+  original: prueba-direccion.mp4
+  portada: 8
+
+- id: primer-andar
+  original: primer-andar.mp4
+
+- id: estacion-control
+  original: estacion-control.mov
+
+- id: prueba-dron
+  original: prueba-dron.mp4
+
+- id: brazo
+  original: brazo.mkv

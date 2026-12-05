@@ -1,0 +1,71 @@
+# Datos generales del sitio.
+# Lo que está [ENTRE CORCHETES] todavía falta completar o confirmar: `npm run pendientes` lo lista.
+
+nombre: ROVER IEEE ITBA
+organizacion: Rama estudiantil IEEE · ITBA
+lema: Impulsando la innovación argentina hacia Marte
+descripcion: Estudiantes de ingeniería del ITBA construyendo un rover de exploración planetaria para competir en el European Rover Challenge 2027, en Polonia.
+
+# Contacto
+mail: "[MAIL DE CONTACTO]"
+calendario: "[LINK CALENDARIO]"   # link para agendar la reunión de 20 min (Calendly, Google Calendar, etc.)
+
+redes:
+  - nombre: Instagram
+    link: "[INSTAGRAM]"
+  - nombre: LinkedIn
+    link: "[LINKEDIN]"
+
+# Cuenta regresiva de la portada. Hora de Polonia (+02:00 en septiembre).
+erc:
+  fecha: 2027-09-03
+  hora: "09:00"
+  zonaHoraria: "+02:00"
+  aviso: "Fecha estimada · [CONFIRMAR CON LA ERC]"   # borrá esta línea cuando la fecha sea oficial
+
+# Números grandes debajo de la portada
+numeros:
+  - valor: "124"
+    texto: equipos inscriptos en 2026
+  - valor: "29"
+    texto: países
+  - valor: "25"
+    texto: llegan a la final presencial
+  - valor: "7"
+    texto: áreas, 6 ingenierías
+
+integrantes: "+30"
+actualizado: DIC 2026   # aparece arriba de la página Avances
+
+portada:
+  foto: portada-terreno-aereo.png
+  alt: Vista aérea de un terreno árido que simula la superficie de Marte
+  credito: "Foto de portada: [REVISAR: permiso o crédito de la foto de portada]"
+
+# Foto grupal del equipo (Inicio y Ficha). Con publicar: false se muestra la foto de "reemplazo".
+fotoGrupal:
+  foto: equipo-grupal-recorte.jpg
+  alt: Foto grupal del equipo Rover IEEE ITBA
+  publicar: true
+  reemplazo: equipo-ensamblando-modelo.jpg
+  altReemplazo: Integrantes del equipo ensamblando el modelo a escala
+
+menu:
+  - texto: Explorá el rover
+    link: /explorar
+  - texto: Avances
+    link: /avances
+  - texto: Ficha técnica y equipos
+    link: /ficha
+  - texto: Preguntas
+    link: /#preguntas
+
+botonSponsor:
+  texto: Quiero ser sponsor
+  link: /#sumate
+
+# Estadísticas de visitas: apagadas. Para usar Plausible: activa: true y dominio: el-dominio-del-sitio
+analitica:
+  activa: false
+  proveedor: plausible
+  dominio: ""

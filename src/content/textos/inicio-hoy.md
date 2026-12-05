@@ -1,0 +1,20 @@
+---
+titulo: Dónde estamos hoy
+enlaces:
+  - texto: Ver todas las fotos y videos →
+    link: /avances
+tarjetas:
+  - titulo: El modelo ya anda
+    texto: Con nuestra placa electrónica a bordo, las cuatro ruedas se mueven y se orientan cada una por separado.
+    foto: videos/modelo-andando-bucle.jpg
+    alt: El modelo a escala andando sobre un piso de madera
+    video: modelo-andando-bucle.mp4
+  - titulo: Estación de control
+    texto: Telemetría en vivo, mapas 3D y registros del rover.
+    foto: estacion-control.png
+    alt: Estación de control con telemetría
+  - titulo: Dron propio
+    texto: Para la prueba de navegación, armado de cero en el laboratorio.
+    foto: dron.jpg
+    alt: Dron armado por el equipo
+---

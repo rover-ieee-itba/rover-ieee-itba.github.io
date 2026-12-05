@@ -1,0 +1,77 @@
+# Piezas para adoptar (página Explorá el rover).
+#
+#   estado: disponible | en-conversacion | financiada     ← para cambiarlo, editá solo esta palabra
+#   costo:  texto libre ("USD 350", "Meta: menos de USD 100 c/u", "[COSTO]")
+#   visor:  opcional. Si está, la pieza aparece como punto numerado sobre el rover.
+#           x, y = posición del punto sobre la imagen, en % (0 = izquierda/arriba, 100 = derecha/abajo)
+#           posicion3d, normal3d = posición sobre el modelo 3D (ver README, "Puntos del modelo 3D")
+
+- nombre: Motores de tracción, 24 V
+  cantidad: "4"
+  costo: "Meta: menos de USD 100 c/u"
+  estado: disponible
+  visor:
+    numero: 1
+    nombre: Ruedas y tracción
+    texto: Un motor por rueda. Los elegimos con los ensayos del modelo a escala.
+    x: 9
+    y: 67
+
+- nombre: Motores de dirección NEMA 23
+  cantidad: "4"
+  costo: "[COSTO]"
+  estado: disponible
+  visor:
+    numero: 2
+    nombre: Dirección
+    texto: Cada rueda gira por su cuenta, para maniobrar con precisión.
+    x: 8
+    y: 36
+
+- nombre: Batería
+  cantidad: "1"
+  costo: "[COSTO]"
+  estado: disponible
+  visor:
+    numero: 4
+    nombre: Batería
+    texto: La energía de todo el rover durante cada prueba.
+    x: 58
+    y: 31
+
+- nombre: Placa de potencia del rover final
+  cantidad: "1"
+  costo: "[COSTO]"
+  estado: disponible
+  visor:
+    numero: 3
+    nombre: Control de motores
+    texto: Los drivers que reciben las órdenes y mueven cada motor.
+    x: 47
+    y: 14
+
+- nombre: Radios y antenas
+  cantidad: 2 enlaces
+  costo: "[COSTO]"
+  estado: disponible
+
+- nombre: Computadora de a bordo
+  cantidad: "1"
+  costo: "[COSTO]"
+  estado: disponible
+  visor:
+    numero: 5
+    nombre: Placa y computadora
+    texto: "El cerebro: reparte la energía, protege el sistema y habla con la estación de control."
+    x: 66
+    y: 9
+
+- nombre: Estructura e impresión 3D
+  cantidad: "—"
+  costo: "[COSTO]"
+  estado: disponible
+
+- nombre: Viaje y envío a Polonia
+  cantidad: "—"
+  costo: "[COSTO]"
+  estado: disponible

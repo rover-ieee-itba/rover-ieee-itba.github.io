@@ -1,0 +1,6 @@
+# Barra de financiamiento (página Explorá el rover). El porcentaje se calcula solo.
+# Escribí los montos como números enteros, sin puntos ni signos: 12000, no "12.000" ni "$12000".
+
+moneda: USD
+meta: "[META]"     # cuando esté definida: meta: 15000
+financiado: 0

@@ -1,0 +1,17 @@
+# Preguntas frecuentes (Inicio). "abierta: true" la muestra desplegada al cargar la página.
+
+- pregunta: ¿Qué es el European Rover Challenge?
+  respuesta: Una competencia internacional de robótica espacial en Cracovia, Polonia. Equipos universitarios operan rovers en un terreno que simula Marte, con pruebas inspiradas en misiones reales. En 2026 se anotaron 124 equipos de 29 países.
+  abierta: true
+
+- pregunta: ¿En qué etapa está el proyecto?
+  respuesta: "Validación: el modelo a escala ya anda con electrónica propia y el rover completo recorre en simulación el terreno de la competencia. Lo próximo es medir la tracción y construir el rover real."
+
+- pregunta: ¿Cómo se usa mi aporte?
+  respuesta: "[A DEFINIR: desglose del presupuesto]"
+
+- pregunta: ¿Puedo aportar componentes o servicios en vez de dinero?
+  respuesta: Sí. Motores, baterías, radios, fabricación de placas o mecanizado nos sirven tanto como los fondos.
+
+- pregunta: ¿Cuándo es la competencia?
+  respuesta: "[FECHAS ERC 2027 — todavía no publicadas]"

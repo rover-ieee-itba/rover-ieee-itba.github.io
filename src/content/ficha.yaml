@@ -1,0 +1,33 @@
+# Tabla de especificaciones (página Ficha técnica): una fila por elemento.
+
+- parametro: Estado
+  roverFinal: En diseño
+  modelo: Armado y funcionando
+
+- parametro: Masa
+  roverFinal: 40 kg
+  modelo: "[CONFIRMAR PESAJE]"
+
+- parametro: Chasis
+  roverFinal: 800 × 400 mm
+  modelo: Ruedas de 150 mm
+
+- parametro: Tracción
+  roverFinal: 4 motores, uno por rueda (en selección)
+  modelo: 4 motorreductores con encoder
+
+- parametro: Dirección
+  roverFinal: Independiente en cada rueda
+  modelo: 4 servos
+
+- parametro: Velocidad
+  roverFinal: ~1 m/s
+  modelo: "—"
+
+- parametro: Comunicación
+  roverFinal: WiFi principal + radio de respaldo en 433 MHz
+  modelo: Telemetría por WiFi
+
+- parametro: Seguridad
+  roverFinal: Parada de emergencia y fusibles
+  modelo: Parada de emergencia probada, fusible por motor

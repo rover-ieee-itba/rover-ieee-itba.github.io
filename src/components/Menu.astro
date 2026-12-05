@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import { enlace, sitio } from '../lib/contenido';
+import { foto } from '../lib/medios';
+
+interface Props {
+  /** Ruta de la página actual, para marcarla en el menú. */
+  actual: string;
+  /** En Inicio el menú va encima de la foto de portada. */
+  superpuesto?: boolean;
+}
+
+const { actual, superpuesto = false } = Astro.props;
+const s = await sitio();
+const logo = foto('ieee-claro.png', 'marca');
+const esActual = (link: string) => link.split('#')[0] === actual;
+---
+
+<header class:list={['menu', { 'menu--superpuesto': superpuesto }]}>
+  <div class="menu__barra contenedor">
+    <a class="menu__marca" href={enlace('/')} aria-label={`${s.nombre}, inicio`}>
+      <Image src={logo} alt="" width={40} height={40} loading="eager" />
+      <span>{s.nombre}</span>
+    </a>
+
+    <button class="menu__abrir" type="button" aria-expanded="false" aria-controls="menu-enlaces" aria-label="Abrir menú">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path class="menu__icono-abrir" d="M3 6h18M3 12h18M3 18h18"></path>
+        <path class="menu__icono-cerrar" d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+
+    <nav id="menu-enlaces" class="menu__enlaces" aria-label="Principal">
+      {
+        s.menu.map((m) => (
+          <a href={enlace(m.link)} aria-current={esActual(m.link) ? 'page' : undefined}>
+            {m.texto}
+          </a>
+        ))
+      }
+      <a class="boton boton--acento menu__cta" href={enlace(s.botonSponsor.link)}>{s.botonSponsor.texto}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('.menu__abrir');
+  const nav = document.getElementById('menu-enlaces');
+  if (boton && nav) {
+    const poner = (abierto: boolean) => {
+      boton.setAttribute('aria-expanded', String(abierto));
+      boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+      nav.classList.toggle('abierto', abierto);
+    };
+    boton.addEventListener('click', () => poner(boton.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) poner(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && boton.getAttribute('aria-expanded') === 'true') {
+        poner(false);
+        boton.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .menu { position: relative; z-index: 20; }
+  .menu--superpuesto { position: absolute; inset: 0 0 auto 0; }
+  .menu__barra {
+    min-height: var(--alto-menu);
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 20px;
+  }
+  .menu__marca {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .menu__marca img { width: 40px; height: 40px; }
+  .menu__enlaces { display: flex; gap: 24px; align-items: center; font-size: 14px; }
+  .menu__enlaces a:not(.boton) { color: var(--texto); text-decoration: none; padding-block: 6px; }
+  .menu__enlaces a:not(.boton):hover { color: var(--enlace); }
+  .menu__enlaces a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--acento); }
+  .menu__cta { padding: 10px 18px; font-size: 14px; }
+  .menu__abrir {
+    display: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--borde-fuerte);
+    color: var(--texto);
+    cursor: pointer;
+  }
+  .menu__icono-cerrar { display: none; }
+  .menu__abrir[aria-expanded='true'] .menu__icono-abrir { display: none; }
+  .menu__abrir[aria-expanded='true'] .menu__icono-cerrar { display: inline; }
+
+  /* Celular y tablet: el menú se colapsa (solo si hay JS; sin JS queda a la vista). */
+  @media (max-width: 1000px) {
+    :global(.js) .menu__abrir { display: inline-flex; }
+    .menu__barra { flex-wrap: wrap; }
+    :global(.js) .menu__enlaces {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 8px var(--margen) 24px;
+      background: var(--fondo);
+      border-bottom: 1px solid var(--borde);
+      font-size: 17px;
+    }
+    :global(.js) .menu__enlaces.abierto { display: flex; }
+    :global(.js) .menu__enlaces a:not(.boton) { padding: 14px 0; border-bottom: 1px solid var(--borde); }
+    :global(.js) .menu__enlaces a[aria-current='page'] { box-shadow: none; color: var(--enlace); }
+    :global(.js) .menu__cta { margin-top: 16px; padding: 16px; font-size: 16px; }
+    :global(html:not(.js)) .menu__enlaces { flex-wrap: wrap; gap: 12px 20px; }
+  }
+</style>

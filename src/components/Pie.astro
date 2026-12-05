@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { esPendiente, sitio } from '../lib/contenido';
+import { foto } from '../lib/medios';
+
+interface Props {
+  credito?: string;
+  borde?: boolean;
+}
+const { credito, borde = true } = Astro.props;
+const s = await sitio();
+const contactos = [
+  { nombre: s.mail, link: esPendiente(s.mail) ? undefined : `mailto:${s.mail}` },
+  ...s.redes.map((r) => ({ nombre: esPendiente(r.link) ? r.link : r.nombre, link: esPendiente(r.link) ? undefined : r.link })),
+];
+---
+
+<footer class:list={['pie contenedor', { 'pie--borde': borde }]}>
+  <div class="pie__fila">
+    <span class="pie__marcas">
+      <Image src={foto('ieee-claro.png', 'marca')} alt="IEEE ITBA" width={36} height={36} />
+      <Image src={foto('itba-claro.png', 'marca')} alt="ITBA" height={24} width={Math.round((456 / 153) * 24)} />
+      <span>{s.organizacion}</span>
+    </span>
+    <span class="pie__contacto">
+      {
+        contactos.map((c, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true"> · </span>}
+            {c.link ? <a href={c.link} rel={c.link.startsWith('http') ? 'noopener' : undefined}>{c.nombre}</a> : <span>{c.nombre}</span>}
+          </>
+        ))
+      }
+    </span>
+  </div>
+  {credito && <p class="pie__credito">{credito}</p>}
+</footer>
+
+<style>
+  .pie { padding-block: 24px 40px; font-size: 13px; color: var(--texto-4); }
+  .pie--borde { border-top: 1px solid var(--borde); }
+  .pie__fila { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  .pie__marcas { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+  .pie__marcas img:first-child { width: 36px; height: 36px; }
+  .pie__marcas img:nth-child(2) { height: 24px; width: auto; }
+  .pie__contacto a { color: var(--texto-4); }
+  .pie__contacto a:hover { color: var(--texto); }
+  .pie__credito { margin: 16px 0 0; font-size: 12px; }
+</style>

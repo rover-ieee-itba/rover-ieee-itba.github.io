@@ -1,0 +1,210 @@
+# Fotos y videos de la página Avances. Se muestran en este orden.
+#
+# FOTO (copiá el archivo a src/assets/fotos/ y sumá esto):
+# - titulo: La placa, soldada
+#   area: electronica              # chasis | electronica | software | brazo | telecomunicaciones | ciencia | dron
+#   fecha: Sep 2026
+#   foto: placa-soldada.jpg
+#   alt: Placa electrónica soldada, vista de los componentes
+#   texto: Fabricada y soldada por el equipo.
+#   publicar: true                 # false si aparecen caras y todavía no hay permiso
+#
+# VIDEO: igual, más   tipo: video,  video: archivo.mp4 (de public/videos/),  duracion: "0:32"
+#        y en foto la portada que genera `npm run videos`: videos/archivo.jpg
+# YOUTUBE: tipo: youtube,  youtube: <código que va después de watch?v=>,  duracion, y una foto de portada
+#
+# destacado: true = el elemento que se ve grande al entrar a la página (uno solo).
+
+- tipo: video
+  titulo: Modelo andando con su electrónica
+  area: chasis
+  fecha: Dic 2026
+  video: modelo-andando.mp4
+  duracion: "0:32"
+  foto: videos/modelo-andando.jpg
+  alt: El modelo a escala en el piso, con las cuatro ruedas giradas en distintos ángulos
+  texto: "El modelo a escala andando con la placa diseñada por el equipo: cada rueda se orienta por separado mientras avanza."
+  destacado: true
+  publicar: true
+
+- titulo: El modelo a escala, terminado
+  area: chasis
+  fecha: Ago 2026
+  foto: modelo-escala-taller.jpg
+  alt: Modelo a escala armado sobre una mesa del taller
+  texto: Impreso en 3D y montado en el taller. Es el banco de pruebas del rover real.
+  publicar: true
+
+- titulo: El equipo con el modelo
+  area: chasis
+  fecha: Ago 2026
+  foto: equipo-con-modelo.jpg
+  alt: El modelo a escala armado sobre la mesa del taller, con integrantes del equipo detrás
+  texto: El modelo recién montado en el taller, con parte del equipo que lo armó.
+  publicar: true
+
+- titulo: Pieza por pieza
+  area: chasis
+  fecha: Ago 2026
+  foto: equipo-armando-pieza.jpg
+  alt: Un integrante arma una pieza impresa en 3D del chasis en la mesa del taller
+  texto: Cada pieza del chasis se imprime en 3D y se arma a mano en el taller.
+  publicar: true
+
+- tipo: video
+  titulo: Primer andar del modelo
+  area: chasis
+  fecha: Ago 2026
+  video: primer-andar.mp4
+  duracion: "0:22"
+  foto: videos/primer-andar.jpg
+  alt: Cuadro del video del primer andar del modelo
+  texto: "[REVISAR QUÉ MUESTRA EL VIDEO]"
+  publicar: false
+
+- tipo: video
+  titulo: Prueba de dirección en banco
+  area: chasis
+  fecha: "[FECHA]"
+  video: prueba-direccion.mp4
+  duracion: "0:17"
+  foto: videos/prueba-direccion.jpg
+  alt: El modelo sostenido en el aire en el laboratorio, con un módulo de rueda girando
+  texto: Con el modelo en el aire probamos la suspensión y la dirección de cada rueda.
+  publicar: true
+
+- titulo: Integrando la electrónica en el modelo
+  area: chasis
+  fecha: Dic 2026
+  foto: modelo-integrando-electronica.jpeg
+  alt: El modelo en la mesa del laboratorio con la batería y los drivers de motor montados
+  texto: El modelo en el laboratorio, con la batería y los controladores de motor montados en el chasis.
+  publicar: true
+
+- titulo: La placa, en diseño
+  area: electronica
+  fecha: Sep 2026
+  foto: placa-diseno-kicad.png
+  alt: Diseño de la placa de potencia en KiCad
+  texto: Diseño de la placa de potencia propia.
+  publicar: true
+
+- titulo: La placa, soldada
+  area: electronica
+  fecha: Sep 2026
+  foto: placa-soldada.jpg
+  alt: Placa electrónica fabricada y soldada por el equipo
+  texto: Fabricada y soldada por el equipo. Hoy mueve las 4 ruedas.
+  publicar: true
+
+- titulo: La placa, montada en el rover
+  area: electronica
+  fecha: Nov 2026
+  foto: ../renders/rover-trasera-sin-fondo.png
+  alt: Vista trasera del modelo 3D del rover con la placa montada
+  texto: "Vista trasera del modelo 3D: la placa de potencia integrada al chasis, entre los módulos de dirección."
+  publicar: true
+
+- tipo: video
+  titulo: Estación de control con datos en vivo
+  area: software
+  fecha: "[FECHA]"
+  video: estacion-control.mp4
+  duracion: "1:15"
+  foto: videos/estacion-control.jpg
+  alt: Tablero de la estación de control con telemetría
+  texto: Telemetría del rover en tiempo real.
+  publicar: false
+
+- titulo: El terreno de la ERC, en simulación
+  area: software
+  fecha: Oct 2026
+  foto: terreno-erc-simulado.jpeg
+  alt: Terreno de la competencia reconstruido en 3D en el simulador
+  texto: Reconstrucción 3D del terreno oficial de la competencia.
+  publicar: true
+
+- titulo: El rover recorriendo el terreno
+  area: software
+  fecha: Oct 2026
+  foto: rover-sim-terreno.png
+  alt: Modelo del rover completo andando sobre el terreno simulado
+  texto: El rover completo andando en la simulación.
+  publicar: true
+
+- titulo: Dron armado de cero
+  area: dron
+  fecha: Ago 2026
+  foto: dron.jpg
+  alt: Dron armado por el equipo, vista cenital
+  texto: Para la prueba de navegación.
+  publicar: true
+
+- titulo: La electrónica del dron
+  area: dron
+  fecha: Ago 2026
+  foto: dron-electronica-equipo.jpg
+  alt: Un integrante muestra un componente electrónico del dron, sentado junto al marco en el laboratorio
+  texto: Primeros pasos del dron en el laboratorio, con los variadores montados en el marco.
+  publicar: true
+
+- titulo: Soldando el dron
+  area: dron
+  fecha: Ago 2026
+  foto: dron-soldando.jpg
+  alt: Un integrante suelda los cables del dron sobre la mesa del laboratorio
+  texto: Cada conexión del dron se suelda a mano en el laboratorio.
+  publicar: true
+
+- titulo: El dron, casi listo
+  area: dron
+  fecha: Ago 2026
+  foto: dron-armado-laboratorio.jpg
+  alt: Un integrante trabaja sobre el dron armado, con las hélices puestas, en el laboratorio
+  texto: Con las hélices y la electrónica montadas, en la mesa del laboratorio.
+  publicar: true
+
+- titulo: Trabajo en equipo
+  area: dron
+  fecha: Ago 2026
+  foto: dron-equipo-laboratorio.jpg
+  alt: Integrantes del equipo sonríen alrededor del dron en el laboratorio de electrónica
+  texto: El equipo del dron en el laboratorio, configurando la controladora de vuelo.
+  publicar: true
+
+- titulo: Configurando el vuelo
+  area: dron
+  fecha: Ago 2026
+  foto: dron-equipo-notebook.jpg
+  alt: Integrantes del equipo trabajan con una notebook junto al dron en el laboratorio
+  texto: Programando la controladora desde la notebook, con el dron sobre la mesa.
+  publicar: true
+
+- tipo: video
+  titulo: Prueba del dron
+  area: dron
+  fecha: Sep 2026
+  video: prueba-dron.mp4
+  duracion: "1:07"
+  foto: videos/prueba-dron.jpg
+  alt: Cuadro del video de la prueba del dron
+  texto: "[REVISAR QUÉ MUESTRA EL VIDEO]"
+  publicar: false
+
+- tipo: video
+  titulo: Brazo robótico
+  area: brazo
+  fecha: Sep 2026
+  video: brazo.mp4
+  duracion: "[?]"
+  foto: videos/brazo.jpg
+  alt: Cuadro del video del brazo robótico
+  texto: "[TEXTO DEL ÁREA]"
+  publicar: false
+
+- titulo: Estudio del cráter Jezero
+  area: ciencia
+  fecha: "2026"
+  falta: "[FALTA: recorte del mapa]"
+  texto: Mapa geológico y de pendientes, con una trayectoria planificada de 5 km.
+  publicar: true

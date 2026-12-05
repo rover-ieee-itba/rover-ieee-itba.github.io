@@ -1,0 +1,37 @@
+---
+// Foto optimizada (AVIF + WebP, varios tamaños). `nombre` es el archivo dentro de src/assets/<carpeta>/.
+import { Picture } from 'astro:assets';
+import { foto } from '../lib/medios';
+
+interface Props {
+  nombre: string;
+  alt: string;
+  carpeta?: string;
+  /** Ancho máximo en pantalla, para elegir tamaños. Ej: "(min-width: 1200px) 400px, 100vw" */
+  sizes?: string;
+  anchos?: number[];
+  /** true = está en el primer pantallazo: se carga ya, con prioridad. */
+  prioridad?: boolean;
+  class?: string;
+  style?: string;
+}
+
+const { nombre, alt, carpeta = 'fotos', sizes = '100vw', anchos, prioridad = false, class: clase, style } = Astro.props;
+const img = foto(nombre, carpeta);
+const tope = Math.min(img.width, 2000);
+const widths = (anchos ?? [400, 800, 1200, 1600, 2000]).filter((w) => w <= tope);
+if (!widths.includes(tope) && tope < 2000) widths.push(tope);
+---
+
+<Picture
+  src={img}
+  alt={alt}
+  formats={['avif', 'webp']}
+  widths={widths}
+  sizes={sizes}
+  loading={prioridad ? 'eager' : 'lazy'}
+  decoding={prioridad ? 'sync' : 'async'}
+  fetchpriority={prioridad ? 'high' : 'auto'}
+  class={clase}
+  style={style}
+/>

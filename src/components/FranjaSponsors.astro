@@ -1,0 +1,106 @@
+---
+// Franja deslizante: cada sponsor publicado alternado con espacios "Tu logo acá".
+// Se pausa con el mouse o el foco del teclado y queda quieta con "reducir movimiento".
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { enlace } from '../lib/contenido';
+import { foto } from '../lib/medios';
+
+interface Props {
+  sponsors: CollectionEntry<'sponsors'>[];
+  hueco: string;
+  linkHueco: string;
+}
+const { sponsors, hueco, linkHueco } = Astro.props;
+
+type Item = { tipo: 'sponsor'; s: CollectionEntry<'sponsors'>['data'] } | { tipo: 'hueco' };
+const bloque: Item[] = sponsors.length
+  ? sponsors.flatMap((s) => [{ tipo: 'sponsor', s: s.data } as Item, { tipo: 'hueco' } as Item, { tipo: 'hueco' } as Item, { tipo: 'hueco' } as Item])
+  : [{ tipo: 'hueco' }, { tipo: 'hueco' }, { tipo: 'hueco' }, { tipo: 'hueco' }];
+// Repetimos hasta llenar pantallas anchas (≈ 8 tarjetas de 280 px) y duplicamos para el bucle.
+let tira: Item[] = [...bloque];
+while (tira.length < 8) tira = [...tira, ...bloque];
+---
+
+<div class="franja" role="region" aria-label="Sponsors actuales">
+  <div class="franja__pista">
+    {
+      [0, 1].map((copia) => (
+        <ul class="franja__grupo" aria-hidden={copia === 1 ? 'true' : undefined}>
+          {tira.map((it) => (
+            <li>
+              {it.tipo === 'sponsor' ? (
+                it.s.link ? (
+                  <a class="franja__sponsor" href={it.s.link} rel="noopener" tabindex={copia === 1 ? -1 : undefined}>
+                    {it.s.logo ? <Image src={foto(it.s.logo, 'sponsors')} alt={it.s.nombre} height={70} /> : <span>{it.s.nombre}</span>}
+                  </a>
+                ) : (
+                  <div class="franja__sponsor">
+                    {it.s.logo ? <Image src={foto(it.s.logo, 'sponsors')} alt={it.s.nombre} height={70} /> : <span>{it.s.nombre}</span>}
+                  </div>
+                )
+              ) : (
+                <a class="franja__hueco" href={enlace(linkHueco)} tabindex={copia === 1 ? -1 : undefined}>
+                  <span class="franja__mas" aria-hidden="true">+</span>
+                  {hueco}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .franja {
+    overflow: hidden;
+    padding-bottom: 32px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .franja__pista { display: flex; width: max-content; animation: deslizar 28s linear infinite; }
+  .franja:hover .franja__pista,
+  .franja:focus-within .franja__pista { animation-play-state: paused; }
+  .franja__grupo { display: flex; gap: 20px; margin: 0; padding: 0 20px 0 0; list-style: none; }
+  @keyframes deslizar { to { transform: translateX(-50%); } }
+
+  .franja__sponsor,
+  .franja__hueco {
+    flex: none;
+    width: 260px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .franja__sponsor {
+    background: var(--texto);
+    color: var(--fondo);
+    font-family: var(--anton);
+    font-size: 30px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 16px;
+    text-align: center;
+  }
+  .franja__sponsor img { max-height: 70px; width: auto; object-fit: contain; }
+  .franja__hueco {
+    flex-direction: column;
+    gap: 4px;
+    border: 1px dashed var(--borde-fuerte);
+    color: var(--texto-4);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .franja__hueco:hover { color: var(--texto); border-color: var(--acento); }
+  .franja__mas { font-size: 22px; color: var(--acento); line-height: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .franja { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .franja__pista { animation: none; padding-inline: var(--margen); }
+    .franja__grupo[aria-hidden='true'] { display: none; }
+  }
+</style>

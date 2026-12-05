@@ -1,0 +1,66 @@
+---
+// Días, horas y minutos hasta la ERC. El valor se calcula al construir el sitio (se ve sin JS)
+// y un script chico lo actualiza en el navegador cada 30 s.
+interface Props {
+  fecha: Date;
+  hora: string;
+  zonaHoraria: string;
+  etiquetas: { dias: string; horas: string; minutos: string; para: string };
+  aviso?: string;
+}
+const { fecha, hora, zonaHoraria, etiquetas, aviso } = Astro.props;
+const objetivo = `${fecha.toISOString().slice(0, 10)}T${hora}:00${zonaHoraria}`;
+const ms = Math.max(0, new Date(objetivo).getTime() - Date.now());
+const pad = (n: number) => String(n).padStart(2, '0');
+const dias = Math.floor(ms / 86400000);
+const horas = pad(Math.floor(ms / 3600000) % 24);
+const minutos = pad(Math.floor(ms / 60000) % 60);
+---
+
+<div class="cuenta" data-objetivo={objetivo} role="group" aria-label={`Cuenta regresiva ${etiquetas.para}`}>
+  <div class="cuenta__caja"><div class="cuenta__num acento" data-parte="d">{dias}</div><div class="cuenta__et">{etiquetas.dias}</div></div>
+  <div class="cuenta__caja"><div class="cuenta__num" data-parte="h">{horas}</div><div class="cuenta__et">{etiquetas.horas}</div></div>
+  <div class="cuenta__caja"><div class="cuenta__num" data-parte="m">{minutos}</div><div class="cuenta__et">{etiquetas.minutos}</div></div>
+  <div class="cuenta__texto">
+    <span class="cuenta__para">{etiquetas.para}</span>
+    {aviso && <span>{aviso}</span>}
+  </div>
+</div>
+
+<script>
+  const el = document.querySelector<HTMLElement>('.cuenta[data-objetivo]');
+  if (el) {
+    const objetivo = new Date(el.dataset.objetivo!).getTime();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const parte = (p: string) => el.querySelector<HTMLElement>(`[data-parte="${p}"]`)!;
+    const actualizar = () => {
+      const ms = Math.max(0, objetivo - Date.now());
+      parte('d').textContent = String(Math.floor(ms / 86400000));
+      parte('h').textContent = pad(Math.floor(ms / 3600000) % 24);
+      parte('m').textContent = pad(Math.floor(ms / 60000) % 60);
+    };
+    actualizar();
+    setInterval(actualizar, 30000);
+  }
+</script>
+
+<style>
+  .cuenta { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+  .cuenta__caja { background: rgba(26, 12, 7, 0.75); border: 1px solid var(--borde-fuerte); padding: 14px 20px; min-width: 96px; }
+  .cuenta__num { font-family: var(--anton); font-size: clamp(36px, 5vw, 48px); line-height: 1; font-variant-numeric: tabular-nums; }
+  .cuenta__et { font-size: 12px; letter-spacing: 0.12em; margin-top: 4px; }
+  .cuenta__texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--rotulo-portada);
+  }
+  .cuenta__para { font-weight: 700; color: var(--texto); }
+  @media (max-width: 480px) {
+    .cuenta__caja { min-width: 0; flex: 1 1 0; padding: 12px 14px; }
+    .cuenta__texto { flex-basis: 100%; padding-left: 0; }
+  }
+</style>

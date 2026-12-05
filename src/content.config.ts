@@ -163,6 +163,13 @@ const textos = defineCollection({
       lista: z.array(z.string()).optional(),
       pasos: z.array(z.object({ numero: texto('numero'), titulo: texto('titulo'), texto: texto('texto') }).strict()).optional(),
       tarjetas: z.array(tarjeta).optional(),
+      fotos: z
+        .array(
+          z
+            .object({ foto: archivo('fotos'), alt: texto('alt'), ajuste: z.enum(['cubrir', 'contener']).default('cubrir') })
+            .strict(),
+        )
+        .optional(),
       nota: z.string().optional(),
       etiquetas: z.record(z.string(), z.string()).optional(),
     })

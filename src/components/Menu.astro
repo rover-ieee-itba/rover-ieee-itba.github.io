@@ -13,7 +13,7 @@ interface Props {
 const { actual, superpuesto = false } = Astro.props;
 const s = await sitio();
 const logo = foto('ieee-claro.png', 'marca');
-const esActual = (link: string) => link.split('#')[0] === actual;
+const esActual = (link: string) => !link.includes('#') && link === actual;
 ---
 
 <header class:list={['menu', { 'menu--superpuesto': superpuesto }]}>

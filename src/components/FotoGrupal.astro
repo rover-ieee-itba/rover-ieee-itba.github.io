@@ -1,0 +1,18 @@
+---
+// Foto grupal, o su reemplazo si en sitio.yaml está "publicar: false".
+import Foto from './Foto.astro';
+import { sitio } from '../lib/contenido';
+
+interface Props { class?: string; style?: string }
+const { class: clase, style } = Astro.props;
+const { fotoGrupal: g } = await sitio();
+---
+
+<Foto
+  nombre={g.publicar ? g.foto : g.reemplazo}
+  alt={g.publicar ? g.alt : g.altReemplazo}
+  class={clase}
+  style={style}
+  sizes="100vw"
+  anchos={[800, 1200, 1600]}
+/>

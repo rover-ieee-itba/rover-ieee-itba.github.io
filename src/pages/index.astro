@@ -1,4 +1,288 @@
 ---
+import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import CuentaRegresiva from '../components/CuentaRegresiva.astro';
+import FranjaSponsors from '../components/FranjaSponsors.astro';
+import VideoBucle from '../components/VideoBucle.astro';
+import BloqueEquipo from '../components/BloqueEquipo.astro';
+import { bloque, enlace, esPendiente, etiqueta, lista, rellenar, sitio } from '../lib/contenido';
+import { hayVideo } from '../lib/medios';
+
+const s = await sitio();
+const [portada, sponsorsTxt, rover, hoy, franja, equipo, sumate, faqTxt] = await Promise.all(
+  ['inicio-portada', 'inicio-sponsors', 'inicio-rover', 'inicio-hoy', 'inicio-franja', 'inicio-equipo', 'inicio-sumate', 'inicio-preguntas'].map(bloque),
+);
+const { Content: TextoPortada } = await render(portada);
+const { Content: TextoRover } = await render(rover);
+const { Content: TextoSumate } = await render(sumate);
+
+const sponsors = await lista('sponsors');
+const destacado = sponsors.find((x) => x.data.destacado);
+const preguntas = await lista('preguntas');
+const lineas = (t = '') => rellenar(t, s).split('\n');
+const calendarioListo = !esPendiente(s.calendario);
+const mailListo = !esPendiente(s.mail);
 ---
-<Base titulo="ROVER IEEE ITBA"><p class="contenedor">prueba</p></Base>
+
+<Base titulo={s.nombre} menuSuperpuesto credito={s.portada.credito}>
+  <!-- Portada -->
+  <section class="portada">
+    <Foto nombre={s.portada.foto} alt="" prioridad class="portada__fondo" sizes="100vw" />
+    <div class="portada__velo" aria-hidden="true"></div>
+    <div class="portada__contenido contenedor">
+      <p class="rotulo portada__rotulo">{portada.data.rotulo}</p>
+      <h1 class="anton portada__titulo">
+        {portada.data.titulo} {portada.data.acento && <span class="acento">{portada.data.acento}</span>}
+      </h1>
+      <div class="portada__texto"><TextoPortada /></div>
+      <div class="botones">
+        {portada.data.botones?.map((b, i) => (
+          <a class:list={['boton', i === 0 ? 'boton--acento' : 'boton--borde']} href={enlace(b.link)}>{b.texto}</a>
+        ))}
+      </div>
+      <CuentaRegresiva
+        fecha={s.erc.fecha}
+        hora={s.erc.hora}
+        zonaHoraria={s.erc.zonaHoraria}
+        aviso={s.erc.aviso}
+        etiquetas={{
+          dias: etiqueta(portada, 'dias', 'DÍAS'),
+          horas: etiqueta(portada, 'horas', 'HORAS'),
+          minutos: etiqueta(portada, 'minutos', 'MINUTOS'),
+          para: etiqueta(portada, 'para', 'para la ERC 2027'),
+        }}
+      />
+    </div>
+  </section>
+
+  <!-- Números de la ERC -->
+  <section class="numeros contenedor" aria-label="La competencia en números">
+    {s.numeros.map((n) => (
+      <div><div class="anton numeros__valor">{n.valor}</div><div class="numeros__texto">{n.texto}</div></div>
+    ))}
+  </section>
+
+  <!-- Sponsors actuales -->
+  <section aria-labelledby="t-sponsors">
+    <div class="contenedor sponsors__cabecera">
+      <div class="cabecera-seccion">
+        <div>
+          <p class="rotulo">{sponsorsTxt.data.rotulo}</p>
+          <h2 id="t-sponsors" class="anton t44">{sponsorsTxt.data.titulo}</h2>
+        </div>
+        {sponsorsTxt.data.enlaces?.map((e) => <a class="enlace-flecha" href={enlace(e.link)}>{e.texto}</a>)}
+      </div>
+    </div>
+    <FranjaSponsors sponsors={sponsors} hueco={etiqueta(sponsorsTxt, 'hueco', 'Tu logo acá')} linkHueco="/#sumate" />
+    <div class:list={['contenedor sponsors__pie', { 'sponsors__pie--solo': !destacado }]}>
+      {destacado && (
+        <div class="destacado">
+          <span class="destacado__nombre">{destacado.data.nombre}</span>
+          <span class="destacado__aporte">{destacado.data.aporte}</span>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- El rover -->
+  <section id="rover" class="rover contenedor">
+    <div class="rover__texto">
+      <p class="rotulo">{rover.data.rotulo}</p>
+      <h2 class="anton t64">{lineas(rover.data.titulo).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+      <div class="parrafo"><TextoRover /></div>
+      <div class="enlaces">
+        {rover.data.enlaces?.map((e, i) => <a class:list={['enlace-flecha', { 'enlace-flecha--suave': i > 0 }]} href={enlace(e.link)}>{e.texto}</a>)}
+      </div>
+    </div>
+    <Foto nombre="rover-frente-sin-fondo.png" carpeta="renders" alt={etiqueta(rover, 'altImagen', 'Modelo 3D del chasis del rover')} class="rover__imagen" sizes="(min-width: 1200px) 560px, (min-width: 1040px) 50vw, 100vw" anchos={[400, 600, 991]} />
+  </section>
+
+  <!-- Dónde estamos hoy -->
+  <section class="hoy contenedor" aria-labelledby="t-hoy">
+    <div class="cabecera-seccion hoy__cabecera">
+      <h2 id="t-hoy" class="anton t48">{hoy.data.titulo}</h2>
+      {hoy.data.enlaces?.map((e) => <a class="enlace-flecha" href={enlace(e.link)}>{e.texto}</a>)}
+    </div>
+    <div class="hoy__grilla">
+      {hoy.data.tarjetas?.map((t) => (
+        <article class="tarjeta">
+          {t.video && hayVideo(t.video) ? (
+            <VideoBucle video={t.video} portada={t.foto} alt={t.alt} class="tarjeta__medio" />
+          ) : (
+            <Foto nombre={t.foto} alt={t.alt} class="tarjeta__medio" sizes="(min-width: 1200px) 380px, (min-width: 760px) 33vw, 100vw" anchos={[400, 800]} />
+          )}
+          <div class="tarjeta__cuerpo">
+            <h3>{t.titulo}</h3>
+            <p>{t.texto}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Franja de fotos -->
+  <section class="franja-fotos" aria-label="Fotos del proyecto">
+    {franja.data.fotos?.map((f) => (
+      <Foto nombre={f.foto} alt={f.alt} class:list={['franja-fotos__foto', { 'franja-fotos__foto--contener': f.ajuste === 'contener' }]} sizes="(min-width: 760px) 25vw, 50vw" anchos={[400, 600, 800]} />
+    ))}
+  </section>
+
+  <!-- El equipo -->
+  <BloqueEquipo
+    rotulo={equipo.data.rotulo}
+    titulo={lineas(equipo.data.titulo)}
+    botones={equipo.data.botones ?? []}
+  />
+
+  <!-- Sumate -->
+  <section id="sumate" class="sumate sobre-acento" aria-labelledby="t-sumate">
+    <div class="contenedor sumate__dentro">
+      <div class="sumate__texto">
+        <h2 id="t-sumate" class="anton t80">{sumate.data.titulo}</h2>
+        <div class="sumate__parrafo"><TextoSumate /></div>
+        <div class="botones">
+          <a class="boton boton--oscuro" href={calendarioListo ? s.calendario : undefined} aria-disabled={calendarioListo ? undefined : 'true'} title={calendarioListo ? undefined : s.calendario}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+            {etiqueta(sumate, 'calendario', 'Agendá una reunión de 20 min')}
+          </a>
+          <a class="boton boton--borde-oscuro" href={mailListo ? `mailto:${s.mail}` : undefined}>{s.mail}</a>
+        </div>
+      </div>
+      <ul class="sumate__lista">
+        {sumate.data.lista?.map((b) => <li>{b}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes -->
+  <section id="preguntas" class="faq contenedor" aria-labelledby="t-faq">
+    <h2 id="t-faq" class="anton t48">{faqTxt.data.titulo}</h2>
+    {preguntas.map((p) => (
+      <details open={p.data.abierta}>
+        <summary>{p.data.pregunta}</summary>
+        <p>{p.data.respuesta}</p>
+      </details>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .t44 { font-size: var(--t-44); }
+  .t48 { font-size: var(--t-48); }
+  .t64 { font-size: var(--t-64); }
+  .t80 { font-size: var(--t-80); line-height: 0.92; }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Portada: el espacio superior deja lugar al menú, aunque el contenido crezca. */
+  .portada {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: max(min(800px, 100svh), 640px);
+    padding-top: calc(var(--alto-menu) + clamp(48px, 8vh, 72px));
+    isolation: isolate;
+  }
+  .portada :global(.portada__fondo) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .portada__velo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(26, 12, 7, 0.6) 0%, rgba(26, 12, 7, 0.4) 45%, var(--fondo) 100%);
+  }
+  .portada__contenido { width: 100%; padding-bottom: 80px; }
+  .portada__rotulo { margin-bottom: 16px; color: var(--rotulo-portada); }
+  .portada__titulo { font-size: var(--t-portada); line-height: 1.02; max-width: 1000px; }
+  .portada__texto { margin: 28px 0 32px; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; max-width: 620px; }
+  .portada__texto :global(p) { margin: 0; }
+
+  .numeros {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    padding-block: 64px;
+    border-bottom: 1px solid var(--borde);
+  }
+  .numeros__valor { font-size: var(--t-80); line-height: 1; color: var(--acento); }
+  .numeros__texto { margin-top: 8px; }
+
+  .sponsors__cabecera { padding-block: 72px 28px; }
+  .sponsors__pie { padding-bottom: 72px; border-bottom: 1px solid var(--borde); }
+  .sponsors__pie--solo { padding-bottom: 40px; }
+  .destacado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: center;
+    padding: 20px 24px;
+    background: var(--superficie);
+    border-left: 4px solid var(--acento);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .destacado__nombre { font-weight: 700; }
+  .destacado__aporte { color: var(--texto-2); }
+
+  .rover { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 96px; }
+  .rover__texto { flex: 1 1 420px; min-width: 0; }
+  .rover__texto h2 { margin-bottom: 20px; }
+  .parrafo { margin: 0 0 24px; font-size: 17px; line-height: 1.65; color: var(--texto-2); }
+  .parrafo :global(p) { margin: 0; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 24px; }
+  .rover :global(.rover__imagen) { flex: 1 1 520px; min-width: 0; width: 100%; height: clamp(280px, 40vw, 480px); object-fit: contain; }
+
+  .hoy { padding-bottom: 96px; }
+  .hoy__cabecera { margin-bottom: 32px; }
+  .hoy__grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .tarjeta { background: var(--superficie); }
+  .tarjeta :global(.tarjeta__medio) { width: 100%; height: 240px; object-fit: cover; }
+  .tarjeta__cuerpo { padding: 20px; }
+  .tarjeta h3 { margin: 0 0 8px; font-size: 18px; }
+  .tarjeta p { margin: 0; color: var(--texto-3); line-height: 1.5; font-size: 15px; }
+
+  .franja-fotos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .franja-fotos :global(.franja-fotos__foto) { width: 100%; height: 300px; object-fit: cover; }
+  .franja-fotos :global(.franja-fotos__foto--contener) { object-fit: contain; background: var(--superficie); }
+
+  .sumate { background: var(--acento); color: var(--fondo); }
+  .sumate__dentro { display: flex; flex-wrap: wrap; gap: 56px; padding-block: 96px; }
+  .sumate__texto { flex: 1 1 440px; min-width: 0; }
+  .sumate__texto h2 { margin-bottom: 20px; }
+  .sumate__parrafo { margin: 0 0 28px; font-size: 18px; line-height: 1.6; }
+  .sumate__parrafo :global(p) { margin: 0; }
+  .sumate a[aria-disabled='true'] { cursor: default; }
+  .sumate__lista {
+    flex: 1 1 380px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .sumate__lista li { padding: 20px 0; border-top: 2px solid var(--fondo); }
+  .sumate__lista li:last-child { border-bottom: 2px solid var(--fondo); }
+
+  .faq { max-width: 860px; padding-block: 96px; }
+  .faq h2 { margin-bottom: 24px; }
+  .faq details { border-top: 1px solid var(--borde); padding: 22px 0; }
+  .faq details:last-of-type { border-bottom: 1px solid var(--borde); }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style-position: outside; padding-right: 8px; }
+  .faq summary::marker { color: var(--acento); }
+  .faq details p { margin: 12px 0 0; color: var(--texto-2); line-height: 1.6; }
+
+  @media (max-width: 1040px) {
+    .hoy__grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 48px; }
+    .hoy__grilla { grid-template-columns: 1fr; }
+    .franja-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .franja-fotos :global(.franja-fotos__foto) { height: 200px; }
+    .rover, .hoy, .sumate__dentro, .faq { padding-block: 64px; }
+    .hoy { padding-top: 0; }
+    .portada__contenido { padding-bottom: 56px; }
+  }
+</style>

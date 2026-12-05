@@ -169,15 +169,15 @@
   fecha: Ago 2026
   foto: dron-equipo-laboratorio.jpg
   alt: Integrantes del equipo sonríen alrededor del dron en el laboratorio de electrónica
-  texto: El equipo del dron en el laboratorio, configurando la controladora de vuelo.
+  texto: El equipo del dron, reunido alrededor del marco en el laboratorio de electrónica.
   publicar: true
 
-- titulo: Configurando el vuelo
+- titulo: Entre la notebook y el dron
   area: dron
   fecha: Ago 2026
   foto: dron-equipo-notebook.jpg
   alt: Integrantes del equipo trabajan con una notebook junto al dron en el laboratorio
-  texto: Programando la controladora desde la notebook, con el dron sobre la mesa.
+  texto: Parte del trabajo pasa por la notebook, con el dron sobre la mesa.
   publicar: true
 
 - tipo: video

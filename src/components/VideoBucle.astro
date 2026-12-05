@@ -1,0 +1,74 @@
+---
+// Video corto en bucle, mudo, que solo corre cuando está en pantalla.
+// Con "reducir movimiento" o ahorro de datos queda la imagen fija. Tiene botón de pausa (WCAG 2.2.2).
+import { getImage } from 'astro:assets';
+import { foto, rutaVideo } from '../lib/medios';
+
+interface Props {
+  video: string;
+  portada: string;
+  alt: string;
+  class?: string;
+}
+const { video, portada, alt, class: clase } = Astro.props;
+const poster = await getImage({ src: foto(portada), width: 800, format: 'webp' });
+---
+
+<div class:list={['bucle', clase]} data-bucle>
+  <video muted loop playsinline preload="none" poster={poster.src} aria-label={alt} src={rutaVideo(video)}></video>
+  <button class="bucle__boton" type="button" aria-label="Pausar el video" hidden>
+    <svg class="bucle__pausa" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg>
+    <svg class="bucle__play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+  </button>
+</div>
+
+<script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const lento = !!ahorro && (ahorro.saveData || /(^|-)2g$/.test(ahorro.effectiveType ?? ''));
+  document.querySelectorAll<HTMLElement>('[data-bucle]').forEach((caja) => {
+    const v = caja.querySelector('video')!;
+    const b = caja.querySelector<HTMLButtonElement>('.bucle__boton')!;
+    if (quieto || lento) return; // queda la portada
+    let pausadoPorUsuario = false;
+    b.hidden = false;
+    const marcar = () => {
+      const pausado = v.paused;
+      b.setAttribute('aria-label', pausado ? 'Reproducir el video' : 'Pausar el video');
+      b.classList.toggle('pausado', pausado);
+    };
+    v.addEventListener('play', marcar);
+    v.addEventListener('pause', marcar);
+    b.addEventListener('click', () => {
+      if (v.paused) { pausadoPorUsuario = false; v.play().catch(() => {}); }
+      else { pausadoPorUsuario = true; v.pause(); }
+    });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !pausadoPorUsuario) v.play().catch(() => {});
+      else if (!e.isIntersecting) v.pause();
+    }, { threshold: 0.4 }).observe(v);
+  });
+</script>
+
+<style>
+  .bucle { position: relative; background: var(--fondo-hondo); }
+  .bucle video { width: 100%; height: 100%; object-fit: cover; }
+  .bucle__boton {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 12, 7, 0.8);
+    color: var(--texto);
+    border: 1px solid var(--borde-fuerte);
+    cursor: pointer;
+  }
+  .bucle__boton[hidden] { display: none; }
+  .bucle__play { display: none; }
+  .bucle__boton.pausado .bucle__play { display: block; }
+  .bucle__boton.pausado .bucle__pausa { display: none; }
+</style>

@@ -50,6 +50,8 @@ body {
 
 img, video, svg { display: block; max-width: 100%; }
 img { height: auto; }
+/* <picture> no arma caja propia: la foto se ubica como si fuera el <img> directo. */
+picture { display: contents; }
 
 a { color: var(--enlace); }
 a:hover { color: var(--texto); }

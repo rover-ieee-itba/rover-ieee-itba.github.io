@@ -52,15 +52,15 @@
   publicar: true
 
 - tipo: video
-  titulo: Primer andar del modelo
+  titulo: Armando el modelo en el taller
   area: chasis
   fecha: Ago 2026
   video: primer-andar.mp4
   duracion: "0:22"
   foto: videos/primer-andar.jpg
-  alt: Cuadro del video del primer andar del modelo
-  texto: "[REVISAR QUÉ MUESTRA EL VIDEO]"
-  publicar: false
+  alt: Integrantes del equipo armando las piezas del modelo a escala en una mesa de taller
+  texto: Una tarde de armado en el taller, con las piezas impresas del modelo sobre la mesa.
+  publicar: false   # aparecen caras: falta el permiso
 
 - tipo: video
   titulo: Prueba de dirección en banco
@@ -112,9 +112,9 @@
   video: estacion-control.mp4
   duracion: "1:15"
   foto: videos/estacion-control.jpg
-  alt: Tablero de la estación de control con telemetría
+  alt: Grabación de pantalla de la estación de control con gráficos, registros y mapa 3D del terreno
   texto: Telemetría del rover en tiempo real.
-  publicar: false
+  publicar: false   # revisado: grabación de pantalla, sin caras. Listo para publicar con tu OK
 
 - titulo: El terreno de la ERC, en simulación
   area: software
@@ -187,20 +187,20 @@
   video: prueba-dron.mp4
   duracion: "1:07"
   foto: videos/prueba-dron.jpg
-  alt: Cuadro del video de la prueba del dron
-  texto: "[REVISAR QUÉ MUESTRA EL VIDEO]"
-  publicar: false
+  alt: El dron apoyado sobre una cancha de césped sintético, con integrantes del equipo y el control remoto
+  texto: Primera salida del dron a la cancha, con el control remoto en mano.
+  publicar: false   # aparecen caras: falta el permiso. Pesa 22 MB: conviene YouTube sin listar
 
 - tipo: video
   titulo: Brazo robótico
   area: brazo
   fecha: Sep 2026
   video: brazo.mp4
-  duracion: "[?]"
+  duracion: "2:34"
   foto: videos/brazo.jpg
-  alt: Cuadro del video del brazo robótico
-  texto: "[TEXTO DEL ÁREA]"
-  publicar: false
+  alt: Grabación de pantalla del brazo robótico simulado en RViz
+  texto: El brazo robótico en simulación, moviendo sus articulaciones en RViz.
+  publicar: false   # revisado: grabación de pantalla, sin caras. Listo para publicar con tu OK
 
 - titulo: Estudio del cráter Jezero
   area: ciencia

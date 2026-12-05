@@ -1,0 +1,314 @@
+---
+import { getImage } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import { bloque, enlace, etiqueta, lista, rellenar, sitio } from '../lib/contenido';
+import { foto, rutaVideo } from '../lib/medios';
+
+const s = await sitio();
+const [portada, cierre] = await Promise.all(['avances-portada', 'avances-cierre'].map(bloque));
+const { Content: TextoPortada } = await render(portada);
+const et = (k: string, d = '') => etiqueta(portada, k, d);
+
+const equipos = await lista('equipos');
+const nombreArea = Object.fromEntries(equipos.map((e) => [e.id, e.data.corto]));
+const elementos = await lista('galeria');
+
+// Datos de cada elemento para el visor (imágenes grandes ya optimizadas).
+const items = await Promise.all(
+  elementos.map(async (e, i) => {
+    const d = e.data;
+    const img = d.foto ? await getImage({ src: foto(d.foto), widths: [800, 1200, 1600], format: 'webp', quality: 80 }) : null;
+    return {
+      i,
+      id: e.id,
+      tipo: d.tipo,
+      titulo: d.titulo,
+      area: d.area.id,
+      areaNombre: nombreArea[d.area.id] ?? d.area.id,
+      fecha: d.fecha,
+      texto: d.texto,
+      alt: d.alt ?? '',
+      img: img?.src ?? null,
+      srcset: img?.srcSet.attribute ?? null,
+      video: d.video ? rutaVideo(d.video) : null,
+      youtube: d.youtube ?? null,
+      duracion: d.duracion ?? '',
+      falta: d.falta ?? '',
+      tipoTexto: d.tipo === 'foto' ? et('foto', 'Foto') : `${et('video', 'Video')} · ${d.duracion ?? ''}`,
+    };
+  }),
+);
+const inicial = Math.max(0, items.findIndex((x) => elementos[x.i].data.destacado));
+const sel = items[inicial];
+const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
+---
+
+<Base titulo="Avances" descripcion="Fotos y videos reales del taller, el laboratorio y las pruebas del rover." bordePie={false}>
+  <section class="contenedor portada">
+    <div>
+      <p class="rotulo">{rellenar(portada.data.rotulo ?? '', s)}</p>
+      <h1 class="anton">{portada.data.titulo}</h1>
+    </div>
+    <div class="portada__texto"><TextoPortada /></div>
+  </section>
+
+  <section class="contenedor" aria-label="Elemento seleccionado">
+    <div class="visor" data-visor>
+      <div class="visor__medio" data-medio>
+        <!-- El contenido inicial lo arma el servidor; el script lo reemplaza al elegir otro elemento -->
+        {sel?.video ? (
+          <video controls playsinline preload="none" poster={sel.img ?? undefined} src={sel.video} aria-label={sel.alt}></video>
+        ) : sel?.img ? (
+          <img src={sel.img} srcset={sel.srcset ?? undefined} sizes="(min-width: 1200px) 820px, 100vw" alt={sel.alt} />
+        ) : (
+          <div class="falta">{sel?.falta}</div>
+        )}
+      </div>
+      <div class="visor__info">
+        <div class="visor__meta" data-v="meta">{sel?.areaNombre} · {sel?.fecha}</div>
+        <h2 class="anton" data-v="titulo">{sel?.titulo}</h2>
+        <p data-v="texto">{sel?.texto}</p>
+        <div class="visor__pie">
+          <span data-v="tipo">{sel?.tipoTexto}</span>
+          <button type="button" class="visor__ampliar" data-ampliar>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
+            {et('ampliar', 'Ver en pantalla completa')}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor filtros" aria-label="Filtrar por área">
+    <button type="button" class="chip" aria-pressed="true" data-filtro="todo">{et('todo', 'Todo')}</button>
+    {areasConItems.map((a) => <button type="button" class="chip" aria-pressed="false" data-filtro={a.id}>{a.data.corto}</button>)}
+  </section>
+
+  <section class="contenedor" aria-label="Fotos y videos">
+    <ul class="grilla">
+      {items.map((x) => (
+        <li data-area={x.area}>
+          <button type="button" class="miniatura" data-elegir={x.i} aria-pressed={x.i === inicial ? 'true' : 'false'} aria-label={`${x.titulo} (${x.tipoTexto})`}>
+            {elementos[x.i].data.foto ? (
+              <Foto nombre={elementos[x.i].data.foto!} alt="" class="miniatura__img" sizes="(min-width: 1200px) 290px, (min-width: 760px) 25vw, 50vw" anchos={[300, 600]} />
+            ) : (
+              <span class="miniatura__falta">{x.falta}</span>
+            )}
+            {x.tipo !== 'foto' && <span class="miniatura__dur" aria-hidden="true">▶ {x.duracion}</span>}
+            <span class="miniatura__titulo" aria-hidden="true">{x.titulo}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="cierre sobre-acento">
+    <div class="contenedor cierre__dentro">
+      <h2 class="anton">{cierre.data.titulo}</h2>
+      {cierre.data.botones?.map((b) => <a class="boton boton--oscuro" href={enlace(b.link)}>{b.texto}</a>)}
+    </div>
+  </section>
+
+  <dialog class="pantalla" data-pantalla aria-label="Pantalla completa">
+    <div class="pantalla__medio" data-pmedio></div>
+    <div class="pantalla__barra">
+      <button type="button" class="pantalla__btn" data-anterior aria-label={et('anterior', 'Anterior')}>←</button>
+      <p class="pantalla__titulo" data-ptitulo></p>
+      <button type="button" class="pantalla__btn" data-siguiente aria-label={et('siguiente', 'Siguiente')}>→</button>
+      <button type="button" class="pantalla__btn" data-cerrar aria-label={et('cerrar', 'Cerrar')}>✕</button>
+    </div>
+  </dialog>
+
+  <script type="application/json" data-items set:html={JSON.stringify(items)} />
+  <script type="application/json" data-textos set:html={JSON.stringify({ reproducir: et('reproducir', 'Reproducir el video') })} />
+</Base>
+
+<script>
+  type Item = {
+    i: number; tipo: 'foto' | 'video' | 'youtube'; titulo: string; area: string; areaNombre: string; fecha: string; texto: string;
+    alt: string; img: string | null; srcset: string | null; video: string | null; youtube: string | null; duracion: string; falta: string; tipoTexto: string;
+  };
+  const items: Item[] = JSON.parse(document.querySelector('[data-items]')!.textContent || '[]');
+  const textos = JSON.parse(document.querySelector('[data-textos]')!.textContent || '{}');
+  const medio = document.querySelector<HTMLElement>('[data-medio]')!;
+  const v = (k: string) => document.querySelector<HTMLElement>(`[data-v="${k}"]`)!;
+  const dialogo = document.querySelector<HTMLDialogElement>('[data-pantalla]')!;
+  const pmedio = document.querySelector<HTMLElement>('[data-pmedio]')!;
+  const ptitulo = document.querySelector<HTMLElement>('[data-ptitulo]')!;
+  let actual = Number(document.querySelector<HTMLElement>('[data-elegir][aria-pressed="true"]')?.dataset.elegir ?? 0);
+  let filtro = 'todo';
+
+  // Arma el medio (foto, video o YouTube diferido) de un elemento.
+  function crearMedio(x: Item, grande = false): HTMLElement {
+    if (x.tipo === 'youtube' && x.youtube) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'yt';
+      b.setAttribute('aria-label', `${textos.reproducir}: ${x.titulo}`);
+      if (x.img) b.style.backgroundImage = `url("${x.img}")`;
+      b.innerHTML = '<span class="yt__play" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="#1A0C07"><path d="M8 5v14l11-7z"/></svg></span>';
+      // YouTube recién se carga al hacer clic (sin cookies hasta ese momento).
+      b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(x.youtube!)}?autoplay=1&rel=0`;
+        f.title = x.titulo;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        b.replaceWith(f);
+      }, { once: true });
+      return b;
+    }
+    if (x.tipo === 'video' && x.video) {
+      const el = document.createElement('video');
+      el.controls = true;
+      el.playsInline = true;
+      el.preload = 'none';
+      if (x.img) el.poster = x.img;
+      el.src = x.video;
+      el.setAttribute('aria-label', x.alt || x.titulo);
+      return el;
+    }
+    if (x.img) {
+      const im = document.createElement('img');
+      im.src = x.img;
+      if (x.srcset) im.srcset = x.srcset;
+      im.sizes = grande ? '100vw' : '(min-width: 1200px) 820px, 100vw';
+      im.alt = x.alt;
+      return im;
+    }
+    const d = document.createElement('div');
+    d.className = 'falta';
+    d.textContent = x.falta;
+    return d;
+  }
+
+  function elegir(i: number) {
+    const x = items[i];
+    if (!x) return;
+    actual = i;
+    medio.replaceChildren(crearMedio(x));
+    v('meta').textContent = `${x.areaNombre} · ${x.fecha}`;
+    v('titulo').textContent = x.titulo;
+    v('texto').textContent = x.texto;
+    v('tipo').textContent = x.tipoTexto;
+    document.querySelectorAll<HTMLElement>('[data-elegir]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.elegir) === i)));
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-elegir]');
+    if (b) {
+      elegir(Number(b.dataset.elegir));
+      const visor = document.querySelector<HTMLElement>('[data-visor]')!;
+      if (visor.getBoundingClientRect().top < 0) visor.scrollIntoView({ block: 'start' });
+    }
+    const f = (e.target as HTMLElement).closest<HTMLElement>('[data-filtro]');
+    if (f) {
+      filtro = f.dataset.filtro!;
+      document.querySelectorAll<HTMLElement>('[data-filtro]').forEach((c) => c.setAttribute('aria-pressed', String(c === f)));
+      document.querySelectorAll<HTMLElement>('.grilla > li').forEach((li) => (li.hidden = filtro !== 'todo' && li.dataset.area !== filtro));
+    }
+  });
+
+  // ---------- pantalla completa ----------
+  const visibles = () => items.filter((x) => filtro === 'todo' || x.area === filtro).map((x) => x.i);
+  function mostrarEnPantalla(i: number) {
+    const x = items[i];
+    pmedio.replaceChildren(crearMedio(x, true));
+    ptitulo.textContent = `${x.titulo} · ${x.areaNombre} · ${x.fecha}`;
+  }
+  function mover(paso: number) {
+    const lista = visibles();
+    if (!lista.length) return;
+    const pos = lista.indexOf(actual);
+    const nuevo = lista[(pos + paso + lista.length) % lista.length];
+    elegir(nuevo);
+    mostrarEnPantalla(nuevo);
+  }
+  document.querySelector('[data-ampliar]')!.addEventListener('click', () => {
+    mostrarEnPantalla(actual);
+    dialogo.showModal();
+  });
+  medio.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).tagName === 'IMG') { mostrarEnPantalla(actual); dialogo.showModal(); }
+  });
+  document.querySelector('[data-anterior]')!.addEventListener('click', () => mover(-1));
+  document.querySelector('[data-siguiente]')!.addEventListener('click', () => mover(1));
+  document.querySelector('[data-cerrar]')!.addEventListener('click', () => dialogo.close());
+  dialogo.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); mover(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); mover(1); }
+  });
+  dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
+  dialogo.addEventListener('close', () => { pmedio.replaceChildren(); document.querySelector<HTMLElement>('[data-ampliar]')!.focus(); });
+</script>
+
+<style>
+  .portada { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; padding-block: 40px 32px; }
+  .portada h1 { font-size: var(--t-88); line-height: 0.92; }
+  .portada__texto { max-width: 380px; font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+  .portada__texto :global(p) { margin: 0; }
+
+  .visor { background: var(--superficie); border: 1px solid var(--borde); display: flex; flex-wrap: wrap; margin-bottom: 40px; }
+  .visor__medio { flex: 999 1 620px; min-width: 0; position: relative; background: var(--fondo-hondo); height: clamp(280px, 45vw, 520px); }
+  .visor__medio > :global(img), .visor__medio > :global(video), .visor__medio > :global(iframe), .visor__medio > :global(.yt) { width: 100%; height: 100%; display: block; border: 0; }
+  .visor__medio > :global(img) { object-fit: cover; cursor: zoom-in; }
+  .visor__medio > :global(video) { object-fit: contain; background: #000; }
+  :global(.falta) { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--texto-4); border: 1px dashed var(--borde-fuerte); padding: 16px; text-align: center; }
+  :global(.yt) { background: #000 center / cover no-repeat; cursor: pointer; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; }
+  :global(.yt__play) { width: 88px; height: 88px; border-radius: 50%; background: var(--acento); display: flex; align-items: center; justify-content: center; }
+
+  .visor__info { flex: 1 1 300px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .visor__meta { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: var(--enlace); text-transform: uppercase; }
+  .visor__info h2 { font-size: var(--t-40); line-height: 1; }
+  .visor__info p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+  .visor__pie { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--texto-3); }
+  .visor__ampliar {
+    display: inline-flex; gap: 8px; align-items: center;
+    background: transparent; color: var(--texto); border: 1px solid var(--borde-fuerte);
+    padding: 8px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .visor__ampliar:hover { border-color: var(--acento); }
+
+  .filtros { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 24px; }
+  .chip { font: 600 14px var(--inter); padding: 10px 16px; cursor: pointer; background: transparent; color: var(--texto); border: 1px solid var(--borde-fuerte); }
+  .chip:hover { border-color: var(--acento); }
+  .chip[aria-pressed='true'] { background: var(--acento); color: var(--fondo); border-color: var(--acento); }
+
+  .grilla { margin: 0; padding: 0 0 96px; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .grilla > li[hidden] { display: none; }
+  .miniatura {
+    position: relative; display: block; width: 100%; padding: 0; height: 180px; overflow: hidden; cursor: pointer;
+    background: var(--superficie); border: 1px solid var(--borde); color: inherit; font: inherit;
+  }
+  .miniatura[aria-pressed='true'] { border: 3px solid var(--acento); }
+  .miniatura :global(.miniatura__img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .miniatura:hover :global(.miniatura__img) { transform: scale(1.04); }
+  .miniatura__falta { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; text-align: center; color: var(--texto-4); font-size: 13px; border: 1px dashed var(--borde-fuerte); }
+  .miniatura__dur { position: absolute; right: 8px; bottom: 8px; background: var(--acento); color: var(--fondo); font-size: 12px; font-weight: 700; padding: 4px 8px; }
+  .miniatura__titulo { position: absolute; left: 0; right: 0; top: 0; padding: 10px; background: linear-gradient(rgba(26, 12, 7, 0.88), transparent); font-size: 13px; font-weight: 600; color: var(--texto); text-align: left; }
+  @media (prefers-reduced-motion: reduce) { .miniatura :global(.miniatura__img) { transition: none; } }
+
+  .cierre { background: var(--acento); color: var(--fondo); }
+  .cierre__dentro { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-block: 64px; }
+  .cierre h2 { font-size: var(--t-48); max-width: 640px; }
+
+  .pantalla { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(10, 5, 3, 0.96); color: var(--texto); }
+  .pantalla[open] { display: flex; flex-direction: column; }
+  .pantalla::backdrop { background: rgba(10, 5, 3, 0.9); }
+  .pantalla__medio { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .pantalla__medio > :global(img), .pantalla__medio > :global(video) { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .pantalla__medio > :global(iframe), .pantalla__medio > :global(.yt) { width: min(100%, 1280px); aspect-ratio: 16 / 9; border: 0; }
+  .pantalla__barra { display: flex; gap: 12px; align-items: center; padding: 12px var(--margen) 20px; }
+  .pantalla__titulo { flex: 1; margin: 0; font-size: 14px; text-align: center; color: var(--texto-2); }
+  .pantalla__btn { width: 48px; height: 48px; background: transparent; color: var(--texto); border: 1px solid var(--borde-fuerte); font-size: 20px; cursor: pointer; }
+  .pantalla__btn:hover { border-color: var(--acento); color: var(--acento); }
+
+  @media (max-width: 900px) { .grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 600px) {
+    .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 64px; }
+    .miniatura { height: 140px; }
+    .visor__info { padding: 20px; }
+  }
+</style>

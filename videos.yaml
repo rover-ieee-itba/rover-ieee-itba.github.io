@@ -15,6 +15,7 @@
 #   recorte   proporción para recortar al centro, por ejemplo "4:3" o "16:9" (opcional)
 #   recorteY  dónde cortar en vertical: 0 arriba, 0.5 centro, 1 abajo (opcional)
 #   lado      lado corto del video final en píxeles (por defecto 720)
+#   calidad   CRF de H.264: más alto = más liviano y peor imagen (por defecto 26; 28 a 30 si pesa mucho)
 
 # El modelo andando (material nuevo, dic 2026). Se corta en el segundo 32: después aparece
 # una persona y el interior de la casa.
@@ -22,6 +23,9 @@
   original: modelo-andando.mp4
   hasta: 32
   portada: 12
+  # Cámara en mano sobre piso de madera: comprime mal. Con 540 px y calidad 30 baja de 12 MB a menos de 5.
+  lado: 540
+  calidad: 30
 
 # Bucle corto para la tarjeta "Dónde estamos hoy" de Inicio.
 - id: modelo-andando-bucle

@@ -53,7 +53,8 @@
   corto: Ciencia
   texto: Estudio geológico de un sitio en el cráter Jezero, Marte, con una trayectoria planificada de 5 km.
   ahora: "[ESTADO]"
-  falta: "[RECORTE DEL MAPA DE JEZERO]"
+  foto: jezero-geologico.jpg
+  alt: Mapa geológico de una zona del cráter Jezero hecho por el equipo de Ciencia.
   publicar: true
 
 - id: dron

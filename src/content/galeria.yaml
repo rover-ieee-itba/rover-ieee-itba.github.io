@@ -205,6 +205,15 @@
 - titulo: Estudio del cráter Jezero
   area: ciencia
   fecha: "2026"
-  falta: "[FALTA: recorte del mapa]"
-  texto: Mapa geológico y de pendientes, con una trayectoria planificada de 5 km.
+  foto: jezero-trayectoria.jpg
+  alt: Mapa de pendientes de una zona del cráter Jezero, en Marte, con la trayectoria planificada del rover entre seis puntos de paso y el sitio de aterrizaje.
+  texto: Mapa de pendientes con la trayectoria planificada del rover, de 5 km, que evita las zonas de más de 15°.
+  publicar: true
+
+- titulo: Mapa geológico de Jezero
+  area: ciencia
+  fecha: "2026"
+  foto: jezero-geologico.jpg
+  alt: Mapa geológico de una zona del cráter Jezero, con las unidades geológicas pintadas en colores y rotuladas.
+  texto: Las unidades geológicas de la zona, identificadas por el equipo de Ciencia a partir de imágenes HiRISE y datos del USGS.
   publicar: true

@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import soloVideosUsados from './integraciones/solo-videos-usados.mjs';
 
 // DÓNDE SE PUBLICA EL SITIO
 // En GitHub Pages el workflow (.github/workflows/deploy.yml) completa estos dos valores solo.
@@ -12,9 +13,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap(), soloVideosUsados()],
   image: {
-    // Calidad de las fotos optimizadas (WebP/AVIF).
     responsiveStyles: false,
   },
 });

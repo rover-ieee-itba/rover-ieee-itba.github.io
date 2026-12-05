@@ -34,7 +34,15 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  scrollbar-color: var(--borde-fuerte) var(--fondo-hondo);
+  accent-color: var(--acento);
+  caret-color: var(--acento);
+}
+::selection { background: var(--acento); color: var(--fondo); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -54,8 +62,12 @@ img { height: auto; }
 picture { display: contents; }
 picture > source { display: none; }
 
-a { color: var(--enlace); }
+a { color: var(--enlace); text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: color 0.15s; }
 a:hover { color: var(--texto); }
+
+/* Títulos con cortes de línea parejos; cifras de ancho fijo donde se comparan o cambian. */
+h1, h2, h3 { text-wrap: balance; }
+table, time { font-variant-numeric: tabular-nums; }
 
 :focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
 .sobre-acento :focus-visible { outline-color: var(--fondo); }
@@ -108,8 +120,9 @@ a:hover { color: var(--texto); }
   text-decoration: none;
   cursor: pointer;
   border: 0;
-  transition: background-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
 }
+.boton:active { transform: translateY(1px); }
 .boton--acento { background: var(--acento); color: var(--fondo); }
 .boton--acento:hover { background: var(--texto); color: var(--fondo); }
 .boton--borde { border: 2px solid var(--texto); color: var(--texto); padding: 16px 26px; font-weight: 600; }

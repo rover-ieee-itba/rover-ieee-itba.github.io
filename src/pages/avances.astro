@@ -101,7 +101,7 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
               <span class="miniatura__falta">{x.falta}</span>
             )}
             <span class="miniatura__titulo">{x.titulo}</span>
-            {x.tipo !== 'foto' && <span class="miniatura__dur" aria-hidden="true">▶ {x.duracion}</span>}
+            {x.tipo !== 'foto' && <span class="miniatura__dur" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>{x.duracion}</span>}
             <span class="solo-lectores">, {x.tipoTexto}</span>
           </button>
         </li>
@@ -119,10 +119,10 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
   <dialog class="pantalla" data-pantalla aria-label="Pantalla completa">
     <div class="pantalla__medio" data-pmedio></div>
     <div class="pantalla__barra">
-      <button type="button" class="pantalla__btn" data-anterior aria-label={et('anterior', 'Anterior')}>←</button>
+      <button type="button" class="pantalla__btn" data-anterior aria-label={et('anterior', 'Anterior')}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
       <p class="pantalla__titulo" data-ptitulo></p>
-      <button type="button" class="pantalla__btn" data-siguiente aria-label={et('siguiente', 'Siguiente')}>→</button>
-      <button type="button" class="pantalla__btn" data-cerrar aria-label={et('cerrar', 'Cerrar')}>✕</button>
+      <button type="button" class="pantalla__btn" data-siguiente aria-label={et('siguiente', 'Siguiente')}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+      <button type="button" class="pantalla__btn" data-cerrar aria-label={et('cerrar', 'Cerrar')}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
     </div>
   </dialog>
 
@@ -272,12 +272,12 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
   .visor__ampliar {
     display: inline-flex; gap: 8px; align-items: center;
     background: transparent; color: var(--texto); border: 1px solid var(--borde-fuerte);
-    padding: 8px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    padding: 11px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .visor__ampliar:hover { border-color: var(--acento); }
 
   .filtros { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 24px; }
-  .chip { font: 600 14px var(--inter); padding: 10px 16px; cursor: pointer; background: transparent; color: var(--texto); border: 1px solid var(--borde-fuerte); }
+  .chip { font: 600 14px var(--inter); padding: 10px 16px; cursor: pointer; background: transparent; color: var(--texto); border: 1px solid var(--borde-fuerte); transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
   .chip:hover { border-color: var(--acento); }
   .chip[aria-pressed='true'] { background: var(--acento); color: var(--fondo); border-color: var(--acento); }
 
@@ -291,7 +291,7 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
   .miniatura :global(.miniatura__img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
   .miniatura:hover :global(.miniatura__img) { transform: scale(1.04); }
   .miniatura__falta { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; text-align: center; color: var(--texto-4); font-size: 13px; border: 1px dashed var(--borde-fuerte); }
-  .miniatura__dur { position: absolute; right: 8px; bottom: 8px; background: var(--acento); color: var(--fondo); font-size: 12px; font-weight: 700; padding: 4px 8px; }
+  .miniatura__dur { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px; background: var(--acento); color: var(--fondo); font-size: 12px; font-weight: 700; padding: 4px 8px; font-variant-numeric: tabular-nums; }
   .miniatura__titulo { position: absolute; left: 0; right: 0; top: 0; padding: 10px; background: linear-gradient(rgba(26, 12, 7, 0.88), transparent); font-size: 13px; font-weight: 600; color: var(--texto); text-align: left; }
   @media (prefers-reduced-motion: reduce) { .miniatura :global(.miniatura__img) { transition: none; } }
 
@@ -307,7 +307,7 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
   .pantalla__medio > :global(iframe), .pantalla__medio > :global(.yt) { width: min(100%, 1280px); aspect-ratio: 16 / 9; border: 0; }
   .pantalla__barra { display: flex; gap: 12px; align-items: center; padding: 12px var(--margen) 20px; }
   .pantalla__titulo { flex: 1; margin: 0; font-size: 14px; text-align: center; color: var(--texto-2); }
-  .pantalla__btn { width: 48px; height: 48px; background: transparent; color: var(--texto); border: 1px solid var(--borde-fuerte); font-size: 20px; cursor: pointer; }
+  .pantalla__btn { width: 48px; height: 48px; flex: none; display: inline-flex; align-items: center; justify-content: center; background: transparent; color: var(--texto); border: 1px solid var(--borde-fuerte); cursor: pointer; transition: border-color 0.15s, color 0.15s; }
   .pantalla__btn:hover { border-color: var(--acento); color: var(--acento); }
 
   @media (max-width: 900px) { .grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

@@ -52,7 +52,7 @@ const lineas = (t = '') => t.split('\n');
           <span class="pieza__dato">{p.data.costo}</span>
           <span class:list={['estado', `estado--${p.data.estado}`]}>{ESTADOS[p.data.estado].corto}</span>
           {p.data.estado === 'financiada' ? (
-            <span class="pieza__adoptar pieza__adoptar--hecho" aria-hidden="true">✓</span>
+            <span class="pieza__adoptar pieza__adoptar--hecho" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>
           ) : (
             <a class="pieza__adoptar enlace-flecha" href={enlace(s.botonSponsor.link)} aria-label={`Adoptar: ${p.data.nombre}`}>
               {etiqueta(piezasTxt, 'adoptar', 'Adoptar →')}
@@ -85,7 +85,7 @@ const lineas = (t = '') => t.split('\n');
   .estado--en-conversacion { border-style: dashed; color: var(--texto-2); border-color: var(--texto-3); }
   .estado--financiada { background: var(--acento); color: var(--fondo); }
   .pieza__adoptar { flex: 0 0 auto; min-width: 84px; text-align: right; }
-  .pieza__adoptar--hecho { color: var(--acento); font-weight: 700; }
+  .pieza__adoptar--hecho { color: var(--acento); display: inline-flex; justify-content: flex-end; }
   .adoptar__nota { margin: 20px 0 0; font-size: 14px; color: var(--texto-4); }
   .adoptar__nota :global(p) { margin: 0; }
 

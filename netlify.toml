@@ -1,0 +1,17 @@
+# Alternativa a GitHub Pages: Netlify.
+# En Netlify: "Add new site" → "Import an existing project" → elegir este repositorio.
+# Netlify lee este archivo solo; no hace falta configurar nada más.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # Cambiá esto por la dirección final del sitio (sirve para el sitemap y las vistas previas al compartir).
+  SITE_URL = "https://rover-ieee-itba.netlify.app"
+
+# Los videos y las imágenes optimizadas no cambian nunca de nombre: se pueden guardar un año.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

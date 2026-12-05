@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro sync",
     "pendientes": "node scripts/pendientes.mjs",
     "videos": "node scripts/videos.mjs"
   },

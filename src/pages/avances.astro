@@ -20,6 +20,8 @@ const items = await Promise.all(
   elementos.map(async (e, i) => {
     const d = e.data;
     const img = d.foto ? await getImage({ src: foto(d.foto), widths: [800, 1200, 1600], format: 'webp', quality: 80 }) : null;
+    // Portada liviana para los videos: se ve detrás del botón de reproducir, no hace falta más.
+    const poster = d.foto && d.tipo !== 'foto' ? await getImage({ src: foto(d.foto), width: 720, format: 'webp', quality: 72 }) : null;
     return {
       i,
       id: e.id,
@@ -31,6 +33,7 @@ const items = await Promise.all(
       texto: d.texto,
       alt: d.alt ?? '',
       img: img?.src ?? null,
+      poster: poster?.src ?? img?.src ?? null,
       srcset: img?.srcSet.attribute ?? null,
       video: d.video ? rutaVideo(d.video) : null,
       youtube: d.youtube ?? null,
@@ -46,6 +49,7 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
 ---
 
 <Base titulo="Avances" descripcion="Fotos y videos reales del taller, el laboratorio y las pruebas del rover." bordePie={false}>
+  {sel?.video && sel.poster && <link slot="head" rel="preload" as="image" href={sel.poster} fetchpriority="high" />}
   <section class="contenedor portada">
     <div>
       <p class="rotulo">{rellenar(portada.data.rotulo ?? '', s)}</p>
@@ -59,7 +63,7 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
       <div class="visor__medio" data-medio>
         <!-- El contenido inicial lo arma el servidor; el script lo reemplaza al elegir otro elemento -->
         {sel?.video ? (
-          <video controls playsinline preload="none" poster={sel.img ?? undefined} src={sel.video} aria-label={sel.alt}></video>
+          <video controls playsinline preload="none" poster={sel.poster ?? undefined} src={sel.video} aria-label={sel.alt}></video>
         ) : sel?.img ? (
           <img src={sel.img} srcset={sel.srcset ?? undefined} sizes="(min-width: 1200px) 820px, 100vw" alt={sel.alt} />
         ) : (
@@ -90,14 +94,15 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
     <ul class="grilla">
       {items.map((x) => (
         <li data-area={x.area}>
-          <button type="button" class="miniatura" data-elegir={x.i} aria-pressed={x.i === inicial ? 'true' : 'false'} aria-label={`${x.titulo} (${x.tipoTexto})`}>
+          <button type="button" class="miniatura" data-elegir={x.i} aria-pressed={x.i === inicial ? 'true' : 'false'}>
             {elementos[x.i].data.foto ? (
               <Foto nombre={elementos[x.i].data.foto!} alt="" class="miniatura__img" sizes="(min-width: 1200px) 290px, (min-width: 760px) 25vw, 50vw" anchos={[300, 600]} />
             ) : (
               <span class="miniatura__falta">{x.falta}</span>
             )}
+            <span class="miniatura__titulo">{x.titulo}</span>
             {x.tipo !== 'foto' && <span class="miniatura__dur" aria-hidden="true">▶ {x.duracion}</span>}
-            <span class="miniatura__titulo" aria-hidden="true">{x.titulo}</span>
+            <span class="solo-lectores">, {x.tipoTexto}</span>
           </button>
         </li>
       ))}
@@ -128,7 +133,7 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
 <script>
   type Item = {
     i: number; tipo: 'foto' | 'video' | 'youtube'; titulo: string; area: string; areaNombre: string; fecha: string; texto: string;
-    alt: string; img: string | null; srcset: string | null; video: string | null; youtube: string | null; duracion: string; falta: string; tipoTexto: string;
+    alt: string; img: string | null; poster: string | null; srcset: string | null; video: string | null; youtube: string | null; duracion: string; falta: string; tipoTexto: string;
   };
   const items: Item[] = JSON.parse(document.querySelector('[data-items]')!.textContent || '[]');
   const textos = JSON.parse(document.querySelector('[data-textos]')!.textContent || '{}');
@@ -165,7 +170,7 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
       el.controls = true;
       el.playsInline = true;
       el.preload = 'none';
-      if (x.img) el.poster = x.img;
+      if (x.poster) el.poster = x.poster;
       el.src = x.video;
       el.setAttribute('aria-label', x.alt || x.titulo);
       return el;

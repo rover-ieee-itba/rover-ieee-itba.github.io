@@ -19,7 +19,7 @@ const esActual = (link: string) => !link.includes('#') && link === actual;
 <header class:list={['menu', { 'menu--superpuesto': superpuesto }]}>
   <div class="menu__barra contenedor">
     <a class="menu__marca" href={enlace('/')} aria-label={`${s.nombre}, inicio`}>
-      <Image src={logo} alt="" width={40} height={40} loading="eager" />
+      <Image src={logo} alt="" width={40} height={40} densities={[1, 2, 3]} loading="eager" />
       <span>{s.nombre}</span>
     </a>
 

@@ -18,8 +18,8 @@ const contactos = [
 <footer class:list={['pie contenedor', { 'pie--borde': borde }]}>
   <div class="pie__fila">
     <span class="pie__marcas">
-      <Image src={foto('ieee-claro.png', 'marca')} alt="IEEE ITBA" width={36} height={36} />
-      <Image src={foto('itba-claro.png', 'marca')} alt="ITBA" height={24} width={Math.round((456 / 153) * 24)} />
+      <Image src={foto('ieee-claro.png', 'marca')} alt="IEEE ITBA" width={36} height={36} densities={[1, 2, 3]} />
+      <Image src={foto('itba-claro.png', 'marca')} alt="ITBA" height={24} width={Math.round((456 / 153) * 24)} densities={[1, 2, 3]} />
       <span>{s.organizacion}</span>
     </span>
     <span class="pie__contacto">

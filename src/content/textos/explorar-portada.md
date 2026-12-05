@@ -8,6 +8,7 @@ etiquetas:
   modelo3d: Modelo 3D
   ayuda: Arrastrá para girar · rueda para acercar
   probar: "Probá tu logo:"
+  elegir: Elegir imagen
   subir: Subí el logo de tu empresa
   nombre: o escribí el nombre
   ocultar: Ocultar logo

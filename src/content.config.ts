@@ -40,6 +40,19 @@ const video = z
  * modo "lista": cada elemento empieza con "- "; si no tiene id se le pone uno (se respeta el orden).
  * modo "unico": el archivo es un solo bloque de datos.
  */
+// Id para los mensajes de error: número de elemento + su título, p. ej. "3-el-equipo-con-el-modelo".
+function idLegible(x: Record<string, unknown> | null, i: number) {
+  const titulo = String(x?.titulo ?? x?.nombre ?? x?.pregunta ?? x?.parametro ?? '');
+  const slug = titulo
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 40);
+  return slug ? `${i + 1}-${slug}` : String(i + 1);
+}
+
 function yaml(nombreArchivo: string, modo: 'lista' | 'unico'): Loader {
   const ruta = join(raiz, 'src', 'content', nombreArchivo);
   return {
@@ -66,7 +79,7 @@ ${(e as Error).message}`);
           }
           elementos = datos.map((x: Record<string, unknown>, i: number) => ({
             ...x,
-            id: x?.id ? String(x.id) : String(i + 1).padStart(3, '0'),
+            id: x?.id ? String(x.id) : idLegible(x, i),
             orden: i,
           }));
         }

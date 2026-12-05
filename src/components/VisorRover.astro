@@ -1,0 +1,389 @@
+---
+// Visor del rover con puntos sobre las piezas y "Probá tu logo".
+// - Sin public/modelos/rover.glb: muestra el render frontal con los puntos en % (x, y de piezas.yaml).
+// - Con rover.glb: carga <model-viewer> (recién cuando el visor entra en pantalla) y usa los puntos 3D
+//   (posicion3d / normal3d). Si el modelo trae un material llamado "logo-chasis", el logo se pega ahí
+//   como textura; si no, el logo se muestra encima de la vista frontal.
+// - ?editar-puntos en la dirección: al hacer clic muestra la posición para copiar a piezas.yaml.
+// El logo que sube la empresa NO sale del navegador: se lee con FileReader y nunca se envía.
+import { getImage, Picture } from 'astro:assets';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { CollectionEntry } from 'astro:content';
+import { foto } from '../lib/medios';
+import { ESTADOS } from '../lib/piezas';
+import { enlace, etiqueta, type Bloque } from '../lib/contenido';
+
+interface Props {
+  piezas: CollectionEntry<'piezas'>[];
+  textos: Bloque;
+  linkAdoptar: string;
+}
+const { piezas, textos, linkAdoptar } = Astro.props;
+const et = (k: string, d = '') => etiqueta(textos, k, d);
+
+const conPunto = piezas
+  .filter((p) => p.data.visor)
+  .sort((a, b) => a.data.visor!.numero - b.data.visor!.numero)
+  .map((p) => ({
+    n: p.data.visor!.numero,
+    nombre: p.data.visor!.nombre,
+    texto: p.data.visor!.texto,
+    x: p.data.visor!.x,
+    y: p.data.visor!.y,
+    posicion3d: p.data.visor!.posicion3d,
+    normal3d: p.data.visor!.normal3d,
+    costo: p.data.costo,
+    estado: ESTADOS[p.data.estado].largo,
+  }));
+const total = conPunto.length;
+const primera = conPunto[0];
+
+const hayGlb = existsSync(join(process.cwd(), 'public', 'modelos', 'rover.glb'));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const render = foto('rover-frente-sin-fondo.png', 'renders');
+const poster = await getImage({ src: render, width: 991, format: 'webp' });
+---
+
+<section class="contenedor visor-seccion" aria-label="Visor del rover">
+  <div class="visor" data-visor data-glb={hayGlb ? `${base}/modelos/rover.glb` : undefined}>
+    <div class="visor__barra">
+      <span data-etiqueta-modo>{hayGlb ? et('modelo3d', 'Modelo 3D') : et('vistaPrevia', 'Vista previa')}</span>
+      <span>{hayGlb ? et('ayuda', 'Arrastrá para girar · rueda para acercar') : ''}</span>
+    </div>
+
+    <div class="visor__escena">
+      <div class="visor__lienzo" data-lienzo>
+        <!-- Vista 2D (siempre presente: es el respaldo y la vista de "Probá tu logo" sin 3D) -->
+        <div class="visor__plano" data-plano>
+          <Picture src={render} alt="Modelo 3D del chasis del rover" formats={['avif', 'webp']} widths={[400, 600, 991]} sizes="(min-width: 1200px) 600px, 90vw" class="visor__render" loading="eager" />
+          <div class="visor__logo" data-logo>
+            <img data-logo-img alt="Logo de tu empresa" hidden />
+            <span data-logo-texto>{et('logoDefecto', 'TU LOGO')}</span>
+          </div>
+          {conPunto.map((p, i) => (
+            <button
+              type="button"
+              class="punto"
+              style={`left:${p.x}%;top:${p.y}%`}
+              data-pieza={i}
+              aria-label={`Pieza ${p.n}: ${p.nombre}`}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              aria-controls="panel-pieza"
+            >
+              {p.n}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p class="visor__editar" data-editar hidden></p>
+    </div>
+
+    <div class="visor__logo-controles">
+      <span class="visor__probar">{et('probar', 'Probá tu logo:')}</span>
+      <label class="archivo">
+        <span class="solo-lectores">{et('subir', 'Subí el logo de tu empresa')}</span>
+        <input type="file" accept="image/*" data-logo-archivo />
+      </label>
+      <label>
+        <span class="solo-lectores">Nombre de tu empresa</span>
+        <input type="text" placeholder={et('nombre', 'o escribí el nombre')} data-logo-nombre maxlength="40" />
+      </label>
+      <button type="button" class="visor__alternar" data-logo-alternar data-mostrar={et('mostrar', 'Mostrar logo')} data-ocultar={et('ocultar', 'Ocultar logo')} aria-pressed="true">
+        {et('ocultar', 'Ocultar logo')}
+      </button>
+      <p class="visor__privacidad">{et('privacidad')}</p>
+    </div>
+  </div>
+
+  <aside id="panel-pieza" class="panel sobre-acento" aria-live="polite">
+    <div class="anton panel__num">{et('pieza', 'PIEZA')} <span data-p="n">{primera?.n}</span> {et('de', 'DE')} {total}</div>
+    <h2 class="anton panel__nombre" data-p="nombre">{primera?.nombre}</h2>
+    <p class="panel__texto" data-p="texto">{primera?.texto}</p>
+    <div class="panel__datos">
+      <div><b>{et('costo', 'Costo:')}</b> <span data-p="costo">{primera?.costo}</span></div>
+      <div><b>{et('estado', 'Estado:')}</b> <span data-p="estado">{primera?.estado}</span></div>
+    </div>
+    <a class="boton boton--oscuro panel__adoptar" href={enlace(linkAdoptar)}>{et('adoptar', 'Adoptá esta pieza')}</a>
+  </aside>
+
+  <script type="application/json" data-piezas set:html={JSON.stringify(conPunto)} />
+  <template data-plantilla-3d>
+    <model-viewer
+      class="visor__3d"
+      camera-controls
+      touch-action="pan-y"
+      shadow-intensity="0.6"
+      exposure="1"
+      interaction-prompt="none"
+      loading="lazy"
+      reveal="auto"
+      poster={poster.src}
+      alt="Modelo 3D del rover. Arrastrá para girarlo."
+    ></model-viewer>
+  </template>
+</section>
+
+<script>
+  type Pieza = { n: number; nombre: string; texto: string; x: number; y: number; posicion3d?: string; normal3d?: string; costo: string; estado: string };
+
+  const raiz = document.querySelector<HTMLElement>('[data-visor]');
+  const datos = document.querySelector<HTMLScriptElement>('[data-piezas]');
+  if (raiz && datos) {
+    const piezas: Pieza[] = JSON.parse(datos.textContent || '[]');
+    const panel = document.getElementById('panel-pieza')!;
+    const campo = (k: string) => panel.querySelector<HTMLElement>(`[data-p="${k}"]`)!;
+    const editar = new URLSearchParams(location.search).has('editar-puntos');
+    const salidaEditar = raiz.querySelector<HTMLElement>('[data-editar]')!;
+
+    // ---------- selección de pieza ----------
+    const elegir = (i: number) => {
+      const p = piezas[i];
+      if (!p) return;
+      campo('n').textContent = String(p.n);
+      campo('nombre').textContent = p.nombre;
+      campo('texto').textContent = p.texto;
+      campo('costo').textContent = p.costo;
+      campo('estado').textContent = p.estado;
+      document.querySelectorAll<HTMLButtonElement>('[data-pieza]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.pieza) === i)));
+    };
+    raiz.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-pieza]');
+      if (b) elegir(Number(b.dataset.pieza));
+    });
+
+    // ---------- Probá tu logo (todo local) ----------
+    const logo = raiz.querySelector<HTMLElement>('[data-logo]')!;
+    const logoImg = raiz.querySelector<HTMLImageElement>('[data-logo-img]')!;
+    const logoTexto = raiz.querySelector<HTMLElement>('[data-logo-texto]')!;
+    const textoDefecto = logoTexto.textContent ?? '';
+    const alternar = raiz.querySelector<HTMLButtonElement>('[data-logo-alternar]')!;
+    let urlLogo: string | null = null;
+    let aplicarEn3d: ((url: string | null, texto: string) => void) | null = null;
+
+    const mostrar = (si: boolean) => {
+      logo.hidden = !si;
+      alternar.setAttribute('aria-pressed', String(si));
+      alternar.textContent = si ? alternar.dataset.ocultar! : alternar.dataset.mostrar!;
+      if (aplicarEn3d) aplicarEn3d(si ? urlLogo : null, si ? logoTexto.textContent ?? '' : '');
+    };
+    raiz.querySelector<HTMLInputElement>('[data-logo-archivo]')!.addEventListener('change', (e) => {
+      const f = (e.target as HTMLInputElement).files?.[0];
+      if (!f || !f.type.startsWith('image/')) return;
+      if (urlLogo) URL.revokeObjectURL(urlLogo);
+      urlLogo = URL.createObjectURL(f); // queda en la memoria del navegador, no se sube a ningún lado
+      logoImg.src = urlLogo;
+      logoImg.hidden = false;
+      logoTexto.hidden = true;
+      mostrar(true);
+    });
+    raiz.querySelector<HTMLInputElement>('[data-logo-nombre]')!.addEventListener('input', (e) => {
+      const v = (e.target as HTMLInputElement).value.trim();
+      logoTexto.textContent = v || textoDefecto;
+      if (!v && urlLogo) { logoImg.hidden = false; logoTexto.hidden = true; }
+      else { logoImg.hidden = true; logoTexto.hidden = false; }
+      mostrar(true);
+    });
+    alternar.addEventListener('click', () => mostrar(logo.hidden));
+
+    // ---------- modo ?editar-puntos en la vista 2D ----------
+    const plano = raiz.querySelector<HTMLElement>('[data-plano]')!;
+    if (editar) {
+      salidaEditar.hidden = false;
+      salidaEditar.textContent = 'Modo editar puntos: hacé clic sobre el rover para ver x, y.';
+      plano.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('[data-pieza]')) return;
+        const r = plano.getBoundingClientRect();
+        const x = Math.round(((e.clientX - r.left) / r.width) * 1000) / 10;
+        const y = Math.round(((e.clientY - r.top) / r.height) * 1000) / 10;
+        salidaEditar.textContent = `x: ${x}\ny: ${y}`;
+      });
+    }
+
+    // ---------- 3D: solo si existe el .glb ----------
+    const glb = raiz.dataset.glb;
+    if (glb) {
+      const cargar = async () => {
+        await import('@google/model-viewer');
+        const plantilla = document.querySelector<HTMLTemplateElement>('[data-plantilla-3d]')!;
+        const mv = plantilla.content.firstElementChild!.cloneNode(true) as HTMLElement & {
+          model?: { materials: { name: string; pbrMetallicRoughness: { baseColorTexture: { setTexture: (t: unknown) => void } } }[] };
+          createTexture: (url: string) => Promise<unknown>;
+          positionAndNormalFromPoint: (x: number, y: number) => { position: { toString(): string }; normal: { toString(): string } } | null;
+        };
+        mv.setAttribute('src', glb);
+        piezas.forEach((p, i) => {
+          if (!p.posicion3d) return;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'punto';
+          b.slot = `hotspot-${p.n}`;
+          b.dataset.pieza = String(i);
+          b.dataset.position = p.posicion3d;
+          if (p.normal3d) b.dataset.normal = p.normal3d;
+          b.setAttribute('aria-label', `Pieza ${p.n}: ${p.nombre}`);
+          b.setAttribute('aria-pressed', String(i === 0));
+          b.textContent = String(p.n);
+          mv.appendChild(b);
+        });
+        const lienzo = raiz.querySelector<HTMLElement>('[data-lienzo]')!;
+        lienzo.classList.add('con-3d');
+        lienzo.appendChild(mv);
+
+        mv.addEventListener('load', () => {
+          const material = mv.model?.materials.find((m) => m.name === 'logo-chasis');
+          if (material) {
+            // El logo va como textura sobre el chasis; la vista 2D queda oculta.
+            aplicarEn3d = async (url, texto) => {
+              let fuente = url;
+              if (!fuente && texto) {
+                const c = document.createElement('canvas');
+                c.width = 512; c.height = 256;
+                const g = c.getContext('2d')!;
+                g.fillStyle = '#fff'; g.fillRect(0, 0, 512, 256);
+                g.fillStyle = '#1A0C07'; g.font = '800 64px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+                g.fillText(texto.slice(0, 16), 256, 128);
+                fuente = c.toDataURL();
+              }
+              const t = fuente ? await mv.createTexture(fuente) : null;
+              material.pbrMetallicRoughness.baseColorTexture.setTexture(t);
+            };
+            lienzo.classList.add('logo-en-3d');
+            aplicarEn3d(urlLogo, logo.hidden ? '' : logoTexto.textContent ?? '');
+          }
+        });
+
+        if (editar) {
+          mv.addEventListener('click', (e) => {
+            const r = mv.getBoundingClientRect();
+            const hit = mv.positionAndNormalFromPoint(e.clientX - r.left, e.clientY - r.top);
+            if (hit) salidaEditar.textContent = `posicion3d: "${hit.position.toString()}"\nnormal3d: "${hit.normal.toString()}"`;
+          });
+        }
+      };
+      new IntersectionObserver(([e], o) => {
+        if (e.isIntersecting) { o.disconnect(); cargar(); }
+      }, { rootMargin: '200px' }).observe(raiz);
+    }
+  }
+</script>
+
+<style>
+  .visor-seccion { display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; padding-bottom: 80px; }
+  .visor { flex: 999 1 620px; min-width: 0; background: var(--superficie); border: 1px solid var(--borde); display: flex; flex-direction: column; }
+  .visor__barra {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--borde);
+    font-size: 13px;
+    color: var(--texto-3);
+  }
+  .visor__escena { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+  .visor__lienzo { position: relative; width: 100%; max-width: 600px; }
+  .visor__plano { position: relative; width: 100%; aspect-ratio: 991 / 931; }
+  .visor__plano :global(.visor__render) { width: 100%; height: 100%; }
+  .visor__lienzo.con-3d { max-width: none; aspect-ratio: 4 / 3; }
+  .visor__lienzo.con-3d .visor__plano { display: none; }
+  .visor__lienzo :global(.visor__3d) { width: 100%; height: 100%; --poster-color: transparent; }
+
+  .visor__logo {
+    position: absolute;
+    left: 30%;
+    top: 46%;
+    width: 17%;
+    height: 10%;
+    transform: skewY(-12deg) rotate(8deg);
+    background: rgba(255, 255, 255, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-weight: 800;
+    font-size: clamp(9px, 1.2vw, 12px);
+    color: var(--fondo);
+    text-align: center;
+    line-height: 1.1;
+    pointer-events: none;
+    word-break: break-word;
+  }
+  .visor__logo[hidden], .visor__logo [hidden] { display: none; }
+  .visor__logo img { max-width: 92%; max-height: 86%; object-fit: contain; }
+
+  .punto,
+  :global(model-viewer .punto) {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font: 700 16px var(--inter);
+    background: var(--fondo);
+    color: var(--texto);
+    border: 2px solid var(--acento);
+    transition: box-shadow 0.15s, background-color 0.15s;
+  }
+  :global(model-viewer .punto) { position: static; transform: none; }
+  .punto:hover { box-shadow: 0 0 0 6px rgba(255, 106, 51, 0.3); }
+  .punto[aria-pressed='true'],
+  :global(model-viewer .punto[aria-pressed='true']) {
+    background: var(--acento);
+    color: var(--fondo);
+    border: 3px solid var(--texto);
+    box-shadow: 0 0 0 8px rgba(255, 106, 51, 0.35);
+  }
+
+  .visor__editar { margin: 16px 0 0; padding: 10px 14px; background: var(--fondo); border: 1px dashed var(--acento); font: 600 14px ui-monospace, monospace; white-space: pre; }
+
+  .visor__logo-controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    align-items: center;
+    padding: 16px 18px;
+    border-top: 1px solid var(--borde);
+  }
+  .visor__probar { font-weight: 700; font-size: 14px; }
+  .visor__logo-controles input[type='file'] { font: inherit; font-size: 13px; color: var(--texto-2); max-width: 100%; }
+  .visor__logo-controles input[type='file']::file-selector-button {
+    font: inherit;
+    font-weight: 600;
+    margin-right: 10px;
+    padding: 8px 12px;
+    background: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--borde-fuerte);
+    cursor: pointer;
+  }
+  .visor__logo-controles input[type='text'] { font: inherit; padding: 10px 12px; background: var(--fondo); border: 1px solid var(--borde-fuerte); color: var(--texto); max-width: 100%; }
+  .visor__logo-controles input[type='text']::placeholder { color: var(--texto-4); }
+  .visor__alternar {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid var(--acento);
+    color: var(--texto);
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .visor__alternar:hover { background: var(--acento); color: var(--fondo); }
+  .visor__privacidad { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--texto-4); }
+
+  .panel { flex: 1 1 320px; min-width: 0; background: var(--acento); color: var(--fondo); padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .panel__num { font-size: 20px; letter-spacing: 0.04em; }
+  .panel__nombre { font-size: var(--t-48); }
+  .panel__texto { margin: 0; font-size: 16px; line-height: 1.6; }
+  .panel__datos { border-top: 2px solid var(--fondo); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .panel__adoptar { margin-top: auto; }
+
+  @media (max-width: 600px) {
+    .visor__escena { padding: 12px; }
+    .punto { width: 36px; height: 36px; font-size: 14px; }
+    .visor__alternar { margin-left: 0; }
+  }
+</style>

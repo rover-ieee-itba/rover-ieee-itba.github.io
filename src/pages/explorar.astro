@@ -1,0 +1,100 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import VisorRover from '../components/VisorRover.astro';
+import { bloque, enlace, etiqueta, financiamiento, lista, sitio } from '../lib/contenido';
+import { ESTADOS } from '../lib/piezas';
+
+const s = await sitio();
+const [portada, piezasTxt] = await Promise.all(['explorar-portada', 'explorar-piezas'].map(bloque));
+const { Content: NotaPiezas } = await render(piezasTxt);
+const piezas = await lista('piezas');
+const fin = await financiamiento();
+
+const metaNum = typeof fin.meta === 'number' ? fin.meta : null;
+const pct = metaNum ? Math.min(100, Math.round((fin.financiado / metaNum) * 100)) : 0;
+const num = (n: number) => n.toLocaleString('es-AR');
+const lineas = (t = '') => t.split('\n');
+---
+
+<Base titulo="Explorá el rover" descripcion="Tocá una pieza del rover, adoptala y probá cómo queda el logo de tu empresa sobre el chasis.">
+  <section class="contenedor portada">
+    <p class="rotulo">{portada.data.rotulo}</p>
+    <h1 class="anton">{lineas(portada.data.titulo).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h1>
+  </section>
+
+  <VisorRover piezas={piezas} textos={portada} linkAdoptar={s.botonSponsor.link} />
+
+  <section class="contenedor adoptar" aria-labelledby="t-adoptar">
+    <div class="cabecera-seccion adoptar__cabecera">
+      <h2 id="t-adoptar" class="anton">{piezasTxt.data.titulo}</h2>
+      <span class="adoptar__resumen">
+        {etiqueta(piezasTxt, 'financiado', 'Financiado')}: {fin.moneda} {num(fin.financiado)} {etiqueta(piezasTxt, 'de', 'de')} {fin.moneda} {metaNum ? num(metaNum) : fin.meta} ({pct} %)
+      </span>
+    </div>
+    <div
+      class="barra"
+      role="progressbar"
+      aria-label={etiqueta(piezasTxt, 'financiado', 'Financiado')}
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow={pct}
+      aria-valuetext={`${pct} %`}
+    >
+      <div class="barra__lleno" style={`width:${Math.max(pct, 1)}%`}></div>
+    </div>
+
+    <ul class="piezas">
+      {piezas.map((p) => (
+        <li class="pieza">
+          <span class="pieza__nombre">{p.data.nombre}</span>
+          <span class="pieza__dato">{p.data.cantidad}</span>
+          <span class="pieza__dato">{p.data.costo}</span>
+          <span class:list={['estado', `estado--${p.data.estado}`]}>{ESTADOS[p.data.estado].corto}</span>
+          {p.data.estado === 'financiada' ? (
+            <span class="pieza__adoptar pieza__adoptar--hecho" aria-hidden="true">✓</span>
+          ) : (
+            <a class="pieza__adoptar enlace-flecha" href={enlace(s.botonSponsor.link)} aria-label={`Adoptar: ${p.data.nombre}`}>
+              {etiqueta(piezasTxt, 'adoptar', 'Adoptar →')}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+    <div class="adoptar__nota"><NotaPiezas /></div>
+  </section>
+</Base>
+
+<style>
+  .portada { padding-block: 40px 32px; }
+  .portada h1 { font-size: var(--t-88); line-height: 0.92; }
+
+  .adoptar { padding-bottom: 96px; }
+  .adoptar__cabecera { margin-bottom: 20px; }
+  .adoptar h2 { font-size: var(--t-56); }
+  .adoptar__resumen { font-size: 15px; color: var(--texto-2); }
+  .barra { height: 12px; background: var(--superficie); border: 1px solid var(--borde); margin-bottom: 32px; }
+  .barra__lleno { height: 100%; background: var(--acento); }
+
+  .piezas { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--borde); }
+  .pieza { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--borde); }
+  .pieza__nombre { flex: 2 1 260px; min-width: 0; font-weight: 600; font-size: 17px; }
+  .pieza__dato { flex: 1 1 120px; color: var(--texto-3); }
+  .pieza__dato:nth-of-type(3) { flex-basis: 140px; }
+  .estado { flex: 0 0 auto; border: 1px solid var(--acento); color: var(--enlace); padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .estado--en-conversacion { border-style: dashed; color: var(--texto-2); border-color: var(--texto-3); }
+  .estado--financiada { background: var(--acento); color: var(--fondo); }
+  .pieza__adoptar { flex: 0 0 auto; min-width: 84px; text-align: right; }
+  .pieza__adoptar--hecho { color: var(--acento); font-weight: 700; }
+  .adoptar__nota { margin: 20px 0 0; font-size: 14px; color: var(--texto-4); }
+  .adoptar__nota :global(p) { margin: 0; }
+
+  @media (max-width: 600px) {
+    .pieza__nombre { flex-basis: 100%; }
+    .pieza__dato { flex: 0 1 auto; }
+    .pieza__dato::after { content: '·'; margin-left: 16px; color: var(--borde-fuerte); }
+    .pieza__dato:nth-of-type(3)::after { content: none; }
+    .pieza__dato:nth-of-type(3) { flex-basis: auto; flex-grow: 1; }
+    .pieza__adoptar { min-width: 0; margin-left: auto; }
+  }
+</style>

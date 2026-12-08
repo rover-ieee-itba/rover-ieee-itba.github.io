@@ -11,15 +11,16 @@
 #
 # VIDEO: igual, más   tipo: video,  video: archivo.mp4 (de public/videos/),  duracion: "0:32"
 #        y en foto la portada que genera `npm run videos`: videos/archivo.jpg
-# YOUTUBE: tipo: youtube,  youtube: <código que va después de watch?v=>,  duracion, y una foto de portada
+# YOUTUBE: tipo: youtube,  youtube: <código del video>,  duracion, y una foto de portada.
+#          El código es lo que va después de watch?v=, youtu.be/ o shorts/ en el link.
 #
 # destacado: true = el elemento que se ve grande al entrar a la página (uno solo).
 
-- tipo: video
+- tipo: youtube
   titulo: "Expo Robot 2026: el prototipo andando"
   area: chasis
   fecha: Dic 2026
-  video: expo-andando.mp4
+  youtube: WrMiL8CCZIg
   duracion: "0:25"
   foto: videos/expo-andando.jpg
   alt: El prototipo del rover andando sobre el piso de madera del stand de IEEE ITBA en la Expo Robot 2026
@@ -59,11 +60,11 @@
   texto: Público en el stand, mirando el prototipo.
   publicar: false   # caras de gente ajena al equipo
 
-- tipo: video
+- tipo: youtube
   titulo: Modelo andando con su electrónica
   area: chasis
   fecha: Dic 2026
-  video: modelo-andando.mp4
+  youtube: PJtnJgOEjg4
   duracion: "0:32"
   foto: videos/modelo-andando.jpg
   alt: El modelo a escala en el piso, con las cuatro ruedas giradas en distintos ángulos
@@ -94,21 +95,21 @@
   texto: Cada pieza del chasis se imprime en 3D y se arma a mano en el taller.
   publicar: true
 
-- tipo: video
+- tipo: youtube
   titulo: Armando el modelo en el taller
   area: chasis
   fecha: Ago 2026
-  video: primer-andar.mp4
+  youtube: T_nLGciS3do
   duracion: "0:22"
   foto: videos/primer-andar.jpg
   alt: Integrantes del equipo armando las piezas del modelo a escala en una mesa de taller
   texto: Una tarde de armado en el taller, con las piezas impresas del modelo sobre la mesa.
   publicar: true
 
-- tipo: video
+- tipo: youtube
   titulo: Prueba de dirección en banco
   area: chasis
-  video: prueba-direccion.mp4
+  youtube: 546hIhKZUo0
   duracion: "0:17"
   foto: videos/prueba-direccion.jpg
   alt: El modelo sostenido en el aire en el laboratorio, con un módulo de rueda girando
@@ -147,15 +148,15 @@
   texto: "Vista trasera del modelo 3D: la placa de potencia integrada al chasis, entre los módulos de dirección."
   publicar: true
 
-- tipo: video
+- tipo: youtube
   titulo: Estación de control con datos en vivo
   area: software
-  video: estacion-control.mp4
+  youtube: VZkV5JJA_yo
   duracion: "1:15"
   foto: videos/estacion-control.jpg
   alt: Grabación de pantalla de la estación de control con gráficos, registros y mapa 3D del terreno
   texto: Telemetría del rover en tiempo real.
-  publicar: true   # cuando esté en YouTube: tipo: youtube y youtube: <código>
+  publicar: true
 
 - titulo: El terreno de la ERC, en simulación
   area: software
@@ -221,27 +222,27 @@
   texto: Parte del trabajo pasa por la notebook, con el dron sobre la mesa.
   publicar: true
 
-- tipo: video
+- tipo: youtube
   titulo: Prueba del dron
   area: dron
   fecha: Sep 2026
-  video: prueba-dron.mp4
+  youtube: fVwNU0pUPhs
   duracion: "1:07"
   foto: videos/prueba-dron.jpg
   alt: El dron apoyado sobre una cancha de césped sintético, con integrantes del equipo y el control remoto
   texto: Primera salida del dron a la cancha, con el control remoto en mano.
-  publicar: false   # pesa 22 MB: se publica cuando esté en YouTube (tipo: youtube, youtube: <código>)
+  publicar: true
 
-- tipo: video
+- tipo: youtube
   titulo: Brazo robótico
   area: brazo
   fecha: Sep 2026
-  video: brazo.mp4
+  youtube: uGOMIXBbF_o
   duracion: "2:34"
   foto: videos/brazo.jpg
   alt: Grabación de pantalla del brazo robótico simulado en RViz
   texto: El brazo robótico en simulación, moviendo sus articulaciones en RViz.
-  publicar: true   # cuando esté en YouTube: tipo: youtube y youtube: <código>
+  publicar: true
 
 - titulo: Estudio del cráter Jezero
   area: ciencia

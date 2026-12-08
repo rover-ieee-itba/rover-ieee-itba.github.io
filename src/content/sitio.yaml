@@ -41,7 +41,7 @@ actualizado: DIC 2026   # aparece arriba de la página Avances
 portada:
   foto: portada-terreno-aereo.png
   alt: Vista aérea de un terreno árido que simula la superficie de Marte
-  credito: "Foto de portada: [REVISAR: permiso o crédito de la foto de portada]"
+
 
 # Foto grupal del equipo (Inicio y Ficha). Con publicar: false se muestra la foto de "reemplazo".
 fotoGrupal:

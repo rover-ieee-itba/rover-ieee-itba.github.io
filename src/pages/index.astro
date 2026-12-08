@@ -11,12 +11,14 @@ import { getImage } from 'astro:assets';
 import { foto, hayVideo } from '../lib/medios';
 
 const s = await sitio();
-const [portada, sponsorsTxt, rover, hoy, franja, equipo, sumate, faqTxt] = await Promise.all(
-  ['inicio-portada', 'inicio-sponsors', 'inicio-rover', 'inicio-hoy', 'inicio-franja', 'inicio-equipo', 'inicio-sumate', 'inicio-preguntas'].map(bloque),
+const [portada, sponsorsTxt, rover, hoy, meta, franja, equipo, sumate, faqTxt] = await Promise.all(
+  ['inicio-portada', 'inicio-sponsors', 'inicio-rover', 'inicio-hoy', 'inicio-meta', 'inicio-franja', 'inicio-equipo', 'inicio-sumate', 'inicio-preguntas'].map(bloque),
 );
 const { Content: TextoPortada } = await render(portada);
 const { Content: TextoRover } = await render(rover);
 const { Content: TextoSumate } = await render(sumate);
+const { Content: TextoMeta } = await render(meta);
+const fotoMeta = meta.data.fotos?.[0];
 
 const sponsors = await lista('sponsors');
 const destacado = sponsors.find((x) => x.data.destacado);
@@ -140,6 +142,26 @@ const mailListo = !esPendiente(s.mail);
       ))}
     </div>
   </section>
+
+  <!-- A dónde apuntamos: rover ganador de referencia (no es el nuestro; lleva crédito) -->
+  {fotoMeta && (
+    <section class="meta" aria-labelledby="t-meta">
+      <div class="contenedor meta__dentro">
+        <figure class="meta__figura">
+          <Foto nombre={fotoMeta.foto} alt={fotoMeta.alt} class="meta__foto" sizes="(min-width: 1200px) 640px, (min-width: 900px) 55vw, 100vw" anchos={[480, 800, 1280]} />
+          {meta.data.nota && <figcaption>{meta.data.nota}</figcaption>}
+        </figure>
+        <div class="meta__texto">
+          <p class="rotulo">{meta.data.rotulo}</p>
+          <h2 id="t-meta" class="anton t48">{lineas(meta.data.titulo).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+          <div class="meta__parrafo"><TextoMeta /></div>
+          <div class="botones">
+            {meta.data.botones?.map((b) => <a class="boton boton--acento" href={enlace(b.link)}>{b.texto}</a>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Franja de fotos -->
   <section class="franja-fotos" aria-label="Fotos del proyecto">
@@ -310,6 +332,20 @@ const mailListo = !esPendiente(s.mail);
   .tarjeta__cuerpo { padding: 20px; }
   .tarjeta h3 { margin: 0 0 8px; font-size: 18px; }
   .tarjeta p { margin: 0; color: var(--texto-3); line-height: 1.5; font-size: 15px; }
+
+  .meta { background: var(--superficie); border-block: 1px solid var(--borde); }
+  .meta__dentro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: 96px; }
+  .meta__figura { margin: 0; }
+  .meta :global(.meta__foto) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+  .meta__figura figcaption { margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--texto-4); }
+  .meta__texto h2 { margin-bottom: 20px; }
+  .meta__parrafo { margin: 0 0 28px; font-size: 17px; line-height: 1.65; color: var(--texto-2); }
+  .meta__parrafo :global(p) { margin: 0 0 14px; }
+  .meta__parrafo :global(p:last-child) { margin-bottom: 0; }
+  .meta__parrafo :global(strong) { color: var(--texto); }
+  @media (max-width: 900px) {
+    .meta__dentro { grid-template-columns: minmax(0, 1fr); padding-block: 64px; }
+  }
 
   .franja-fotos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .franja-fotos :global(.franja-fotos__foto) { width: 100%; height: 300px; object-fit: cover; }

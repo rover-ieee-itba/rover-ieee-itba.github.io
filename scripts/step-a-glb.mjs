@@ -45,6 +45,8 @@ const material = (c) => {
 };
 
 for (const m of r.meshes) {
+  // Piezas vacías (sin triángulos) rompen el paso de unir mallas: se saltean.
+  if (!m.index?.array?.length || !m.attributes?.position?.array?.length) continue;
   const pos = doc.createAccessor().setType('VEC3').setArray(new Float32Array(m.attributes.position.array)).setBuffer(buffer);
   const prim = doc.createPrimitive().setAttribute('POSITION', pos)
     .setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(m.index.array)).setBuffer(buffer));

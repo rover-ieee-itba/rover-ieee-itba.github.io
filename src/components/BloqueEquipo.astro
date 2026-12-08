@@ -1,5 +1,6 @@
 ---
-// Foto grupal a todo el ancho con el título y las 7 áreas encima (Inicio).
+// Foto grupal entera a todo el ancho y, debajo, el título y las 7 áreas (Inicio).
+// El texto nunca va encima de la foto: taparía a alguien del equipo.
 import FotoGrupal from './FotoGrupal.astro';
 import { enlace, lista } from '../lib/contenido';
 
@@ -28,30 +29,32 @@ const equipos = await lista('equipos');
 </section>
 
 <style>
-  .equipo { display: grid; min-height: 560px; isolation: isolate; }
-  .equipo > :global(*) { grid-area: 1 / 1; }
-  .equipo :global(.equipo__foto) { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 560px; object-fit: cover; object-position: center 40%; z-index: -2; }
-  .equipo__velo { z-index: -1; background: linear-gradient(180deg, rgba(26, 12, 7, 0) 35%, rgba(26, 12, 7, 0.9) 85%, var(--fondo) 100%); }
-  .equipo__contenido {
+  .equipo { display: grid; isolation: isolate; }
+  .equipo :global(.equipo__foto) {
+    grid-area: 1 / 1;
     width: 100%;
-    align-self: end;
+    height: auto;
+    aspect-ratio: 1600 / 490; /* la foto entera, sin recortar a nadie */
+    object-fit: cover;
+    z-index: -2;
+  }
+  .equipo__velo { grid-area: 1 / 1; z-index: -1; background: linear-gradient(180deg, rgba(26, 12, 7, 0) 78%, var(--fondo) 100%); }
+  .equipo__contenido {
+    grid-area: 2 / 1;
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
     align-items: flex-end;
     justify-content: space-between;
-    padding-top: 200px;
-    padding-bottom: 40px;
+    padding-top: 28px;
+    padding-bottom: 72px;
   }
   .equipo__texto { flex: 1 1 520px; min-width: 0; }
   .equipo h2 { margin: 0 0 20px; font-size: var(--t-64); }
   .equipo__areas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-weight: 600; font-size: 14px; }
-  .equipo__areas li { background: rgba(26, 12, 7, 0.7); border: 1px solid var(--borde-fuerte); padding: 8px 14px; }
+  .equipo__areas li { background: var(--superficie); border: 1px solid var(--borde-fuerte); padding: 8px 14px; }
   @media (max-width: 760px) {
-    /* En celular la foto (muy apaisada) va entera arriba y el texto debajo. */
-    .equipo { min-height: 0; }
-    .equipo :global(.equipo__foto) { grid-area: 1 / 1; min-height: 0; height: auto; aspect-ratio: 16 / 7; }
-    .equipo__velo { grid-area: 1 / 1; background: linear-gradient(180deg, rgba(26, 12, 7, 0) 55%, var(--fondo) 100%); }
-    .equipo__contenido { grid-area: 2 / 1; padding-top: 16px; }
+    .equipo__contenido { padding-top: 16px; padding-bottom: 56px; }
   }
 </style>

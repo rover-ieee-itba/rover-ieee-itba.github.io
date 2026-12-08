@@ -25,7 +25,7 @@ const tituloCompleto = titulo === s.nombre ? titulo : `${titulo} · Rover IEEE I
 const actual = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '').replace(/\/$/, '') || '/';
 
 const og = await getImage({
-  src: foto(imagenCompartir ?? s.portada.foto),
+  src: foto(imagenCompartir ?? s.compartir ?? s.portada.foto),
   width: 1200,
   height: 630,
   fit: 'cover',

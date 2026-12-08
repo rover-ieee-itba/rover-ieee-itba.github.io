@@ -121,6 +121,7 @@ const sitio = defineCollection({
       organizacion: texto('organizacion'),
       lema: texto('lema'),
       descripcion: texto('descripcion'),
+      compartir: archivo('fotos').optional(),
       mail: texto('mail'),
       calendario: texto('calendario'),
       redes: z.array(z.object({ nombre: texto('nombre'), link: texto('link') }).strict()),

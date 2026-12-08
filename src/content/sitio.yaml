@@ -3,8 +3,10 @@
 
 nombre: ROVER IEEE ITBA
 organizacion: Rama estudiantil IEEE · ITBA
-lema: Impulsando la innovación argentina hacia Marte
-descripcion: Estudiantes de ingeniería del ITBA construyendo un rover de exploración planetaria para competir en el European Rover Challenge 2027, en Polonia.
+lema: El primer equipo argentino rumbo a la ERC
+descripcion: "El primer equipo argentino rumbo al European Rover Challenge: estudiantes de ingeniería del ITBA construyendo un rover de exploración planetaria para competir en la ERC 2027, en Polonia."
+# Imagen que aparece al compartir el link (WhatsApp, LinkedIn…). Se recorta sola a 1200 × 630.
+compartir: videos/expo-andando.jpg
 
 # Contacto
 mail: ieee@itba.edu.ar

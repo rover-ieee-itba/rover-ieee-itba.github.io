@@ -1,5 +1,5 @@
-# Alternativa a GitHub Pages: Netlify.
-# En Netlify: "Add new site" → "Import an existing project" → elegir este repositorio.
+# Publicación en Netlify.
+# En Netlify: "Add new project" → "Import an existing project" → GitHub → elegir este repositorio.
 # Netlify lee este archivo solo; no hace falta configurar nada más.
 [build]
   command = "npm run build"
@@ -7,8 +7,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
-  # Cambiá esto por la dirección final del sitio (sirve para el sitemap y las vistas previas al compartir).
-  SITE_URL = "https://rover-ieee-itba.netlify.app"
+  # La dirección del sitio la pone Netlify sola (variable URL), con el nombre que se elija o el
+  # dominio propio. Solo si hiciera falta forzarla: SITE_URL = "https://..."
 
 # Los videos y las imágenes optimizadas no cambian nunca de nombre: se pueden guardar un año.
 [[headers]]

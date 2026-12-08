@@ -16,6 +16,50 @@
 # destacado: true = el elemento que se ve grande al entrar a la página (uno solo).
 
 - tipo: video
+  titulo: "Expo Robot 2026: el prototipo andando"
+  area: chasis
+  fecha: Dic 2026
+  video: expo-andando.mp4
+  duracion: "0:25"
+  foto: videos/expo-andando.jpg
+  alt: El prototipo del rover andando sobre el piso de madera del stand de IEEE ITBA en la Expo Robot 2026
+  texto: El 5 de diciembre mostramos nuestro primer prototipo funcional en la Expo Robot 2026. Así andaba por el stand.
+  destacado: true
+  publicar: true
+
+- titulo: Con el prototipo en la Expo Robot 2026
+  area: chasis
+  fecha: Dic 2026
+  foto: expo-equipo.jpg
+  alt: Tres integrantes del equipo agachados junto al prototipo del rover, frente al banner de IEEE ITBA en la Expo Robot 2026
+  texto: Parte del equipo con el prototipo, en el stand de IEEE ITBA.
+  publicar: true
+
+- titulo: El prototipo en el stand
+  area: chasis
+  fecha: Dic 2026
+  foto: expo-prototipo.jpg
+  alt: El prototipo del rover sobre el piso de madera de la Expo Robot 2026, con la electrónica y los cables a la vista
+  texto: El prototipo con toda su electrónica a bordo, listo para andar frente al público.
+  publicar: true
+
+- titulo: Mostrando el prototipo
+  area: chasis
+  fecha: Dic 2026
+  foto: expo-visitante.jpg
+  alt: Un integrante del equipo junto a un visitante, con el prototipo del rover en el piso del stand
+  texto: Un visitante conoce el prototipo en el stand.
+  publicar: false   # aparece una persona que no sé si es del equipo: publicar solo con su permiso
+
+- titulo: El stand en la Expo Robot 2026
+  area: chasis
+  fecha: Dic 2026
+  foto: expo-publico.jpg
+  alt: Público frente al stand de IEEE ITBA en la Expo Robot 2026
+  texto: Público en el stand, mirando el prototipo.
+  publicar: false   # caras de gente ajena al equipo
+
+- tipo: video
   titulo: Modelo andando con su electrónica
   area: chasis
   fecha: Dic 2026
@@ -24,7 +68,6 @@
   foto: videos/modelo-andando.jpg
   alt: El modelo a escala en el piso, con las cuatro ruedas giradas en distintos ángulos
   texto: "El modelo a escala andando con la placa diseñada por el equipo: cada rueda se orienta por separado mientras avanza."
-  destacado: true
   publicar: true
 
 - titulo: El modelo a escala, terminado

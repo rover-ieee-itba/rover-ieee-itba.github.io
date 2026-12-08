@@ -130,7 +130,7 @@ const mailListo = !esPendiente(s.mail);
           {t.video && hayVideo(t.video) ? (
             <VideoBucle video={t.video} portada={t.foto} alt={t.alt} class="tarjeta__medio" />
           ) : (
-            <Foto nombre={t.foto} alt={t.alt} class="tarjeta__medio" sizes="(min-width: 1200px) 380px, (min-width: 760px) 33vw, 100vw" anchos={[400, 800]} />
+            <Foto nombre={t.foto} alt={t.alt} class="tarjeta__medio" sizes="(min-width: 1200px) 280px, (min-width: 760px) 50vw, 100vw" anchos={[400, 800]} />
           )}
           <div class="tarjeta__cuerpo">
             <h3>{t.titulo}</h3>
@@ -304,9 +304,9 @@ const mailListo = !esPendiente(s.mail);
 
   .hoy { padding-bottom: 96px; }
   .hoy__cabecera { margin-bottom: 32px; }
-  .hoy__grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .hoy__grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .tarjeta { background: var(--superficie); }
-  .tarjeta :global(.tarjeta__medio) { width: 100%; height: 240px; object-fit: cover; }
+  .tarjeta :global(.tarjeta__medio) { width: 100%; height: 220px; object-fit: cover; }
   .tarjeta__cuerpo { padding: 20px; }
   .tarjeta h3 { margin: 0 0 8px; font-size: 18px; }
   .tarjeta p { margin: 0; color: var(--texto-3); line-height: 1.5; font-size: 15px; }

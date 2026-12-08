@@ -4,6 +4,10 @@ enlaces:
   - texto: Ver todas las fotos y videos →
     link: /avances
 tarjetas:
+  - titulo: Expo Robot 2026
+    texto: El 5 de diciembre mostramos nuestro primer prototipo funcional en la Expo Robot 2026.
+    foto: expo-equipo.jpg
+    alt: Tres integrantes del equipo junto al prototipo del rover en el stand de IEEE ITBA
   - titulo: El modelo ya anda
     texto: Con nuestra placa electrónica a bordo, las cuatro ruedas se mueven y se orientan cada una por separado.
     foto: videos/modelo-andando-bucle.jpg

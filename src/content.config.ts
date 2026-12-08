@@ -224,7 +224,7 @@ const galeria = defineCollection({
       tipo: z.enum(['foto', 'video', 'youtube'], { error: 'tipo tiene que ser foto, video o youtube' }).default('foto'),
       titulo: texto('titulo'),
       area: reference('equipos'),
-      fecha: texto('fecha'),
+      fecha: z.string().optional(), // sin fecha conocida, se omite (no se inventa)
       texto: texto('texto'),
       foto: archivo('fotos').optional(),
       alt: z.string().optional(),

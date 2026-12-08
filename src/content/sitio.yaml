@@ -7,21 +7,20 @@ lema: Impulsando la innovación argentina hacia Marte
 descripcion: Estudiantes de ingeniería del ITBA construyendo un rover de exploración planetaria para competir en el European Rover Challenge 2027, en Polonia.
 
 # Contacto
-mail: "[MAIL DE CONTACTO]"
-calendario: "[LINK CALENDARIO]"   # link para agendar la reunión de 20 min (Calendly, Google Calendar, etc.)
+mail: ieee@itba.edu.ar
+calendario: https://calendar.app.google/SzYb8HaEXryRxGjP7   # link para agendar la reunión de 30 minutos
 
 redes:
   - nombre: Instagram
-    link: "[INSTAGRAM]"
-  - nombre: LinkedIn
-    link: "[LINKEDIN]"
+    link: https://instagram.com/roveritba.erc
+  # Para sumar LinkedIn u otra red, copiá las dos líneas de arriba con su nombre y link.
 
-# Cuenta regresiva de la portada. Hora de Polonia (+02:00 en septiembre).
+# Cuenta regresiva de la portada: hasta la inscripción a la ERC 2027. Hora de Polonia (+01:00 en febrero).
 erc:
-  fecha: 2027-09-03
-  hora: "09:00"
-  zonaHoraria: "+02:00"
-  aviso: "Fecha estimada · [CONFIRMAR CON LA ERC]"   # borrá esta línea cuando la fecha sea oficial
+  fecha: 2027-02-15
+  hora: "00:00"
+  zonaHoraria: "+01:00"
+  aviso: Fecha aproximada   # borrá esta línea cuando la ERC publique la fecha oficial
 
 # Números grandes debajo de la portada
 numeros:

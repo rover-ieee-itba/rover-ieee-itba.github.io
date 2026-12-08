@@ -11,4 +11,4 @@ enlaces:
 etiquetas:
   altImagen: Modelo 3D del chasis del rover
 ---
-Antes de construir el rover de 40 kg, armamos un modelo a escala 1:2 que funciona como banco de pruebas: medimos cuánta fuerza necesita cada rueda en piso duro y en arena, y con eso elegimos los motores reales.
+Antes de construir el rover de ~55 kg, armamos un modelo a escala 1:2 que funciona como banco de pruebas: medimos cuánta fuerza necesita cada rueda en piso duro y en arena, y con eso elegimos los motores reales.

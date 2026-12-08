@@ -18,6 +18,6 @@ etiquetas:
   dias: DÍAS
   horas: HORAS
   minutos: MINUTOS
-  para: para la ERC 2027
+  para: para la inscripción a la ERC 2027
 ---
 Somos estudiantes de ingeniería del ITBA construyendo un rover de exploración planetaria para competir contra las mejores universidades del mundo.

@@ -5,8 +5,8 @@
   modelo: Armado y funcionando
 
 - parametro: Masa
-  roverFinal: 40 kg
-  modelo: "[CONFIRMAR PESAJE]"
+  roverFinal: ~55 kg
+  modelo: 8 kg
 
 - parametro: Chasis
   roverFinal: 800 × 400 mm

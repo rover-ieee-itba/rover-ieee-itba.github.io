@@ -108,7 +108,6 @@
 - tipo: video
   titulo: Prueba de dirección en banco
   area: chasis
-  fecha: "[FECHA]"
   video: prueba-direccion.mp4
   duracion: "0:17"
   foto: videos/prueba-direccion.jpg
@@ -151,7 +150,6 @@
 - tipo: video
   titulo: Estación de control con datos en vivo
   area: software
-  fecha: "[FECHA]"
   video: estacion-control.mp4
   duracion: "1:15"
   foto: videos/estacion-control.jpg

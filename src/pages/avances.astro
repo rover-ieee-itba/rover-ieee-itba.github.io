@@ -29,7 +29,7 @@ const items = await Promise.all(
       titulo: d.titulo,
       area: d.area.id,
       areaNombre: nombreArea[d.area.id] ?? d.area.id,
-      fecha: d.fecha,
+      fecha: d.fecha ?? '',
       texto: d.texto,
       alt: d.alt ?? '',
       img: img?.src ?? null,
@@ -71,7 +71,7 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
         )}
       </div>
       <div class="visor__info">
-        <div class="visor__meta" data-v="meta">{sel?.areaNombre} · {sel?.fecha}</div>
+        <div class="visor__meta" data-v="meta">{[sel?.areaNombre, sel?.fecha].filter(Boolean).join(' · ')}</div>
         <h2 class="anton" data-v="titulo">{sel?.titulo}</h2>
         <p data-v="texto">{sel?.texto}</p>
         <div class="visor__pie">
@@ -194,7 +194,7 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
     if (!x) return;
     actual = i;
     medio.replaceChildren(crearMedio(x));
-    v('meta').textContent = `${x.areaNombre} · ${x.fecha}`;
+    v('meta').textContent = [x.areaNombre, x.fecha].filter(Boolean).join(' · ');
     v('titulo').textContent = x.titulo;
     v('texto').textContent = x.texto;
     v('tipo').textContent = x.tipoTexto;
@@ -221,7 +221,7 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
   function mostrarEnPantalla(i: number) {
     const x = items[i];
     pmedio.replaceChildren(crearMedio(x, true));
-    ptitulo.textContent = `${x.titulo} · ${x.areaNombre} · ${x.fecha}`;
+    ptitulo.textContent = [x.titulo, x.areaNombre, x.fecha].filter(Boolean).join(' · ');
   }
   function mover(paso: number) {
     const lista = visibles();

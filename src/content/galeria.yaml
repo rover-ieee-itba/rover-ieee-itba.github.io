@@ -155,7 +155,7 @@
   foto: videos/estacion-control.jpg
   alt: Grabación de pantalla de la estación de control con gráficos, registros y mapa 3D del terreno
   texto: Telemetría del rover en tiempo real.
-  publicar: false   # revisado: grabación de pantalla, sin caras. Listo para publicar con tu OK
+  publicar: true   # cuando esté en YouTube: tipo: youtube y youtube: <código>
 
 - titulo: El terreno de la ERC, en simulación
   area: software
@@ -230,7 +230,7 @@
   foto: videos/prueba-dron.jpg
   alt: El dron apoyado sobre una cancha de césped sintético, con integrantes del equipo y el control remoto
   texto: Primera salida del dron a la cancha, con el control remoto en mano.
-  publicar: false   # sin problema de caras (es el equipo). Pesa 22 MB: conviene YouTube sin listar
+  publicar: false   # pesa 22 MB: se publica cuando esté en YouTube (tipo: youtube, youtube: <código>)
 
 - tipo: video
   titulo: Brazo robótico
@@ -241,7 +241,7 @@
   foto: videos/brazo.jpg
   alt: Grabación de pantalla del brazo robótico simulado en RViz
   texto: El brazo robótico en simulación, moviendo sus articulaciones en RViz.
-  publicar: false   # revisado: grabación de pantalla, sin caras. Listo para publicar con tu OK
+  publicar: true   # cuando esté en YouTube: tipo: youtube y youtube: <código>
 
 - titulo: Estudio del cráter Jezero
   area: ciencia

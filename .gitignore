@@ -12,3 +12,6 @@ Thumbs.db
 *.log
 .env
 .env.*
+
+# Videos listos para subir a YouTube (no se publican con el sitio)
+videos-para-youtube/

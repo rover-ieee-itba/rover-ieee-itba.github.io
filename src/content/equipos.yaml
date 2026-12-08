@@ -26,7 +26,7 @@
 - id: software
   nombre: Software y Autonomía
   corto: Software
-  texto: "[TEXTO DEL ÁREA] Simulación del rover, estación de control y navegación."
+  texto: "Simulamos el rover en el terreno de la ERC y armamos la estación de control, que muestra en vivo la telemetría del rover."
   ahora: rover en el terreno de la ERC, simulado
   foto: estacion-control.png
   alt: Estación de control con telemetría
@@ -35,9 +35,10 @@
 - id: brazo
   nombre: Brazo y Drilling
   corto: Brazo
-  texto: "[TEXTO DEL ÁREA] Brazo robótico y perforación para tomar muestras."
-  ahora: "[ESTADO]"
-  falta: "[FOTO O CAD DEL BRAZO]"
+  texto: "Un brazo de 5 articulaciones y 85 cm de alcance para tomar muestras de suelo y roca, y para operar el panel de la tarea de mantenimiento."
+  ahora: brazo simulado en ROS, eligiendo motores y reductores
+  foto: brazo-render.png
+  alt: Render del brazo robótico del modelo a escala, con sus tramos articulados y el motor de la base
   publicar: true
 
 - id: telecomunicaciones
@@ -45,14 +46,15 @@
   corto: Telecomunicaciones
   texto: El enlace de radio con la estación de control y la red interna del rover.
   ahora: radios preseleccionados, prototipo en prueba
-  falta: "[FOTO DE LOS RADIOS]"
+  foto: teleco-enlace-radio.jpg
+  alt: "Prototipo del enlace de radio: dos módulos con antena probados en banco"
   publicar: true
 
 - id: ciencia
   nombre: Ciencia
   corto: Ciencia
-  texto: Estudio geológico de un sitio en el cráter Jezero, Marte, con una trayectoria planificada de 5 km.
-  ahora: "[ESTADO]"
+  texto: Estudio geológico de un sitio en el cráter Jezero, Marte, con una trayectoria planificada de 5 km. Ahora, la elección de un sitio de aterrizaje en Valles Marineris.
+  ahora: sitio de aterrizaje en Valles Marineris y búsqueda de biosignaturas
   foto: jezero-geologico.jpg
   alt: Mapa geológico de una zona del cráter Jezero hecho por el equipo de Ciencia.
   publicar: true
@@ -60,7 +62,7 @@
 - id: dron
   nombre: Dron
   corto: Dron
-  texto: "[TEXTO DEL ÁREA] Dron propio para la prueba de navegación."
+  texto: Dron propio, armado de cero en el laboratorio, para la prueba de navegación.
   ahora: armado, en pruebas
   foto: dron.jpg
   alt: Dron armado por el equipo, vista cenital

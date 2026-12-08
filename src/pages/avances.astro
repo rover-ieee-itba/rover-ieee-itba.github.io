@@ -201,6 +201,9 @@ const areasConItems = equipos.filter((e) => items.some((x) => x.area === e.id));
     document.querySelectorAll<HTMLElement>('[data-elegir]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.elegir) === i)));
   }
 
+  // Si el elemento destacado es de YouTube, el servidor dejó solo su portada: se cambia por el botón de play.
+  if (items[actual]?.tipo === 'youtube') medio.replaceChildren(crearMedio(items[actual]));
+
   document.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-elegir]');
     if (b) {

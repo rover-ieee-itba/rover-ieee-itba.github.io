@@ -1,77 +1,110 @@
 # Piezas para adoptar (página Explorá el rover).
 #
 #   estado: disponible | en-conversacion | financiada     ← para cambiarlo, editá solo esta palabra
-#   costo:  texto libre ("USD 350", "Meta: menos de USD 100 c/u", "[COSTO]")
+#   costo:  texto libre ("~USD 350", "~USD 300 c/u · ~USD 1.200"). El "~" avisa que es estimado.
 #   visor:  opcional. Si está, la pieza aparece como punto numerado sobre el rover.
 #           x, y = posición del punto sobre la imagen, en % (0 = izquierda/arriba, 100 = derecha/abajo)
 #           posicion3d, normal3d = posición sobre el modelo 3D (ver README, "Puntos del modelo 3D")
 
-- nombre: Motores de tracción, 24 V
+# Costos estimados a diciembre de 2026, puestos en Argentina con impuestos de importación.
+
+- nombre: Motores de tracción 24 V (con reductora y controlador)
   cantidad: "4"
-  costo: "Meta: menos de USD 100 c/u"
+  costo: "~USD 300 c/u · ~USD 1.200"
   estado: disponible
   visor:
     numero: 1
     nombre: Ruedas y tracción
     texto: Un motor por rueda. Los elegimos con los ensayos del modelo a escala.
-    x: 9
-    y: 67
+    x: 34
+    y: 80
 
-- nombre: Motores de dirección NEMA 23
+- nombre: Motores de dirección NEMA 23 (con controlador)
   cantidad: "4"
-  costo: "[COSTO]"
+  costo: "~USD 130 c/u · ~USD 520"
   estado: disponible
   visor:
     numero: 2
     nombre: Dirección
     texto: Cada rueda gira por su cuenta, para maniobrar con precisión.
-    x: 8
-    y: 36
+    x: 35
+    y: 44
 
-- nombre: Batería
-  cantidad: "1"
-  costo: "[COSTO]"
+- nombre: "Brazo robótico: motores paso a paso"
+  cantidad: "4"
+  costo: "~USD 200 c/u · ~USD 800"
+  estado: disponible
+  visor:
+    numero: 6
+    nombre: Brazo robótico
+    texto: Toma muestras de suelo y roca y opera el panel de la prueba de mantenimiento.
+    x: 22
+    y: 16
+
+- nombre: Batería de litio 24 V / 500 Wh + cargador
+  cantidad: "2"
+  costo: "~USD 500 c/u · ~USD 1.000"
   estado: disponible
   visor:
     numero: 4
     nombre: Batería
     texto: La energía de todo el rover durante cada prueba.
-    x: 58
+    x: 54
     y: 31
 
-- nombre: Placa de potencia del rover final
+- nombre: Placa de potencia del rover final (protecciones, E-Stop y cableado)
   cantidad: "1"
-  costo: "[COSTO]"
+  costo: "~USD 600"
   estado: disponible
   visor:
     numero: 3
     nombre: Control de motores
     texto: Los drivers que reciben las órdenes y mueven cada motor.
-    x: 47
-    y: 14
+    x: 52
+    y: 12
 
 - nombre: Radios y antenas
   cantidad: 2 enlaces
-  costo: "[COSTO]"
+  costo: "~USD 225 c/u · ~USD 450"
   estado: disponible
 
 - nombre: Computadora de a bordo
   cantidad: "1"
-  costo: "[COSTO]"
+  costo: "~USD 500"
   estado: disponible
   visor:
     numero: 5
     nombre: Placa y computadora
     texto: "El cerebro: reparte la energía, protege el sistema y habla con la estación de control."
-    x: 66
-    y: 9
+    x: 65
+    y: 19
 
-- nombre: Estructura e impresión 3D
-  cantidad: "—"
-  costo: "[COSTO]"
+- nombre: Cámaras (una de profundidad)
+  cantidad: "4"
+  costo: "~USD 650"
   estado: disponible
 
-- nombre: Viaje y envío a Polonia
+- nombre: Sensores de navegación y microcontroladores
+  cantidad: 1 juego
+  costo: "~USD 350"
+  estado: disponible
+
+- nombre: Dron
+  cantidad: "1"
+  costo: "~USD 1.000"
+  estado: disponible
+
+- nombre: "Estructura: piezas metálicas impresas en 3D"
   cantidad: "—"
-  costo: "[COSTO]"
+  costo: "~USD 2.000"
+  estado: disponible
+
+- nombre: Repuestos e imprevistos
+  cantidad: "—"
+  costo: "~USD 1.400"
+  estado: disponible
+
+- nombre: Envío del rover a Polonia
+  cantidad: "—"
+  costo: "~USD 2.000"
   estado: disponible

@@ -41,8 +41,8 @@ const primera = conPunto[0];
 
 const hayGlb = existsSync(join(process.cwd(), 'public', 'modelos', 'rover.glb'));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const render = foto('rover-frente-sin-fondo.png', 'renders');
-const poster = await getImage({ src: render, width: 991, format: 'webp' });
+const render = foto('rover-final-frente.png', 'renders');
+const poster = await getImage({ src: render, width: 986, format: 'webp' });
 ---
 
 <section class="contenedor visor-seccion" aria-label="Visor del rover">
@@ -56,7 +56,7 @@ const poster = await getImage({ src: render, width: 991, format: 'webp' });
       <div class="visor__lienzo" data-lienzo>
         <!-- Vista 2D (siempre presente: es el respaldo y la vista de "Probá tu logo" sin 3D) -->
         <div class="visor__plano" data-plano>
-          <Picture src={render} alt="Modelo 3D del chasis del rover" formats={['avif', 'webp']} widths={[400, 600, 991]} sizes="(min-width: 1200px) 600px, 90vw" class="visor__render" loading="eager" />
+          <Picture src={render} alt="Modelo 3D del chasis del rover" formats={['avif', 'webp']} widths={[400, 600, 986]} sizes="(min-width: 1200px) 600px, 90vw" class="visor__render" loading="eager" />
           <div class="visor__logo" data-logo>
             <img data-logo-img alt="Logo de tu empresa" hidden />
             <span data-logo-texto>{et('logoDefecto', 'TU LOGO')}</span>
@@ -294,11 +294,11 @@ const poster = await getImage({ src: render, width: 991, format: 'webp' });
 
   .visor__logo {
     position: absolute;
-    left: 30%;
-    top: 46%;
-    width: 17%;
-    height: 10%;
-    transform: skewY(-12deg) rotate(8deg);
+    left: 56%;
+    top: 34%;
+    width: 19%;
+    height: 12%;
+    transform: skewY(-9deg);
     background: rgba(255, 255, 255, 0.92);
     display: flex;
     align-items: center;

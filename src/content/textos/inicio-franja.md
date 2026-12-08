@@ -5,7 +5,7 @@ fotos:
     alt: Modelo a escala en el taller
   - foto: equipo-ensamblando-modelo.jpg
     alt: Integrantes ensamblando el modelo
-  - foto: ../renders/rover-trasera-sin-fondo.png
+  - foto: ../renders/rover-final-trasera.png
     alt: Vista trasera del rover con la placa montada
     ajuste: contener
   - foto: rover-sim-terreno.png

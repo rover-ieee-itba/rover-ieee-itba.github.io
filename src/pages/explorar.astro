@@ -29,9 +29,10 @@ const lineas = (t = '') => t.split('\n');
     <div class="cabecera-seccion adoptar__cabecera">
       <h2 id="t-adoptar" class="anton">{piezasTxt.data.titulo}</h2>
       <span class="adoptar__resumen">
-        {etiqueta(piezasTxt, 'financiado', 'Financiado')}: {fin.moneda} {num(fin.financiado)} {etiqueta(piezasTxt, 'de', 'de')} {fin.moneda} {metaNum ? num(metaNum) : fin.meta} ({pct} %)
+        {etiqueta(piezasTxt, 'financiado', 'Financiado')}: {fin.moneda} {num(fin.financiado)} {etiqueta(piezasTxt, 'de', 'de')} {fin.aproximada ? '~' : ''}{fin.moneda} {metaNum ? num(metaNum) : fin.meta} ({pct} %)
       </span>
     </div>
+    {piezasTxt.data.intro && <p class="adoptar__intro">{piezasTxt.data.intro}</p>}
     <div
       class="barra"
       role="progressbar"
@@ -61,6 +62,7 @@ const lineas = (t = '') => t.split('\n');
         </li>
       ))}
     </ul>
+    {piezasTxt.data.aparte && <p class="adoptar__aparte">{piezasTxt.data.aparte}</p>}
     <div class="adoptar__nota"><NotaPiezas /></div>
   </section>
 </Base>
@@ -86,6 +88,8 @@ const lineas = (t = '') => t.split('\n');
   .estado--financiada { background: var(--acento); color: var(--fondo); }
   .pieza__adoptar { flex: 0 0 auto; min-width: 84px; text-align: right; }
   .pieza__adoptar--hecho { color: var(--acento); display: inline-flex; justify-content: flex-end; }
+  .adoptar__intro { margin: 0 0 20px; max-width: 760px; font-size: 17px; line-height: 1.6; color: var(--texto-2); }
+  .adoptar__aparte { margin: 18px 0 0; font-size: 15px; color: var(--texto-3); }
   .adoptar__nota { margin: 20px 0 0; font-size: 14px; color: var(--texto-4); }
   .adoptar__nota :global(p) { margin: 0; }
 

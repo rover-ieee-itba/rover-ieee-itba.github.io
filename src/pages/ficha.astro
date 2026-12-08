@@ -21,7 +21,7 @@ const equipos = await lista('equipos');
       <h1 class="anton">{portada.data.titulo}</h1>
       <div class="portada__parrafo"><TextoPortada /></div>
     </div>
-    <Foto nombre="rover-frente-sin-fondo.png" carpeta="renders" alt={etiqueta(portada, 'altImagen', 'Modelo 3D del chasis')} prioridad class="portada__imagen" sizes="(min-width: 1200px) 560px, (min-width: 1000px) 50vw, 100vw" anchos={[400, 600, 991]} />
+    <Foto nombre="rover-final-lateral.png" carpeta="renders" alt={etiqueta(portada, 'altImagen', 'Modelo 3D del chasis')} prioridad class="portada__imagen" sizes="(min-width: 1200px) 560px, (min-width: 1000px) 50vw, 100vw" anchos={[400, 600, 1005]} />
   </section>
 
   <section id="especificaciones" class="contenedor specs" aria-label="Especificaciones">
@@ -69,7 +69,7 @@ const equipos = await lista('equipos');
         <Foto nombre="placa-diseno-kicad.png" alt={etiqueta(placa, 'altDiseno', 'Diseño de la placa en KiCad')} class="placa__foto" sizes="(min-width: 1200px) 360px, (min-width: 760px) 30vw, 50vw" anchos={[400, 832]} />
         <Foto nombre="placa-soldada.jpg" alt={etiqueta(placa, 'altPlaca', 'Placa fabricada y soldada')} class="placa__foto" sizes="(min-width: 1200px) 360px, (min-width: 760px) 30vw, 50vw" anchos={[400, 800]} />
         <figure>
-          <Foto nombre="rover-trasera-sin-fondo.png" carpeta="renders" alt={etiqueta(placa, 'altTrasera', 'Vista trasera del rover con la placa montada')} class="placa__trasera" sizes="(min-width: 1200px) 730px, (min-width: 760px) 60vw, 100vw" anchos={[600, 1000, 1600]} />
+          <Foto nombre="rover-final-trasera.png" carpeta="renders" alt={etiqueta(placa, 'altTrasera', 'Vista trasera del rover con la placa montada')} class="placa__trasera" sizes="(min-width: 1200px) 730px, (min-width: 760px) 60vw, 100vw" anchos={[400, 600, 815]} />
           <figcaption>{etiqueta(placa, 'pie')}</figcaption>
         </figure>
       </div>

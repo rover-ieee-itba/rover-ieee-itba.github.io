@@ -143,7 +143,7 @@
 - titulo: La placa, montada en el rover
   area: electronica
   fecha: Nov 2026
-  foto: ../renders/rover-trasera-sin-fondo.png
+  foto: ../renders/rover-final-trasera.png
   alt: Vista trasera del modelo 3D del rover con la placa montada
   texto: "Vista trasera del modelo 3D: la placa de potencia integrada al chasis, entre los módulos de dirección."
   publicar: true

@@ -189,6 +189,8 @@ const textos = defineCollection({
         )
         .optional(),
       nota: z.string().optional(),
+      intro: z.string().optional(),
+      aparte: z.string().optional(),
       etiquetas: z.record(z.string(), z.string()).optional(),
     })
     .strict(),
@@ -277,6 +279,7 @@ const financiamiento = defineCollection({
       id: z.string(),
       moneda: texto('moneda'),
       meta: z.union([z.number().positive(), z.string()]),
+      aproximada: z.boolean().optional(),
       financiado: z.number({ error: 'financiado tiene que ser un número, sin puntos ni signos' }).min(0),
     })
     .strict(),

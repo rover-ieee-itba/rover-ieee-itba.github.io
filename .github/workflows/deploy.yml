@@ -1,11 +1,11 @@
-# Publica el sitio en GitHub Pages cada vez que se sube un cambio a la rama main.
-# Para activarlo: en GitHub, Settings → Pages → Source: "GitHub Actions".
+# Publicación en GitHub Pages: APAGADA desde diciembre 2026. El sitio pasó a Netlify (netlify.toml)
+# porque el repositorio es privado, y en una organización gratis Pages solo funciona con repositorios
+# públicos. Queda solo para correrlo a mano desde la pestaña Actions si algún día se vuelve a Pages
+# (en ese caso, agregar otra vez "push: branches: [main]" y activar Settings → Pages → GitHub Actions).
 name: Publicar en GitHub Pages
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch: # permite publicar a mano desde la pestaña Actions
+  workflow_dispatch:
 
 permissions:
   contents: read

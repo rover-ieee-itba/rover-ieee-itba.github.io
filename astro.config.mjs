@@ -6,7 +6,7 @@ import soloVideosUsados from './integraciones/solo-videos-usados.mjs';
 // DÓNDE SE PUBLICA EL SITIO
 // En GitHub Pages el workflow (.github/workflows/deploy.yml) completa estos dos valores solo.
 // Para probar en tu compu no hace falta tocar nada.
-const site = process.env.SITE_URL || 'https://rover-ieee-itba.example';
+const site = process.env.SITE_URL || 'https://rover-ieee-itba.github.io';
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({

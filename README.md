@@ -97,6 +97,21 @@ Muestra cada corchete con archivo y línea, y la lista de elementos ocultos con 
 `npm run videos` usa el ffmpeg que viene con el proyecto. Si tenés otro, podés indicarlo con la
 variable `FFMPEG_PATH`.
 
+### Videos en YouTube
+
+Los videos de **Avances** van a YouTube como **"No listado"**: así el sitio no los aloja y la página
+no pesa. El sitio carga YouTube recién cuando alguien toca play (desde `youtube-nocookie.com`).
+Los dos videos cortos que corren solos (la portada y la tarjeta "Dónde estamos hoy") se quedan en
+el sitio, porque YouTube no permite un video de fondo mudo y en bucle sin su logo y sus controles.
+
+1. Los archivos listos para subir están en `videos-para-youtube/` (no se publica), con un `LEEME.txt`
+   que dice el título de cada uno.
+2. Subilos con la cuenta del equipo como **No listado**.
+3. En `src/content/galeria.yaml`, en cada video, cambiá `tipo: video` por `tipo: youtube` y
+   `video: archivo.mp4` por `youtube: <código>`. El código es lo que va después de `watch?v=` en el
+   link (en `https://www.youtube.com/watch?v=AbC123xyz`, es `AbC123xyz`). La `foto` de portada queda.
+4. El build deja de publicar el mp4 solo, porque ninguna página lo usa.
+
 ---
 
 ## Trabajar en tu computadora
@@ -111,7 +126,10 @@ npm run build        # arma el sitio final en dist/
 npm run preview      # muestra dist/ como quedaría publicado
 npm run pendientes   # lista de datos faltantes y elementos ocultos
 npm run videos       # procesa los videos de videos.yaml
+npm run modelo -- "archivo.step"   # convierte un STEP en el modelo 3D del visor
 ```
+
+Si ya tenés `npm run dev` andando en una terminal, no abras otro: usá esa misma dirección.
 
 ### Dónde está cada cosa
 
@@ -137,11 +155,17 @@ cambia en todo el sitio.
 Mientras no haya modelo, **Explorá el rover** muestra el render frontal con los puntos numerados.
 Para pasar a 3D:
 
-1. Exportá el rover a **GLB** y dejalo en `public/modelos/rover.glb`. El sitio lo detecta solo.
-2. **Peso máximo: 5 MB.** Para achicarlo (desde la carpeta del proyecto):
+1. **Desde un STEP:** `npm run modelo -- "ruta/al/rover.step"`. Lo lee, le baja detalle y deja
+   `public/modelos/rover.glb` con los colores del CAD. El sitio lo detecta solo.
+   Tiene que ser el **ensamble completo**, con ruedas y suspensión: el `Chasis Rover.step` de
+   diciembre 2026 trae solo chasis, brazo y electrónica, y en 3D el rover se veía incompleto, así
+   que el sitio sigue con el render.
+2. **Peso máximo: 5 MB.** Si pasa, `SIMPLIFICAR=0.002 npm run modelo -- …` baja más el detalle.
+   Si exportás el GLB por tu cuenta, no uses compresión `meshopt` ni `draco`: el visor necesitaría
+   un decodificador aparte. Sirve `--compress quantize`:
 
    ```
-   npx @gltf-transform/cli optimize rover-original.glb public/modelos/rover.glb --compress meshopt --texture-compress webp --texture-size 2048
+   npx @gltf-transform/cli optimize rover-original.glb public/modelos/rover.glb --compress quantize --texture-compress webp --texture-size 2048
    ```
 
 3. **Logo sobre el chasis (opcional):** si en el modelo hay un plano con un material llamado
@@ -169,21 +193,42 @@ Sin modelo 3D, el mismo modo muestra `x` e `y` (en %) para ubicar los puntos sob
 
 ## Publicar
 
-### GitHub Pages (recomendado)
+### Dónde se publica: GitHub Pages, desde la organización del equipo
 
-El archivo `.github/workflows/deploy.yml` publica el sitio cada vez que se sube un cambio a `main`.
+El sitio se publica en **`https://rover-ieee-itba.github.io/`**, desde una organización de GitHub
+del equipo. Así la dirección no muestra el usuario de nadie y el sitio no depende de una persona.
 
-1. Creá el repositorio en GitHub y subí esta carpeta.
-2. En el repositorio: **Settings → Pages → Source: GitHub Actions**.
-3. Listo. La dirección y la subcarpeta (`usuario.github.io/repo/`) se completan solas.
+**La primera vez (unos 15 minutos):**
 
-Si después usan un dominio propio, se configura en la misma pantalla de Pages.
+1. En github.com: **+ → New organization → Free**. Nombre: `rover-ieee-itba` (o el que esté libre).
+   Sumá como dueños a dos personas del equipo, para que nunca quede sin acceso.
+2. Dentro de la organización, creá un repositorio **público** que se llame exactamente
+   `rover-ieee-itba.github.io`. Con ese nombre, el sitio queda en la raíz, sin subcarpeta.
+3. Subí esta carpeta (`sitio/`) a ese repositorio, rama `main`.
+4. En el repositorio: **Settings → Pages → Source: GitHub Actions**.
+5. En 1 o 2 minutos el sitio está en línea. La pestaña **Actions** muestra el progreso.
 
-### Netlify (alternativa)
+**Antes de subir:** cada commit lleva el nombre y el mail de quien lo hizo, y en un repositorio
+público eso se ve. Usá el mail privado que da GitHub (Settings → Emails → "Keep my email
+addresses private") con `git config user.email`.
 
-1. En Netlify: **Add new site → Import an existing project** y elegí el repositorio.
-2. Netlify lee `netlify.toml` y arma el sitio solo.
-3. Cambiá `SITE_URL` en `netlify.toml` por la dirección final.
+**Después:** cada cambio que se sube a `main` (desde la computadora o editando en la web de GitHub)
+se publica solo.
+
+### Otras opciones
+
+| Opción | Dirección | Costo | Comentario |
+|---|---|---|---|
+| **GitHub Pages** (la elegida) | `rover-ieee-itba.github.io` | gratis | Ya preparado en `.github/workflows/deploy.yml` |
+| Netlify | `rover-ieee-itba.netlify.app` | gratis, uso comercial permitido | Ya preparado en `netlify.toml` |
+| Vercel | `rover-ieee-itba.vercel.app` | gratis solo para uso personal no comercial; Pro, USD 20 por mes | Muy común, pero un sitio de sponsors queda en zona gris |
+| Cloudflare Pages | `rover-ieee-itba.pages.dev` | gratis | Rápido, menos conocido |
+
+Un **dominio propio** (por ejemplo `roveritba.com.ar`) se suma en cualquiera, en la misma pantalla
+de Pages; cuesta alrededor de USD 10 a 15 por año.
+
+**Netlify, si algún día se cambia:** Add new site → Import an existing project → elegir el
+repositorio. Lee `netlify.toml` solo. Cambiá `SITE_URL` ahí por la dirección final.
 
 ### Antes de publicar
 

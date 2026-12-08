@@ -53,3 +53,13 @@
 
 - id: brazo
   original: brazo.mkv
+
+# Video protagonista de la portada: el prototipo andando en la Expo Robot 2026 (5 de diciembre).
+# Llegó por WhatsApp (576×1024): se deja en su tamaño, nunca se agranda. Se corta en el segundo 25:
+# después la cámara gira al stand y aparece gente.
+- id: expo-andando
+  original: expo-andando.mp4
+  hasta: 25
+  portada: 6
+  lado: 576
+  calidad: 29

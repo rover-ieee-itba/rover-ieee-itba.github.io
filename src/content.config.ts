@@ -171,6 +171,11 @@ const textos = defineCollection({
       rotulo: z.string().optional(),
       titulo: z.string().optional(),
       acento: z.string().optional(),
+      destacado: z.string().optional(),
+      video: z
+        .object({ video, foto: archivo('fotos'), alt: texto('alt'), leyenda: z.string().optional() })
+        .strict()
+        .optional(),
       botones: z.array(boton).optional(),
       enlaces: z.array(boton).optional(),
       lista: z.array(z.string()).optional(),

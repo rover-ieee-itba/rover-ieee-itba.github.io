@@ -1,7 +1,14 @@
 ---
 rotulo: EUROPEAN ROVER CHALLENGE 2027 · POLONIA
+destacado: El primer equipo argentino rumbo a la ERC
 titulo: Impulsando la innovación argentina
 acento: hacia Marte
+# Video protagonista de la portada (corre mudo y en bucle mientras se ve).
+video:
+  video: expo-andando.mp4
+  foto: videos/expo-andando.jpg
+  alt: El prototipo del rover andando sobre el piso de madera del stand de IEEE ITBA en la Expo Robot 2026
+  leyenda: Expo Robot 2026 · nuestro primer prototipo funcional, andando
 botones:
   - texto: Sumá tu empresa
     link: /#sumate

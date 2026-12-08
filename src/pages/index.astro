@@ -7,7 +7,8 @@ import FranjaSponsors from '../components/FranjaSponsors.astro';
 import VideoBucle from '../components/VideoBucle.astro';
 import BloqueEquipo from '../components/BloqueEquipo.astro';
 import { bloque, enlace, esPendiente, etiqueta, lista, rellenar, sitio } from '../lib/contenido';
-import { hayVideo } from '../lib/medios';
+import { getImage } from 'astro:assets';
+import { foto, hayVideo } from '../lib/medios';
 
 const s = await sitio();
 const [portada, sponsorsTxt, rover, hoy, franja, equipo, sumate, faqTxt] = await Promise.all(
@@ -22,37 +23,56 @@ const destacado = sponsors.find((x) => x.data.destacado);
 const preguntas = await lista('preguntas');
 const lineas = (t = '') => rellenar(t, s).split('\n');
 const calendarioListo = !esPendiente(s.calendario);
+
+// Video protagonista: su imagen fija es lo primero que se ve, así que se precarga.
+const videoPortada = portada.data.video && hayVideo(portada.data.video.video) ? portada.data.video : undefined;
+const ANCHO_POSTER = 1024;
+const posterPortada = videoPortada ? await getImage({ src: foto(videoPortada.foto), width: ANCHO_POSTER, format: 'webp' }) : undefined;
 const mailListo = !esPendiente(s.mail);
 ---
 
 <Base titulo={s.nombre} menuSuperpuesto credito={s.portada.credito}>
+  {posterPortada && <link slot="head" rel="preload" as="image" href={posterPortada.src} fetchpriority="high" />}
   <!-- Portada -->
-  <section class="portada">
-    <Foto nombre={s.portada.foto} alt="" prioridad class="portada__fondo" sizes="100vw" />
+  <section class:list={['portada', { 'portada--con-video': videoPortada }]}>
+    <Foto nombre={s.portada.foto} alt="" prioridad={!videoPortada} class="portada__fondo" sizes="100vw" />
     <div class="portada__velo" aria-hidden="true"></div>
     <div class="portada__contenido contenedor">
-      <p class="rotulo portada__rotulo">{portada.data.rotulo}</p>
-      <h1 class="anton portada__titulo">
-        {portada.data.titulo} {portada.data.acento && <span class="acento">{portada.data.acento}</span>}
-      </h1>
-      <div class="portada__texto"><TextoPortada /></div>
-      <div class="botones">
-        {portada.data.botones?.map((b, i) => (
-          <a class:list={['boton', i === 0 ? 'boton--acento' : 'boton--borde']} href={enlace(b.link)}>{b.texto}</a>
-        ))}
+      <div class="portada__cabeza">
+        <p class="rotulo portada__rotulo">{portada.data.rotulo}</p>
+        {portada.data.destacado && <p class="portada__destacado">{portada.data.destacado}</p>}
+        <h1 class="anton portada__titulo">
+          {portada.data.titulo} {portada.data.acento && <span class="acento">{portada.data.acento}</span>}
+        </h1>
       </div>
-      <CuentaRegresiva
-        fecha={s.erc.fecha}
-        hora={s.erc.hora}
-        zonaHoraria={s.erc.zonaHoraria}
-        aviso={s.erc.aviso}
-        etiquetas={{
-          dias: etiqueta(portada, 'dias', 'DÍAS'),
-          horas: etiqueta(portada, 'horas', 'HORAS'),
-          minutos: etiqueta(portada, 'minutos', 'MINUTOS'),
-          para: etiqueta(portada, 'para', 'para la ERC 2027'),
-        }}
-      />
+      <div class="portada__cuerpo">
+        <div class="portada__texto"><TextoPortada /></div>
+        <div class="botones">
+          {portada.data.botones?.map((b, i) => (
+            <a class:list={['boton', i === 0 ? 'boton--acento' : 'boton--borde']} href={enlace(b.link)}>{b.texto}</a>
+          ))}
+        </div>
+      </div>
+      <div class="portada__lado">
+        {videoPortada && (
+          <figure class="portada__video">
+            <VideoBucle video={videoPortada.video} portada={videoPortada.foto} alt={videoPortada.alt} anchoPortada={ANCHO_POSTER} class="portada__medio" />
+            {videoPortada.leyenda && <figcaption>{videoPortada.leyenda}</figcaption>}
+          </figure>
+        )}
+        <CuentaRegresiva
+          fecha={s.erc.fecha}
+          hora={s.erc.hora}
+          zonaHoraria={s.erc.zonaHoraria}
+          aviso={s.erc.aviso}
+          etiquetas={{
+            dias: etiqueta(portada, 'dias', 'DÍAS'),
+            horas: etiqueta(portada, 'horas', 'HORAS'),
+            minutos: etiqueta(portada, 'minutos', 'MINUTOS'),
+            para: etiqueta(portada, 'para', 'para la ERC 2027'),
+          }}
+        />
+      </div>
     </div>
   </section>
 
@@ -192,9 +212,60 @@ const mailListo = !esPendiente(s.mail);
   }
   .portada__contenido { width: 100%; padding-bottom: 80px; }
   .portada__rotulo { margin-bottom: 16px; color: var(--rotulo-portada); }
+  .portada__destacado {
+    margin: 0 0 18px;
+    padding-left: 14px;
+    border-left: 3px solid var(--acento);
+    font-size: clamp(17px, 1.6vw, 20px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--texto);
+  }
   .portada__titulo { font-size: var(--t-portada); line-height: 1.02; max-width: 1000px; }
   .portada__texto { margin: 28px 0 32px; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; max-width: 620px; }
   .portada__texto :global(p) { margin: 0; }
+
+  /* Con video: texto a la izquierda; video y cuenta regresiva a la derecha.
+     En celular: título, video, texto y botones, cuenta regresiva. */
+  .portada--con-video { align-items: center; }
+  .portada--con-video .portada__velo {
+    background: linear-gradient(180deg, rgba(26, 12, 7, 0.82) 0%, rgba(26, 12, 7, 0.74) 50%, var(--fondo) 100%);
+  }
+  .portada--con-video .portada__contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: 'cabeza lado' 'cuerpo lado';
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+  .portada--con-video .portada__cabeza { grid-area: cabeza; }
+  .portada--con-video .portada__cuerpo { grid-area: cuerpo; }
+  .portada--con-video .portada__titulo { font-size: clamp(44px, 5vw, 76px); }
+  .portada--con-video .portada__texto { margin-top: 24px; }
+  .portada__lado { grid-area: lado; align-self: center; display: flex; flex-direction: column; gap: 28px; }
+  .portada__lado :global(.cuenta) { margin-top: 0; }
+  .portada__video { margin: 0; }
+  .portada__video :global(.portada__medio) {
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  }
+  .portada__video figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--texto-3); }
+
+  @media (max-width: 900px) {
+    .portada--con-video .portada__contenido {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'cabeza' 'video' 'cuerpo' 'cuenta';
+      grid-template-rows: auto;
+    }
+    .portada__lado { display: contents; }
+    .portada__video { grid-area: video; margin-top: 28px; }
+    .portada__lado :global(.cuenta) { grid-area: cuenta; margin-top: 40px; }
+    .portada--con-video .portada__titulo { font-size: var(--t-portada); }
+  }
 
   .numeros {
     display: grid;

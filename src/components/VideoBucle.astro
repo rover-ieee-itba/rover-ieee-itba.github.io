@@ -9,9 +9,11 @@ interface Props {
   portada: string;
   alt: string;
   class?: string;
+  /** Ancho de la imagen fija, en píxeles. En la portada conviene más grande. */
+  anchoPortada?: number;
 }
-const { video, portada, alt, class: clase } = Astro.props;
-const poster = await getImage({ src: foto(portada), width: 800, format: 'webp' });
+const { video, portada, alt, class: clase, anchoPortada = 800 } = Astro.props;
+const poster = await getImage({ src: foto(portada), width: anchoPortada, format: 'webp' });
 ---
 
 <div class:list={['bucle', clase]} data-bucle>

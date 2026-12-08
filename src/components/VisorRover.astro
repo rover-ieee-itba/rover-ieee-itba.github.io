@@ -55,7 +55,7 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
     <div class="visor__escena">
       <div class="visor__lienzo" data-lienzo>
         <!-- Vista 2D (siempre presente: es el respaldo y la vista de "Probá tu logo" sin 3D) -->
-        <div class="visor__plano" data-plano>
+        <div class="visor__plano" data-plano style={`aspect-ratio:${render.width} / ${render.height}`}>
           <Picture src={render} alt="Modelo 3D del chasis del rover" formats={['avif', 'webp']} widths={[400, 600, 986]} sizes="(min-width: 1200px) 600px, 90vw" class="visor__render" loading="eager" />
           <div class="visor__logo" data-logo>
             <img data-logo-img alt="Logo de tu empresa" hidden />
@@ -285,8 +285,8 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
     color: var(--texto-3);
   }
   .visor__escena { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
-  .visor__lienzo { position: relative; width: 100%; max-width: 600px; }
-  .visor__plano { position: relative; width: 100%; aspect-ratio: 991 / 931; }
+  .visor__lienzo { position: relative; width: 100%; max-width: 680px; }
+  .visor__plano { position: relative; width: 100%; } /* la proporción sale del render */
   .visor__plano :global(.visor__render) { width: 100%; height: 100%; }
   .visor__lienzo.con-3d { max-width: none; aspect-ratio: 4 / 3; }
   .visor__lienzo.con-3d .visor__plano { display: none; }
@@ -294,8 +294,8 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
 
   .visor__logo {
     position: absolute;
-    left: 56%;
-    top: 34%;
+    left: 57%;
+    top: 39%;
     width: 19%;
     height: 12%;
     transform: skewY(-9deg);

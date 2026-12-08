@@ -31,11 +31,17 @@ export async function financiamiento() {
   return e.data;
 }
 
-/** Convierte "/ficha" en la ruta real según dónde esté publicado el sitio. */
+/**
+ * Convierte "/ficha" en la ruta real según dónde esté publicado el sitio. A las páginas les agrega la
+ * barra final ("/ficha/"): es la dirección que sirve GitHub Pages, y sin ella cada clic pasa por una
+ * redirección.
+ */
 export function enlace(link: string) {
   if (!link.startsWith('/')) return link;
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  return base + link;
+  const [, ruta, resto] = /^([^?#]*)(.*)$/.exec(link)!;
+  const conBarra = ruta.endsWith('/') || /\.[a-z0-9]+$/i.test(ruta) ? ruta : `${ruta}/`;
+  return base + conBarra + resto;
 }
 
 /** Reemplaza {integrantes}, {actualizado}, etc. por el valor de sitio.yaml. */

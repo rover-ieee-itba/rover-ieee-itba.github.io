@@ -21,7 +21,7 @@
 
 - nombre: Motores de dirección NEMA 23 (con controlador)
   cantidad: "4"
-  costo: "~USD 130 c/u · ~USD 520"
+  costo: "~USD 150 los 4, con controladores"
   estado: disponible
   visor:
     numero: 2
@@ -30,9 +30,9 @@
     x: 35
     y: 44
 
-- nombre: "Brazo robótico: motores paso a paso"
+- nombre: "Brazo robótico: motores paso a paso (con controlador)"
   cantidad: "4"
-  costo: "~USD 200 c/u · ~USD 800"
+  costo: "~USD 150 los 4, con controladores"
   estado: disponible
   visor:
     numero: 6

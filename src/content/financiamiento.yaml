@@ -1,8 +1,8 @@
 # Barra de financiamiento (página Explorá el rover). El porcentaje se calcula solo.
-# Escribí los montos como números enteros, sin puntos ni signos: 12500, no "12.500" ni "$12500".
+# Escribí los montos como números enteros, sin puntos ni signos: 11500, no "11.500" ni "$11500".
 # aproximada: true muestra la meta con "~" (es un estimado).
 
 moneda: USD
-meta: 12500        # el rover completo, repuestos e imprevistos, y el envío a Polonia. Sin pasajes.
+meta: 11500        # el rover completo, repuestos e imprevistos, y el envío a Polonia. Sin pasajes.
 aproximada: true
 financiado: 3000

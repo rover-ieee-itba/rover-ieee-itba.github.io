@@ -18,6 +18,8 @@
     texto: Un motor por rueda. Los elegimos con los ensayos del modelo a escala.
     x: 34
     y: 80
+    posicion3d: "0.199m 0.194m 0.247m"
+    normal3d: "-0.039m 0.962m 0.271m"
 
 - nombre: Motores de dirección NEMA 23 (con controlador)
   cantidad: "4"
@@ -29,6 +31,8 @@
     texto: Cada rueda gira por su cuenta, para maniobrar con precisión.
     x: 35
     y: 44
+    posicion3d: "0.163m 0.262m 0.209m"
+    normal3d: "-0.012m -0.015m 1m"
 
 - nombre: "Brazo robótico: motores paso a paso (con controlador)"
   cantidad: "4"
@@ -40,6 +44,8 @@
     texto: Toma muestras de suelo y roca y opera el panel de la prueba de mantenimiento.
     x: 22
     y: 16
+    posicion3d: "0.009m 0.31m 0.206m"
+    normal3d: "0.008m -0.441m 0.897m"
 
 - nombre: Batería de litio 24 V / 500 Wh + cargador
   cantidad: "2"
@@ -51,6 +57,8 @@
     texto: La energía de todo el rover durante cada prueba.
     x: 54
     y: 31
+    posicion3d: "0.009m 0.229m -0.044m"
+    normal3d: "0m 1m 0m"
 
 - nombre: Placa de potencia del rover final (protecciones, E-Stop y cableado)
   cantidad: "1"
@@ -62,6 +70,8 @@
     texto: Los drivers que reciben las órdenes y mueven cada motor.
     x: 52
     y: 12
+    posicion3d: "-0.09m 0.256m -0.088m"
+    normal3d: "0m 0m 1m"
 
 - nombre: Radios y antenas
   cantidad: 2 enlaces
@@ -78,6 +88,8 @@
     texto: "El cerebro: reparte la energía, protege el sistema y habla con la estación de control."
     x: 65
     y: 19
+    posicion3d: "-0.003m 0.252m -0.154m"
+    normal3d: "0m 0m 1m"
 
 - nombre: Cámaras (una de profundidad)
   cantidad: "4"

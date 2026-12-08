@@ -126,7 +126,7 @@ npm run build        # arma el sitio final en dist/
 npm run preview      # muestra dist/ como quedaría publicado
 npm run pendientes   # lista de datos faltantes y elementos ocultos
 npm run videos       # procesa los videos de videos.yaml
-npm run modelo -- "archivo.step"   # convierte un STEP en el modelo 3D del visor
+npm run modelo -- "archivo.obj"    # convierte el CAD (OBJ o STEP) en el modelo 3D del visor
 ```
 
 Si ya tenés `npm run dev` andando en una terminal, no abras otro: usá esa misma dirección.
@@ -141,7 +141,7 @@ public/modelos/     acá va rover.glb si hay modelo 3D
 src/pages/          las 4 páginas
 src/components/     piezas reutilizables (menú, pie, visor del rover…)
 src/styles/global.css   colores, tipografías y tamaños (tokens)
-scripts/            npm run pendientes y npm run videos
+scripts/            npm run pendientes, npm run videos y npm run modelo
 integraciones/      paso final del build que no publica videos sin usar
 ```
 
@@ -152,14 +152,24 @@ cambia en todo el sitio.
 
 ## Modelo 3D del rover
 
-Mientras no haya modelo, **Explorá el rover** muestra el render frontal con los puntos numerados.
-Para pasar a 3D:
+Hoy el visor usa `public/modelos/rover.glb` (1,1 MB), hecho con `Chasis Rover.obj` exportado de
+Fusion en diciembre 2026. Si se borra ese archivo, **Explorá el rover** vuelve solo al render
+frontal con los puntos numerados.
 
-1. **Desde un STEP:** `npm run modelo -- "ruta/al/rover.step"`. Lo lee, le baja detalle y deja
-   `public/modelos/rover.glb` con los colores del CAD. El sitio lo detecta solo.
-   Tiene que ser el **ensamble completo**, con ruedas y suspensión: el `Chasis Rover.step` de
-   diciembre 2026 trae solo chasis, brazo y electrónica, y en 3D el rover se veía incompleto, así
-   que el sitio sigue con el render.
+El 3D se carga recién cuando la persona empieza a usar la página (mueve el mouse, desplaza o toca);
+hasta ese momento se ve el render en el mismo lugar. Así la página abre igual de rápido.
+
+Para cambiar el modelo:
+
+1. **Exportá un OBJ desde Fusion** (Archivo → Exportar → OBJ, con su `.mtl` al lado) y corré
+   `npm run modelo -- "ruta/al/rover.obj"`. Lo pasa de mm a metros, toma los colores del `.mtl`, le
+   baja detalle y deja `public/modelos/rover.glb`. El sitio lo detecta solo.
+   Tiene que ser el **ensamble completo**, con ruedas y suspensión.
+   El script también acepta STEP, pero el `Chasis Rover.step` que exporta Fusion llega sin
+   triángulos (el script avisa): con Fusion, usá OBJ.
+   El modelo sale con sombreado plano a propósito: así pesa 1 MB y no 10.
+   Si cambiás el modelo, volvé a ubicar los puntos (abajo) y el logo (`LOGO_3D` en
+   `src/components/VisorRover.astro`).
 2. **Peso máximo: 5 MB.** Si pasa, `SIMPLIFICAR=0.002 npm run modelo -- …` baja más el detalle.
    Si exportás el GLB por tu cuenta, no uses compresión `meshopt` ni `draco`: el visor necesitaría
    un decodificador aparte. Sirve `--compress quantize`:
@@ -169,13 +179,15 @@ Para pasar a 3D:
    ```
 
 3. **Logo sobre el chasis (opcional):** si en el modelo hay un plano con un material llamado
-   exactamente `logo-chasis`, el logo que sube la empresa se pega ahí y gira con el rover. Sin ese
-   material, el logo se muestra superpuesto en la vista frontal.
+   exactamente `logo-chasis`, el logo que sube la empresa se pega ahí como textura. Sin ese
+   material (como hoy), el logo va como etiqueta sobre el lateral del chasis, en la posición
+   `LOGO_3D` de `src/components/VisorRover.astro`, y gira con el rover.
 
 ### Puntos del modelo 3D
 
 1. Abrí `http://localhost:4321/explorar?editar-puntos`.
-2. Hacé clic sobre la pieza en el modelo. Abajo aparecen `posicion3d` y `normal3d` listos para copiar.
+2. Hacé clic sobre la pieza en el modelo (con `?editar-puntos` el 3D carga enseguida). Abajo
+   aparecen `posicion3d` y `normal3d` listos para copiar.
 3. Pegalos en la pieza correspondiente de `src/content/piezas.yaml`, dentro de `visor`:
 
    ```yaml

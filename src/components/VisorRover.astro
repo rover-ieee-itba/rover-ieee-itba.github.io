@@ -40,20 +40,23 @@ const total = conPunto.length;
 const primera = conPunto[0];
 
 const hayGlb = existsSync(join(process.cwd(), 'public', 'modelos', 'rover.glb'));
+// Dónde va "Probá tu logo" sobre el modelo 3D (lateral del chasis), si el modelo no trae un material
+// "logo-chasis". Se busca con ?editar-puntos, igual que los puntos de las piezas.
+const LOGO_3D = { posicion: '0.125m 0.17m -0.15m', normal: '1m 0m 0m' };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const render = foto('rover-final-frente.png', 'renders');
 const poster = await getImage({ src: render, width: 986, format: 'webp' });
 ---
 
 <section class="contenedor visor-seccion" aria-label="Visor del rover">
-  <div class="visor" data-visor data-glb={hayGlb ? `${base}/modelos/rover.glb` : undefined}>
+  <div class="visor" data-visor data-glb={hayGlb ? `${base}/modelos/rover.glb` : undefined} data-logo3d={hayGlb ? JSON.stringify(LOGO_3D) : undefined}>
     <div class="visor__barra">
       <span data-etiqueta-modo>{hayGlb ? et('modelo3d', 'Modelo 3D') : et('vistaPrevia', 'Vista previa')}</span>
       <span>{hayGlb ? et('ayuda', 'Arrastrá para girar · rueda para acercar') : ''}</span>
     </div>
 
     <div class="visor__escena">
-      <div class="visor__lienzo" data-lienzo>
+      <div class:list={["visor__lienzo", { "reserva-3d": hayGlb }]} data-lienzo>
         <!-- Vista 2D (siempre presente: es el respaldo y la vista de "Probá tu logo" sin 3D) -->
         <div class="visor__plano" data-plano style={`aspect-ratio:${render.width} / ${render.height}`}>
           <Picture src={render} alt="Modelo 3D del chasis del rover" formats={['avif', 'webp']} widths={[400, 600, 986]} sizes="(min-width: 1200px) 600px, 90vw" class="visor__render" loading="eager" />
@@ -114,6 +117,7 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
     <model-viewer
       class="visor__3d"
       camera-controls
+      camera-orbit="35deg 68deg 90%"
       touch-action="pan-y"
       shadow-intensity="0.6"
       exposure="1"
@@ -253,19 +257,45 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
             };
             lienzo.classList.add('logo-en-3d');
             aplicarEn3d(urlLogo, logo.hidden ? '' : logoTexto.textContent ?? '');
+          } else if (raiz.dataset.logo3d) {
+            // Sin material para el logo: la misma etiqueta de la vista 2D se pega al lateral del chasis
+            // como un punto más, y gira con el modelo.
+            const { posicion, normal } = JSON.parse(raiz.dataset.logo3d);
+            const ancla = document.createElement('div');
+            ancla.slot = 'hotspot-logo';
+            ancla.className = 'logo-3d';
+            ancla.dataset.position = posicion;
+            ancla.dataset.normal = normal;
+            ancla.appendChild(logo);
+            mv.prepend(ancla); // primero, así los puntos numerados quedan por encima
           }
         });
 
         if (editar) {
           mv.addEventListener('click', (e) => {
-            const r = mv.getBoundingClientRect();
-            const hit = mv.positionAndNormalFromPoint(e.clientX - r.left, e.clientY - r.top);
+            const hit = mv.positionAndNormalFromPoint(e.clientX, e.clientY); // pide coordenadas de ventana
             if (hit) salidaEditar.textContent = `posicion3d: "${hit.position.toString()}"\nnormal3d: "${hit.normal.toString()}"`;
           });
         }
       };
+      // three.js + el modelo pesan: se cargan cuando el visor está cerca de la pantalla y la persona
+      // ya empezó a usar la página (mueve el mouse, desplaza, toca o usa el teclado). Hasta ese
+      // momento funciona la vista 2D, que ocupa el mismo lugar, así que el cambio no mueve nada.
+      let visible = false;
+      let activo = editar;
+      let hecho = false;
+      const intentar = () => {
+        if (visible && activo && !hecho) { hecho = true; cargar(); }
+      };
+      const senales = ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'] as const;
+      const alUsar = () => {
+        activo = true;
+        senales.forEach((t) => removeEventListener(t, alUsar));
+        intentar();
+      };
+      senales.forEach((t) => addEventListener(t, alUsar, { passive: true }));
       new IntersectionObserver(([e], o) => {
-        if (e.isIntersecting) { o.disconnect(); cargar(); }
+        if (e.isIntersecting) { o.disconnect(); visible = true; intentar(); }
       }, { rootMargin: '200px' }).observe(raiz);
     }
   }
@@ -288,7 +318,8 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
   .visor__lienzo { position: relative; width: 100%; max-width: 680px; }
   .visor__plano { position: relative; width: 100%; } /* la proporción sale del render */
   .visor__plano :global(.visor__render) { width: 100%; height: 100%; }
-  .visor__lienzo.con-3d { max-width: none; aspect-ratio: 4 / 3; }
+  /* Con modelo 3D, el lugar se reserva desde el principio y el render 2D se centra adentro. */
+  .visor__lienzo.reserva-3d { max-width: none; aspect-ratio: 4 / 3; display: grid; align-items: center; }
   .visor__lienzo.con-3d .visor__plano { display: none; }
   .visor__lienzo :global(.visor__3d) { width: 100%; height: 100%; --poster-color: transparent; }
 
@@ -313,6 +344,15 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
     word-break: break-word;
   }
   .visor__logo[hidden], .visor__logo [hidden] { display: none; }
+  :global(model-viewer .logo-3d) { pointer-events: none; }
+  :global(model-viewer .logo-3d) .visor__logo {
+    position: static;
+    width: clamp(76px, 11vw, 108px);
+    height: clamp(36px, 5vw, 48px);
+    transform: translate(-50%, -50%);
+    font-size: clamp(10px, 1.2vw, 12px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
   .visor__logo img { max-width: 92%; max-height: 86%; object-fit: contain; }
 
   .punto,
@@ -380,7 +420,9 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
 
   @media (max-width: 600px) {
     .visor__escena { padding: 12px; }
+    .visor__lienzo.reserva-3d { aspect-ratio: 1 / 1; margin: -12px; width: calc(100% + 24px); }
     .punto { width: 36px; height: 36px; font-size: 14px; }
+    :global(model-viewer .punto) { width: 32px; height: 32px; font-size: 13px; }
     .visor__alternar { margin-left: 0; }
   }
 </style>

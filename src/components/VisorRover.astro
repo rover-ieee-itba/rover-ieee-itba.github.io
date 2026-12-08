@@ -1,11 +1,9 @@
 ---
-// Visor del rover con puntos sobre las piezas y "Probá tu logo".
+// Visor del rover con puntos numerados sobre las piezas.
 // - Sin public/modelos/rover.glb: muestra el render frontal con los puntos en % (x, y de piezas.yaml).
-// - Con rover.glb: carga <model-viewer> (recién cuando el visor entra en pantalla) y usa los puntos 3D
-//   (posicion3d / normal3d). Si el modelo trae un material llamado "logo-chasis", el logo se pega ahí
-//   como textura; si no, el logo se muestra encima de la vista frontal.
+// - Con rover.glb: carga <model-viewer> (cuando el visor está cerca y la persona ya usó la página) y
+//   usa los puntos 3D (posicion3d / normal3d).
 // - ?editar-puntos en la dirección: al hacer clic muestra la posición para copiar a piezas.yaml.
-// El logo que sube la empresa NO sale del navegador: se lee con FileReader y nunca se envía.
 import { getImage, Picture } from 'astro:assets';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -40,16 +38,13 @@ const total = conPunto.length;
 const primera = conPunto[0];
 
 const hayGlb = existsSync(join(process.cwd(), 'public', 'modelos', 'rover.glb'));
-// Dónde va "Probá tu logo" sobre el modelo 3D (lateral del chasis), si el modelo no trae un material
-// "logo-chasis". Se busca con ?editar-puntos, igual que los puntos de las piezas.
-const LOGO_3D = { posicion: '0.125m 0.17m -0.15m', normal: '1m 0m 0m' };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const render = foto('rover-final-frente.png', 'renders');
 const poster = await getImage({ src: render, width: 986, format: 'webp' });
 ---
 
 <section class="contenedor visor-seccion" aria-label="Visor del rover">
-  <div class="visor" data-visor data-glb={hayGlb ? `${base}/modelos/rover.glb` : undefined} data-logo3d={hayGlb ? JSON.stringify(LOGO_3D) : undefined}>
+  <div class="visor" data-visor data-glb={hayGlb ? `${base}/modelos/rover.glb` : undefined}>
     <div class="visor__barra">
       <span data-etiqueta-modo>{hayGlb ? et('modelo3d', 'Modelo 3D') : et('vistaPrevia', 'Vista previa')}</span>
       <span>{hayGlb ? et('ayuda', 'Arrastrá para girar · rueda para acercar') : ''}</span>
@@ -57,13 +52,9 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
 
     <div class="visor__escena">
       <div class:list={["visor__lienzo", { "reserva-3d": hayGlb }]} data-lienzo>
-        <!-- Vista 2D (siempre presente: es el respaldo y la vista de "Probá tu logo" sin 3D) -->
+        <!-- Vista 2D: es el respaldo sin 3D y lo que se ve mientras carga el modelo -->
         <div class="visor__plano" data-plano style={`aspect-ratio:${render.width} / ${render.height}`}>
           <Picture src={render} alt="Modelo 3D del chasis del rover" formats={['avif', 'webp']} widths={[400, 600, 986]} sizes="(min-width: 1200px) 600px, 90vw" class="visor__render" loading="eager" />
-          <div class="visor__logo" data-logo>
-            <img data-logo-img alt="Logo de tu empresa" hidden />
-            <span data-logo-texto>{et('logoDefecto', 'TU LOGO')}</span>
-          </div>
           {conPunto.map((p, i) => (
             <button
               type="button"
@@ -80,24 +71,6 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
         </div>
       </div>
       <p class="visor__editar" data-editar hidden></p>
-    </div>
-
-    <div class="visor__logo-controles">
-      <span class="visor__probar">{et('probar', 'Probá tu logo:')}</span>
-      <label class="archivo">
-        <input class="solo-lectores" type="file" accept="image/*" data-logo-archivo />
-        <span class="archivo__boton" aria-hidden="true">{et('elegir', 'Elegir imagen')}</span>
-        <span class="solo-lectores">{et('subir', 'Subí el logo de tu empresa')}</span>
-        <span class="archivo__nombre" data-logo-archivo-nombre></span>
-      </label>
-      <label>
-        <span class="solo-lectores">Nombre de tu empresa</span>
-        <input type="text" placeholder={et('nombre', 'o escribí el nombre')} data-logo-nombre maxlength="40" />
-      </label>
-      <button type="button" class="visor__alternar" data-logo-alternar data-mostrar={et('mostrar', 'Mostrar logo')} data-ocultar={et('ocultar', 'Ocultar logo')} aria-pressed="true">
-        {et('ocultar', 'Ocultar logo')}
-      </button>
-      <p class="visor__privacidad">{et('privacidad')}</p>
     </div>
   </div>
 
@@ -158,40 +131,6 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
       if (b) elegir(Number(b.dataset.pieza));
     });
 
-    // ---------- Probá tu logo (todo local) ----------
-    const logo = raiz.querySelector<HTMLElement>('[data-logo]')!;
-    const logoImg = raiz.querySelector<HTMLImageElement>('[data-logo-img]')!;
-    const logoTexto = raiz.querySelector<HTMLElement>('[data-logo-texto]')!;
-    const textoDefecto = logoTexto.textContent ?? '';
-    const alternar = raiz.querySelector<HTMLButtonElement>('[data-logo-alternar]')!;
-    let urlLogo: string | null = null;
-    let aplicarEn3d: ((url: string | null, texto: string) => void) | null = null;
-
-    const mostrar = (si: boolean) => {
-      logo.hidden = !si;
-      alternar.setAttribute('aria-pressed', String(si));
-      alternar.textContent = si ? alternar.dataset.ocultar! : alternar.dataset.mostrar!;
-      if (aplicarEn3d) aplicarEn3d(si ? urlLogo : null, si ? logoTexto.textContent ?? '' : '');
-    };
-    raiz.querySelector<HTMLInputElement>('[data-logo-archivo]')!.addEventListener('change', (e) => {
-      const f = (e.target as HTMLInputElement).files?.[0];
-      if (!f || !f.type.startsWith('image/')) return;
-      if (urlLogo) URL.revokeObjectURL(urlLogo);
-      urlLogo = URL.createObjectURL(f); // queda en la memoria del navegador, no se sube a ningún lado
-      logoImg.src = urlLogo;
-      raiz.querySelector('[data-logo-archivo-nombre]')!.textContent = f.name;
-      logoImg.hidden = false;
-      logoTexto.hidden = true;
-      mostrar(true);
-    });
-    raiz.querySelector<HTMLInputElement>('[data-logo-nombre]')!.addEventListener('input', (e) => {
-      const v = (e.target as HTMLInputElement).value.trim();
-      logoTexto.textContent = v || textoDefecto;
-      if (!v && urlLogo) { logoImg.hidden = false; logoTexto.hidden = true; }
-      else { logoImg.hidden = true; logoTexto.hidden = false; }
-      mostrar(true);
-    });
-    alternar.addEventListener('click', () => mostrar(logo.hidden));
 
     // ---------- modo ?editar-puntos en la vista 2D ----------
     const plano = raiz.querySelector<HTMLElement>('[data-plano]')!;
@@ -214,8 +153,6 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
         await import('@google/model-viewer');
         const plantilla = document.querySelector<HTMLTemplateElement>('[data-plantilla-3d]')!;
         const mv = plantilla.content.firstElementChild!.cloneNode(true) as HTMLElement & {
-          model?: { materials: { name: string; pbrMetallicRoughness: { baseColorTexture: { setTexture: (t: unknown) => void } } }[] };
-          createTexture: (url: string) => Promise<unknown>;
           positionAndNormalFromPoint: (x: number, y: number) => { position: { toString(): string }; normal: { toString(): string } } | null;
         };
         mv.setAttribute('src', glb);
@@ -237,39 +174,6 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
         lienzo.classList.add('con-3d');
         lienzo.appendChild(mv);
 
-        mv.addEventListener('load', () => {
-          const material = mv.model?.materials.find((m) => m.name === 'logo-chasis');
-          if (material) {
-            // El logo va como textura sobre el chasis; la vista 2D queda oculta.
-            aplicarEn3d = async (url, texto) => {
-              let fuente = url;
-              if (!fuente && texto) {
-                const c = document.createElement('canvas');
-                c.width = 512; c.height = 256;
-                const g = c.getContext('2d')!;
-                g.fillStyle = '#fff'; g.fillRect(0, 0, 512, 256);
-                g.fillStyle = '#1A0C07'; g.font = '800 64px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-                g.fillText(texto.slice(0, 16), 256, 128);
-                fuente = c.toDataURL();
-              }
-              const t = fuente ? await mv.createTexture(fuente) : null;
-              material.pbrMetallicRoughness.baseColorTexture.setTexture(t);
-            };
-            lienzo.classList.add('logo-en-3d');
-            aplicarEn3d(urlLogo, logo.hidden ? '' : logoTexto.textContent ?? '');
-          } else if (raiz.dataset.logo3d) {
-            // Sin material para el logo: la misma etiqueta de la vista 2D se pega al lateral del chasis
-            // como un punto más, y gira con el modelo.
-            const { posicion, normal } = JSON.parse(raiz.dataset.logo3d);
-            const ancla = document.createElement('div');
-            ancla.slot = 'hotspot-logo';
-            ancla.className = 'logo-3d';
-            ancla.dataset.position = posicion;
-            ancla.dataset.normal = normal;
-            ancla.appendChild(logo);
-            mv.prepend(ancla); // primero, así los puntos numerados quedan por encima
-          }
-        });
 
         if (editar) {
           mv.addEventListener('click', (e) => {
@@ -323,37 +227,6 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
   .visor__lienzo.con-3d .visor__plano { display: none; }
   .visor__lienzo :global(.visor__3d) { width: 100%; height: 100%; --poster-color: transparent; }
 
-  .visor__logo {
-    position: absolute;
-    left: 57%;
-    top: 39%;
-    width: 19%;
-    height: 12%;
-    transform: skewY(-9deg);
-    background: rgba(255, 255, 255, 0.92);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    font-weight: 800;
-    font-size: clamp(9px, 1.2vw, 12px);
-    color: var(--fondo);
-    text-align: center;
-    line-height: 1.1;
-    pointer-events: none;
-    word-break: break-word;
-  }
-  .visor__logo[hidden], .visor__logo [hidden] { display: none; }
-  :global(model-viewer .logo-3d) { pointer-events: none; }
-  :global(model-viewer .logo-3d) .visor__logo {
-    position: static;
-    width: clamp(76px, 11vw, 108px);
-    height: clamp(36px, 5vw, 48px);
-    transform: translate(-50%, -50%);
-    font-size: clamp(10px, 1.2vw, 12px);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-  }
-  .visor__logo img { max-width: 92%; max-height: 86%; object-fit: contain; }
 
   .punto,
   :global(model-viewer .punto) {
@@ -381,35 +254,6 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
 
   .visor__editar { margin: 16px 0 0; padding: 10px 14px; background: var(--fondo); border: 1px dashed var(--acento); font: 600 14px ui-monospace, monospace; white-space: pre; }
 
-  .visor__logo-controles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 16px;
-    align-items: center;
-    padding: 16px 18px;
-    border-top: 1px solid var(--borde);
-  }
-  .visor__probar { font-weight: 700; font-size: 14px; }
-  .archivo { display: inline-flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
-  .archivo__boton { font-size: 13px; font-weight: 600; padding: 10px 14px; background: var(--fondo); color: var(--texto); border: 1px solid var(--borde-fuerte); white-space: nowrap; }
-  .archivo:hover .archivo__boton { border-color: var(--acento); }
-  .archivo:focus-within .archivo__boton { outline: 2px solid var(--acento); outline-offset: 2px; }
-  .archivo__nombre { font-size: 13px; color: var(--texto-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
-  .visor__logo-controles input[type='text'] { font: inherit; padding: 10px 12px; background: var(--fondo); border: 1px solid var(--borde-fuerte); color: var(--texto); max-width: 100%; }
-  .visor__logo-controles input[type='text']::placeholder { color: var(--texto-4); }
-  .visor__alternar {
-    margin-left: auto;
-    background: transparent;
-    border: 1px solid var(--acento);
-    color: var(--texto);
-    padding: 10px 14px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .visor__alternar:hover { background: var(--acento); color: var(--fondo); }
-  .visor__privacidad { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--texto-4); }
 
   .panel { flex: 1 1 320px; min-width: 0; background: var(--acento); color: var(--fondo); padding: 28px; display: flex; flex-direction: column; gap: 16px; }
   .panel__num { font-size: 20px; letter-spacing: 0.04em; }
@@ -423,6 +267,5 @@ const poster = await getImage({ src: render, width: 986, format: 'webp' });
     .visor__lienzo.reserva-3d { aspect-ratio: 1 / 1; margin: -12px; width: calc(100% + 24px); }
     .punto { width: 36px; height: 36px; font-size: 14px; }
     :global(model-viewer .punto) { width: 32px; height: 32px; font-size: 13px; }
-    .visor__alternar { margin-left: 0; }
   }
 </style>

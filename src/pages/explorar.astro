@@ -17,7 +17,7 @@ const num = (n: number) => n.toLocaleString('es-AR');
 const lineas = (t = '') => t.split('\n');
 ---
 
-<Base titulo="Explorá el rover" descripcion="Tocá una pieza del rover, adoptala y probá cómo queda el logo de tu empresa sobre el chasis.">
+<Base titulo="Explorá el rover" descripcion="Girá el rover en 3D, tocá una pieza y adoptala: tu empresa queda en la página y en la presentación ante el jurado de la ERC.">
   <section class="contenedor portada">
     <p class="rotulo">{portada.data.rotulo}</p>
     <h1 class="anton">{lineas(portada.data.titulo).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h1>

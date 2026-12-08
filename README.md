@@ -168,8 +168,7 @@ Para cambiar el modelo:
    El script también acepta STEP, pero el `Chasis Rover.step` que exporta Fusion llega sin
    triángulos (el script avisa): con Fusion, usá OBJ.
    El modelo sale con sombreado plano a propósito: así pesa 1 MB y no 10.
-   Si cambiás el modelo, volvé a ubicar los puntos (abajo) y el logo (`LOGO_3D` en
-   `src/components/VisorRover.astro`).
+   Si cambiás el modelo, volvé a ubicar los puntos (abajo).
 2. **Peso máximo: 5 MB.** Si pasa, `SIMPLIFICAR=0.002 npm run modelo -- …` baja más el detalle.
    Si exportás el GLB por tu cuenta, no uses compresión `meshopt` ni `draco`: el visor necesitaría
    un decodificador aparte. Sirve `--compress quantize`:
@@ -178,10 +177,8 @@ Para cambiar el modelo:
    npx @gltf-transform/cli optimize rover-original.glb public/modelos/rover.glb --compress quantize --texture-compress webp --texture-size 2048
    ```
 
-3. **Logo sobre el chasis (opcional):** si en el modelo hay un plano con un material llamado
-   exactamente `logo-chasis`, el logo que sube la empresa se pega ahí como textura. Sin ese
-   material (como hoy), el logo va como etiqueta sobre el lateral del chasis, en la posición
-   `LOGO_3D` de `src/components/VisorRover.astro`, y gira con el rover.
+El visor no tiene la opción de probar el logo de la empresa sobre el modelo: se sacó en diciembre
+2026 porque no sumaba. Los logos van en el rover final.
 
 ### Puntos del modelo 3D
 

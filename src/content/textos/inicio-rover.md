@@ -4,7 +4,7 @@ titulo: |-
   Validamos antes
   de construir.
 enlaces:
-  - texto: Girarlo en 3D y probar tu logo →
+  - texto: Girarlo en 3D →
     link: /explorar
   - texto: Ver especificaciones →
     link: /ficha

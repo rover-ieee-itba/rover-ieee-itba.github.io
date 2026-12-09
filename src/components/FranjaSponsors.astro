@@ -15,7 +15,7 @@ const { sponsors, hueco, linkHueco } = Astro.props;
 
 type Item = { tipo: 'sponsor'; s: CollectionEntry<'sponsors'>['data'] } | { tipo: 'hueco' };
 const bloque: Item[] = sponsors.length
-  ? sponsors.flatMap((s) => [{ tipo: 'sponsor', s: s.data } as Item, { tipo: 'hueco' } as Item, { tipo: 'hueco' } as Item, { tipo: 'hueco' } as Item])
+  ? sponsors.flatMap((s) => [{ tipo: 'sponsor', s: s.data } as Item, { tipo: 'hueco' } as Item])
   : [{ tipo: 'hueco' }, { tipo: 'hueco' }, { tipo: 'hueco' }, { tipo: 'hueco' }];
 // Repetimos hasta llenar pantallas anchas (≈ 8 tarjetas de 280 px) y duplicamos para el bucle.
 let tira: Item[] = [...bloque];
@@ -86,7 +86,9 @@ while (tira.length < 8) tira = [...tira, ...bloque];
     padding: 16px;
     text-align: center;
   }
-  .franja__sponsor img { max-height: 70px; width: auto; object-fit: contain; }
+  /* Con logo: tarjeta negra, porque los logos tienen letras blancas (y el de ADN trae fondo negro). */
+  .franja__sponsor:has(img) { background: #000; border: 1px solid var(--borde-fuerte); }
+  .franja__sponsor img { max-height: 70px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
   .franja__hueco {
     flex-direction: column;
     gap: 4px;

@@ -13,7 +13,12 @@
 #   destacado: true
 #   publicar: true
 
-- nombre: "[SPONSOR]"
-  aporte: "[Qué aporta: componentes, servicios o fondos]"
-  destacado: true
-  publicar: false
+- nombre: ADN Electrónica
+  logo: adn-electronica.png
+  aporte: "[REVISAR] Electrónica"
+  publicar: true
+
+- nombre: Trimetra 3D
+  logo: trimetra-3d.png
+  aporte: "[REVISAR] Impresión 3D"
+  publicar: true

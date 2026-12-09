@@ -1,5 +1,5 @@
-# Publicación en GitHub Pages: https://rover-ieee-itba.github.io/ (único lugar donde se publica;
-# Netlify ya no se usa). Corre con cada push a main y también se puede correr a mano desde Actions.
+# Publicación en GitHub Pages: https://rover-ieee-itba.github.io/
+# Corre con cada push a main y también se puede correr a mano desde Actions.
 name: Publicar en GitHub Pages
 
 on:

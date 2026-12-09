@@ -229,15 +229,11 @@ se publica solo.
 | Opción | Dirección | Costo | Comentario |
 |---|---|---|---|
 | **GitHub Pages** (la elegida) | `rover-ieee-itba.github.io` | gratis | Ya preparado en `.github/workflows/deploy.yml` |
-| Netlify | `rover-ieee-itba.netlify.app` | gratis, uso comercial permitido | Ya preparado en `netlify.toml` |
 | Vercel | `rover-ieee-itba.vercel.app` | gratis solo para uso personal no comercial; Pro, USD 20 por mes | Muy común, pero un sitio de sponsors queda en zona gris |
 | Cloudflare Pages | `rover-ieee-itba.pages.dev` | gratis | Rápido, menos conocido |
 
 Un **dominio propio** (por ejemplo `roveritba.com.ar`) se suma en cualquiera, en la misma pantalla
 de Pages; cuesta alrededor de USD 10 a 15 por año.
-
-**Netlify, si algún día se cambia:** Add new site → Import an existing project → elegir el
-repositorio. Lee `netlify.toml` solo. Cambiá `SITE_URL` ahí por la dirección final.
 
 ### Antes de publicar
 
@@ -266,8 +262,8 @@ analitica:
 Si el equipo prefiere formularios en lugar de editar YAML, se puede sumar
 [Decap CMS](https://decapcms.org): una página `/admin` con formularios para cada colección que guarda
 los cambios en GitHub. Pros: no hay que tocar sangrías ni comillas. Contras: hay que configurar el
-inicio de sesión con GitHub (en Pages necesita un servicio externo de autenticación; en Netlify viene
-resuelto) y mantener sus campos alineados con `src/content.config.ts`. **No está instalado.**
+inicio de sesión con GitHub (en Pages necesita un servicio externo de
+autenticación) y mantener sus campos alineados con `src/content.config.ts`. **No está instalado.**
 
 ---
 

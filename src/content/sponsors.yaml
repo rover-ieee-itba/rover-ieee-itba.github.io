@@ -16,7 +16,7 @@
 - nombre: ADN Electrónica
   logo: adn-electronica.png
   aporte: "[REVISAR] Electrónica"
-  publicar: true
+  publicar: false
 
 - nombre: Trimetra 3D
   logo: trimetra-3d.png

@@ -96,7 +96,7 @@ const mailListo = !esPendiente(s.mail);
         {sponsorsTxt.data.enlaces?.map((e) => <a class="enlace-flecha" href={enlace(e.link)}>{e.texto}</a>)}
       </div>
     </div>
-    <FranjaSponsors sponsors={sponsors} hueco={etiqueta(sponsorsTxt, 'hueco', 'Tu logo acá')} linkHueco="/#sumate" />
+    <FranjaSponsors sponsors={sponsors} hueco={etiqueta(sponsorsTxt, 'hueco', 'Tu logo puede ir acá')} linkHueco="/#sumate" />
     <div class:list={['contenedor sponsors__pie', { 'sponsors__pie--solo': !destacado }]}>
       {destacado && (
         <div class="destacado">

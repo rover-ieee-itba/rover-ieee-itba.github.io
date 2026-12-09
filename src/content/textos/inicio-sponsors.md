@@ -5,5 +5,5 @@ enlaces:
   - texto: Sumá tu logo →
     link: /#sumate
 etiquetas:
-  hueco: Tu logo acá
+  hueco: Tu logo puede ir acá
 ---

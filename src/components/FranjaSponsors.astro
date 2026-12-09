@@ -14,12 +14,15 @@ interface Props {
 const { sponsors, hueco, linkHueco } = Astro.props;
 
 type Item = { tipo: 'sponsor'; s: CollectionEntry<'sponsors'>['data'] } | { tipo: 'hueco' };
+// Con sponsors: se repiten hasta llenar pantallas anchas (≈ 8 tarjetas de 280 px) y al final va
+// UN solo espacio "Tu logo acá". Sin sponsors: solo espacios. La tira se duplica para el bucle,
+// y como mide más que la pantalla nunca se ven dos espacios a la vez.
 const bloque: Item[] = sponsors.length
-  ? sponsors.flatMap((s) => [{ tipo: 'sponsor', s: s.data } as Item, { tipo: 'hueco' } as Item])
-  : [{ tipo: 'hueco' }, { tipo: 'hueco' }, { tipo: 'hueco' }, { tipo: 'hueco' }];
-// Repetimos hasta llenar pantallas anchas (≈ 8 tarjetas de 280 px) y duplicamos para el bucle.
+  ? sponsors.map((s) => ({ tipo: 'sponsor', s: s.data }) as Item)
+  : [{ tipo: 'hueco' }];
 let tira: Item[] = [...bloque];
 while (tira.length < 8) tira = [...tira, ...bloque];
+if (sponsors.length) tira.push({ tipo: 'hueco' });
 ---
 
 <div class="franja" role="region" aria-label="Sponsors actuales">

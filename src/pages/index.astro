@@ -28,13 +28,14 @@ const calendarioListo = !esPendiente(s.calendario);
 
 // Video protagonista: su imagen fija es lo primero que se ve, así que se precarga.
 const videoPortada = portada.data.video && hayVideo(portada.data.video.video) ? portada.data.video : undefined;
-const ANCHO_POSTER = 1024;
+const fotoPortada = portada.data.fotos?.[0];
+const ANCHO_POSTER = 576;
 const posterPortada = videoPortada ? await getImage({ src: foto(videoPortada.foto), width: ANCHO_POSTER, format: 'webp' }) : undefined;
 const mailListo = !esPendiente(s.mail);
 ---
 
 <Base titulo={s.nombre} menuSuperpuesto credito={s.portada.credito}>
-  {posterPortada && <link slot="head" rel="preload" as="image" href={posterPortada.src} fetchpriority="high" />}
+  {posterPortada && !fotoPortada && <link slot="head" rel="preload" as="image" href={posterPortada.src} fetchpriority="high" />}
   <!-- Portada -->
   <section class:list={['portada', { 'portada--con-video': videoPortada }]}>
     <Foto nombre={s.portada.foto} alt="" prioridad={!videoPortada} class="portada__fondo" sizes="100vw" />
@@ -57,10 +58,18 @@ const mailListo = !esPendiente(s.mail);
       </div>
       <div class="portada__lado">
         {videoPortada && (
-          <figure class="portada__video">
-            <VideoBucle video={videoPortada.video} portada={videoPortada.foto} alt={videoPortada.alt} anchoPortada={ANCHO_POSTER} class="portada__medio" />
-            {videoPortada.leyenda && <figcaption>{videoPortada.leyenda}</figcaption>}
-          </figure>
+          <div class:list={['portada__medios', { 'portada__medios--par': fotoPortada }]}>
+            {fotoPortada && (
+              <figure class="portada__figura portada__figura--foto">
+                <Foto nombre={fotoPortada.foto} alt={fotoPortada.alt} prioridad class="portada__medio" sizes="(min-width: 1200px) 370px, (min-width: 900px) 30vw, 60vw" anchos={[400, 600, 899]} />
+                {portada.data.nota && <figcaption>{portada.data.nota}</figcaption>}
+              </figure>
+            )}
+            <figure class="portada__figura">
+              <VideoBucle video={videoPortada.video} portada={videoPortada.foto} alt={videoPortada.alt} anchoPortada={ANCHO_POSTER} class="portada__medio" />
+              {videoPortada.leyenda && <figcaption>{videoPortada.leyenda}</figcaption>}
+            </figure>
+          </div>
         )}
         <CuentaRegresiva
           fecha={s.erc.fecha}
@@ -267,15 +276,21 @@ const mailListo = !esPendiente(s.mail);
   .portada--con-video .portada__texto { margin-top: 24px; }
   .portada__lado { grid-area: lado; align-self: center; display: flex; flex-direction: column; gap: 28px; }
   .portada__lado :global(.cuenta) { margin-top: 0; }
-  .portada__video { margin: 0; }
-  .portada__video :global(.portada__medio) {
+  .portada__figura { margin: 0; min-width: 0; }
+  /* Con foto y video: los dos son verticales de origen. 3:2 de ancho y proporciones 1:1 y 2:3 dan la misma altura. */
+  .portada__medios--par { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; }
+  .portada__medios--par .portada__figura :global(.portada__medio) { aspect-ratio: 2 / 3; }
+  .portada__medios--par .portada__figura--foto :global(.portada__medio) { aspect-ratio: 1; object-fit: cover; object-position: 50% 63%; }
+  .portada__figura :global(.portada__medio) {
+    display: block;
+    width: 100%;
     aspect-ratio: 16 / 9;
     border: 1px solid var(--borde-fuerte);
     border-radius: 6px;
     overflow: hidden;
     box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
   }
-  .portada__video figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--texto-3); }
+  .portada__figura figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--texto-3); }
 
   @media (max-width: 900px) {
     .portada--con-video .portada__contenido {
@@ -284,7 +299,7 @@ const mailListo = !esPendiente(s.mail);
       grid-template-rows: auto;
     }
     .portada__lado { display: contents; }
-    .portada__video { grid-area: video; margin-top: 28px; }
+    .portada__medios { grid-area: video; margin-top: 28px; }
     .portada__lado :global(.cuenta) { grid-area: cuenta; margin-top: 40px; }
     .portada--con-video .portada__titulo { font-size: var(--t-portada); }
   }

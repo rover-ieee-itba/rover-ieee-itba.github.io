@@ -9,10 +9,10 @@ tarjetas:
     foto: expo-equipo.jpg
     alt: Tres integrantes del equipo junto al prototipo del rover en el stand de IEEE ITBA
   - titulo: El modelo ya anda
-    texto: Con nuestra placa electrónica a bordo, las cuatro ruedas se mueven y se orientan cada una por separado.
-    foto: videos/modelo-andando-bucle.jpg
-    alt: El modelo a escala andando sobre un piso de madera
-    video: modelo-andando-bucle.mp4
+    texto: Con nuestra placa a bordo, las cuatro ruedas se mueven y se orientan por separado. Ya hicimos los primeros ensayos en arena.
+    foto: videos/ensayo-arena-bucle.jpg
+    alt: El modelo a escala avanza sobre cemento hacia una pendiente de arena
+    video: ensayo-arena-bucle.mp4
   - titulo: Estación de control
     texto: Telemetría en vivo, mapas 3D y registros del rover.
     foto: estacion-control.png

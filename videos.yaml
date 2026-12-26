@@ -85,10 +85,10 @@
 # Bucle corto de la arena, para Inicio.
 - id: ensayo-arena-bucle
   original: ensayo-arena.mp4
-  desde: 5
-  hasta: 11.5
+  desde: 6.6
+  hasta: 11.3
   recorte: "4:3"
   recorteY: 0.5
   lado: 480
   calidad: 28
-  portada: 4
+  portada: 2.5

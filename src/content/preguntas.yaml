@@ -5,7 +5,7 @@
   abierta: true
 
 - pregunta: ¿En qué etapa está el proyecto?
-  respuesta: "Validación: el modelo a escala ya anda con electrónica propia y el rover completo recorre en simulación el terreno de la competencia. Lo próximo es medir la tracción y construir el rover real."
+  respuesta: "Validación: el modelo a escala ya anda con electrónica propia y el rover completo recorre en simulación el terreno de la competencia. Ya hicimos las primeras pruebas en arena. Lo próximo es completar los ensayos de tracción, elegir los motores y construir el rover real."
 
 - pregunta: ¿Cómo se usa mi aporte?
   respuesta: "La meta es de ~USD 11.500: el rover completo (motores, baterías, electrónica, radios, cámaras, sensores, dron y estructura), un margen para repuestos e imprevistos, y el envío a Polonia. Los pasajes van aparte. El detalle pieza por pieza está en Explorá el rover."

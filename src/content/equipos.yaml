@@ -45,7 +45,7 @@
   nombre: Telecomunicaciones
   corto: Telecomunicaciones
   texto: El enlace de radio con la estación de control y la red interna del rover.
-  ahora: radios preseleccionados, prototipo en prueba
+  ahora: radios preseleccionados, enlace y bus CAN en prueba en banco
   foto: teleco-enlace-radio.jpg
   alt: "Prototipo del enlace de radio: dos módulos con antena probados en banco"
   publicar: true

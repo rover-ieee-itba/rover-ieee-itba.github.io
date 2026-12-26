@@ -63,3 +63,32 @@
   portada: 6
   lado: 576
   calidad: 29
+
+# Ensayos del modelo a escala (dic 2026). Los dos llegaron por WhatsApp, ya comprimidos.
+# Arena: los primeros 4 segundos el modelo está quieto.
+- id: ensayo-arena
+  original: ensayo-arena.mp4
+  desde: 4
+  portada: 6
+  lado: 480
+  calidad: 28
+
+# Mesa inclinada: al principio la cámara se acomoda y al final se baja la mesa.
+- id: ensayo-deslizamiento
+  original: ensayo-deslizamiento.mp4
+  desde: 3
+  hasta: 19
+  portada: 6
+  lado: 576
+  calidad: 27
+
+# Bucle corto de la arena, para Inicio.
+- id: ensayo-arena-bucle
+  original: ensayo-arena.mp4
+  desde: 5
+  hasta: 11.5
+  recorte: "4:3"
+  recorteY: 0.5
+  lado: 480
+  calidad: 28
+  portada: 4

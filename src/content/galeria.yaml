@@ -16,6 +16,36 @@
 #
 # destacado: true = el elemento que se ve grande al entrar a la página (uno solo).
 
+- titulo: El modelo, en la arena
+  area: chasis
+  fecha: Dic 2026
+  foto: modelo-arena.jpg
+  alt: El modelo a escala con las ruedas llenas de arena, frente a una montaña de arena con huellas de las pruebas
+  texto: Primeras pruebas en arena, con ruedas nuevas de más dientes. El film protege la electrónica.
+  publicar: true
+
+- tipo: video
+  titulo: "Ensayo en arena: la pendiente"
+  area: chasis
+  fecha: Dic 2026
+  video: ensayo-arena.mp4
+  duracion: "0:13"
+  foto: videos/ensayo-arena.jpg
+  alt: El modelo a escala cruza un piso de cemento y sube las ruedas a una pendiente de arena
+  texto: El modelo pasa del cemento a una pendiente de arena. Mientras anda registra corriente, velocidad de cada rueda e inclinación, los datos con los que vamos a elegir los motores del rover real.
+  publicar: true
+
+- tipo: video
+  titulo: ¿Cuánto agarran las ruedas?
+  area: chasis
+  fecha: Dic 2026
+  video: ensayo-deslizamiento.mp4
+  duracion: "0:16"
+  foto: videos/ensayo-deslizamiento.jpg
+  alt: Integrantes del equipo inclinan una mesa con el modelo encima, junto a un inclinómetro digital
+  texto: Inclinamos la mesa de a poco, con un inclinómetro digital al lado, hasta que el modelo empieza a deslizar. Ese ángulo dice cuánto agarran las ruedas sobre una superficie dura.
+  publicar: true
+
 - tipo: youtube
   titulo: "Expo Robot 2026: el prototipo andando"
   area: chasis
@@ -156,6 +186,14 @@
   foto: videos/estacion-control.jpg
   alt: Grabación de pantalla de la estación de control con gráficos, registros y mapa 3D del terreno
   texto: Telemetría del rover en tiempo real.
+  publicar: true
+
+- titulo: Bus CAN, en el banco
+  area: telecomunicaciones
+  fecha: Dic 2026
+  foto: teleco-bus-can.jpg
+  alt: Dos placas Arduino conectadas por módulos de bus CAN sobre la mesa del laboratorio, con un mate al medio y la señal en la pantalla del osciloscopio
+  texto: "Dos placas se comunican por bus CAN, la red interna que va a unir los sistemas del rover. En el osciloscopio se ve el mensaje viajando por los dos cables."
   publicar: true
 
 - titulo: El terreno de la ERC, en simulación

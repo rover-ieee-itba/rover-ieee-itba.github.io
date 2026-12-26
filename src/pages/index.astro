@@ -56,16 +56,16 @@ const mailListo = !esPendiente(s.mail);
           ))}
         </div>
       </div>
-      <div class="portada__lado">
+      <div class:list={['portada__lado', { 'portada__lado--par': videoPortada && fotoPortada }]}>
         {videoPortada && (
           <div class:list={['portada__medios', { 'portada__medios--par': fotoPortada }]}>
             {fotoPortada && (
               <figure class="portada__figura portada__figura--foto">
-                <Foto nombre={fotoPortada.foto} alt={fotoPortada.alt} prioridad class="portada__medio" sizes="(min-width: 1200px) 370px, (min-width: 900px) 30vw, 60vw" anchos={[400, 600, 899]} />
+                <div class="portada__marco"><Foto nombre={fotoPortada.foto} alt={fotoPortada.alt} prioridad class="portada__medio" sizes="(min-width: 900px) 260px, (min-width: 600px) 36vw, 100vw" anchos={[400, 600, 899]} /></div>
                 {portada.data.nota && <figcaption>{portada.data.nota}</figcaption>}
               </figure>
             )}
-            <figure class="portada__figura">
+            <figure class="portada__figura portada__figura--video">
               <VideoBucle video={videoPortada.video} portada={videoPortada.foto} alt={videoPortada.alt} anchoPortada={ANCHO_POSTER} class="portada__medio" />
               {videoPortada.leyenda && <figcaption>{videoPortada.leyenda}</figcaption>}
             </figure>
@@ -264,7 +264,7 @@ const mailListo = !esPendiente(s.mail);
   }
   .portada--con-video .portada__contenido {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-areas: 'cabeza lado' 'cuerpo lado';
     grid-template-rows: auto 1fr;
     column-gap: clamp(32px, 4vw, 64px);
@@ -277,10 +277,6 @@ const mailListo = !esPendiente(s.mail);
   .portada__lado { grid-area: lado; align-self: center; display: flex; flex-direction: column; gap: 28px; }
   .portada__lado :global(.cuenta) { margin-top: 0; }
   .portada__figura { margin: 0; min-width: 0; }
-  /* Con foto y video: los dos son verticales de origen. 3:2 de ancho y proporciones 1:1 y 2:3 dan la misma altura. */
-  .portada__medios--par { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; }
-  .portada__medios--par .portada__figura :global(.portada__medio) { aspect-ratio: 2 / 3; }
-  .portada__medios--par .portada__figura--foto :global(.portada__medio) { aspect-ratio: 1; object-fit: cover; object-position: 50% 63%; }
   .portada__figura :global(.portada__medio) {
     display: block;
     width: 100%;
@@ -292,6 +288,34 @@ const mailListo = !esPendiente(s.mail);
   }
   .portada__figura figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--texto-3); }
 
+  /* Con foto y video: la foto es vertical y el video apaisado, cada uno en su proporción.
+     La foto ocupa todo el alto; a su derecha, el video entero y debajo la cuenta regresiva. */
+  .portada__lado--par {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas: 'foto video' 'foto cuenta';
+    gap: 24px 14px;
+  }
+  .portada__lado--par .portada__medios { display: contents; }
+  .portada__lado--par .portada__figura--foto { grid-area: foto; display: flex; flex-direction: column; }
+  .portada__marco { flex: 1; min-height: 0; position: relative; }
+  .portada__lado--par .portada__figura--foto :global(.portada__medio) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: 70% 63%;
+  }
+  .portada__lado--par .portada__figura--video { grid-area: video; }
+  .portada__lado--par :global(.cuenta) { grid-area: cuenta; }
+  @media (min-width: 901px) {
+    /* Las tres cajas se reparten el ancho del video y el texto va debajo. */
+    .portada__lado--par :global(.cuenta__caja) { flex: 1 1 0; min-width: 0; padding: 14px; }
+    .portada__lado--par :global(.cuenta__et) { letter-spacing: 0.06em; }
+    .portada__lado--par :global(.cuenta__texto) { flex-basis: 100%; padding-left: 0; }
+  }
+
   @media (max-width: 900px) {
     .portada--con-video .portada__contenido {
       grid-template-columns: minmax(0, 1fr);
@@ -302,6 +326,12 @@ const mailListo = !esPendiente(s.mail);
     .portada__medios { grid-area: video; margin-top: 28px; }
     .portada__lado :global(.cuenta) { grid-area: cuenta; margin-top: 40px; }
     .portada--con-video .portada__titulo { font-size: var(--t-portada); }
+    /* Foto cuadrada y video 16:9, con anchos que dan la misma altura. */
+    .portada__lado--par .portada__medios { display: grid; grid-template-columns: 9fr 16fr; gap: 12px; }
+    .portada__lado--par .portada__figura--foto,
+    .portada__lado--par .portada__figura--video { grid-area: auto; }
+    .portada__lado--par .portada__figura--foto { display: block; }
+    .portada__lado--par .portada__figura--foto :global(.portada__medio) { position: static; height: auto; aspect-ratio: 1; }
   }
 
   .numeros {
@@ -406,5 +436,13 @@ const mailListo = !esPendiente(s.mail);
     .rover, .hoy, .sumate__dentro, .faq { padding-block: 64px; }
     .hoy { padding-top: 0; }
     .portada__contenido { padding-bottom: 56px; }
+  }
+  /* Celular: la foto debajo del título y el video, a todo el ancho, después de los botones. */
+  @media (max-width: 600px) {
+    .portada--con-video:has(.portada__lado--par) .portada__contenido { grid-template-areas: 'cabeza' 'foto' 'cuerpo' 'video' 'cuenta'; }
+    .portada__lado--par .portada__medios { display: contents; }
+    .portada__lado--par .portada__figura--foto { grid-area: foto; margin-top: 28px; }
+    .portada__lado--par .portada__figura--foto :global(.portada__medio) { aspect-ratio: 4 / 3; }
+    .portada__lado--par .portada__figura--video { grid-area: video; margin-top: 40px; }
   }
 </style>
